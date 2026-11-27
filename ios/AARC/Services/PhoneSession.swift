@@ -266,6 +266,9 @@ final class PhoneSession: NSObject {
         case .workoutResumed:
             LiveMetricsConsumer.shared.ingestResumed()
 
+        case .workoutEnding(let runId):
+            LiveMetricsConsumer.shared.endOnWatchSignal(runId: runId)
+
         case .workoutEnded(let workoutUUID):
             LiveMetricsConsumer.shared.ingestEnded(workoutUUID: workoutUUID)
 

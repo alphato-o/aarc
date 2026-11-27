@@ -55,6 +55,9 @@ public enum WCMessage: Codable, Sendable {
     case gateCrossed(runId: UUID, at: Date)
     case workoutPaused
     case workoutResumed
+    /// The runner pressed End on the watch. Sent at the tap, before HealthKit
+    /// saves, so the phone ends at once; `workoutEnded` follows with the UUID.
+    case workoutEnding(runId: UUID)
     case workoutEnded(healthKitWorkoutUUID: UUID)
     case liveMetrics(LiveMetrics)
     /// Runner hearted the current coach line from the watch. Carries text+who

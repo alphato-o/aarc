@@ -684,6 +684,7 @@ final class WorkoutSessionHost: NSObject {
     func endRun() async -> UUID? {
         guard let session, let builder, state != .ended, state != .idle else { return nil }
         WatchBreadcrumbs.shared.drop("endRun begin (state \(state.rawValue))")
+        if let currentRunId { WatchSession.shared.sendStateEvent(.workoutEnding(runId: currentRunId)) }
         finishedRun = FinishedRun(points: routeTrailPoints, metrics: liveMetrics, at: .now)
         location?.stop()
         location = nil

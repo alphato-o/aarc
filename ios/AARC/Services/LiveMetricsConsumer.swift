@@ -512,6 +512,24 @@ final class LiveMetricsConsumer {
         if !PostRunWindow.shared.isOpen { ControlRoomRecorder.shared.disarm() }
     }
 
+    /// End pressed on the watch: leave the run screen now. The watch's HealthKit
+    /// save and its `workoutEnded` (with the UUID) follow; if that never lands,
+    /// finalise from what we have. Keyed on runId because the message can also
+    /// arrive late through the WC queue, after a newer run has started.
+    func endOnWatchSignal(runId: UUID) {
+        guard isRunActive, currentRunId == runId else { return }
+        RunEventLog.shared.record("run.endSignal", "End pressed on the watch; ending now, workoutEnded to follow")
+        PostRunWindow.shared.openIfApplicable()
+        VoiceFeedbackQueue.shared.stopForRunEnd()
+        endNow()
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(30))
+            guard let self, self.currentRunId == runId, !self.endHandled else { return }
+            RunEventLog.shared.record("run.endFromSignal", "workoutEnded never arrived; finalising from the End signal")
+            self.ingestEnded(workoutUUID: nil, salvagedRealRun: !RunOrchestrator.shared.isTestRun)
+        }
+    }
+
     /// Set once an end has been processed for the current run; a second end
     /// (mirror fallback racing the WC message, or vice versa) must not tear
     /// everything down twice. A late UUID is still adopted.

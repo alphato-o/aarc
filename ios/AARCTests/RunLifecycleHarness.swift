@@ -172,6 +172,19 @@ struct RunLifecycleHarness {
         #expect(c.isRunActive == false)     // already false by the next line = instant
     }
 
+    /// The watch's End signal also rides the WatchConnectivity queue, so it can
+    /// land minutes late. One from an earlier run must not end the current one.
+    @Test("a stale watch End signal does not end a newer run")
+    func staleEndSignalIgnored() {
+        resetToIdle()
+        let c = LiveMetricsConsumer.shared
+        c.latest = runningMetrics()
+        c.currentRunId = UUID()
+        c.endOnWatchSignal(runId: UUID())
+        #expect(c.isRunActive == true)
+        c.latest = nil; c.currentRunId = nil
+    }
+
     @Test("endNow is a safe no-op when nothing is running")
     func endNowNoopWhenIdle() {
         resetToIdle()

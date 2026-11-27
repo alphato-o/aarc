@@ -331,7 +331,7 @@ extension WatchSession: @preconcurrency WCSessionDelegate {
         // outbound message cases that should never come back to us.
         case .hapticCue, .companionMessageDispatched, .gateCrossed,
              .prepareWorkout, .workoutStarted, .workoutPaused,
-             .workoutResumed, .workoutEnded,
+             .workoutResumed, .workoutEnded, .workoutEnding,
              .heartLine, .startAck, .startDeclined, .talkbackSend:
             break
         }
