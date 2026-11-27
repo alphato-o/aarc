@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { shiftMp3Gain } from "../lib/mp3gain";
 import { callElevenLabs, ElevenLabsError, TTS_MODEL, TTS_OUTPUT_FORMAT } from "../lib/elevenlabs";
 
 export interface Env {
@@ -109,7 +110,7 @@ export async function ttsHandler(request: Request, env: Env): Promise<Response> 
     try {
         const hit = await voices.get(cacheKey);
         if (hit) {
-            return new Response(hit.body, {
+            return new Response(louder(req.voiceId, await hit.arrayBuffer()), {
                 status: 200,
                 headers: { "content-type": "audio/mpeg", "x-tts-cache": "hit",
                            "cache-control": "public, max-age=86400" },
@@ -143,7 +144,7 @@ export async function ttsHandler(request: Request, env: Env): Promise<Response> 
         catch { /* cache write is best-effort */ }
     }
 
-    return new Response(audio, {
+    return new Response(louder(req.voiceId, audio), {
         status: 200,
         headers: {
             "content-type": "audio/mpeg",
@@ -151,6 +152,15 @@ export async function ttsHandler(request: Request, env: Env): Promise<Response> 
             "cache-control": "public, max-age=86400",
         },
     });
+}
+
+/// Jessica's voice renders about 11 dB under Ricky's; lift it at serve time
+/// (5 steps = +7.5 dB) so the cache keeps the untouched render.
+const VOICE_GAIN_STEPS: Record<string, number> = { qXT8GHnNNyIOcyf6WrH9: 5 };
+function louder(voiceId: string, audio: ArrayBuffer): ArrayBuffer {
+    const steps = VOICE_GAIN_STEPS[voiceId];
+    if (!steps) return audio;
+    try { return shiftMp3Gain(audio, steps); } catch { return audio; }
 }
 
 /// Direct EL generation with no cache — gateway fallback when CF is unreachable.
@@ -166,7 +176,7 @@ async function generateDirect(req: z.infer<typeof TTSRequestSchema>, env: Env): 
             similarityBoost: req.similarityBoost,
             style: req.style,
         });
-        return new Response(audio, {
+        return new Response(louder(req.voiceId, audio), {
             status: 200,
             headers: { "content-type": "audio/mpeg", "x-tts-via": "gateway-direct" },
         });
