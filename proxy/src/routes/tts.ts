@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { unwhisper } from "../lib/unwhisper";
 import { shiftMp3Gain } from "../lib/mp3gain";
 import { callElevenLabs, ElevenLabsError, TTS_MODEL, TTS_OUTPUT_FORMAT } from "../lib/elevenlabs";
 
@@ -63,6 +64,7 @@ export async function ttsHandler(request: Request, env: Env): Promise<Response> 
         return jsonError("invalid request", 400, { details: parsed.error.format() });
     }
     const req = parsed.data;
+    req.text = unwhisper(req.text) || req.text;
 
     // GATEWAY path: proxy generation to the CF worker's R2-cached /tts so a
     // line is generated ONCE and cached — this is what stops the hedge
