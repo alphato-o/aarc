@@ -72,7 +72,7 @@ const json = (data: unknown, init: ResponseInit = {}): Response =>
         headers: { "content-type": "application/json", ...(init.headers ?? {}) },
     });
 
-async function dispatch(request: Request, env: Env, url: URL): Promise<Response> {
+async function dispatch(request: Request, env: Env, url: URL, ctx?: ExecutionContext): Promise<Response> {
     // --- Host-based routing for the apex marketing site + dashboard host ---
     // One Worker is bound to multiple custom domains (api / my / apex). All
     // /api/*, /dash/auth/*, /ingest-* routes below are host-agnostic and stay
@@ -200,7 +200,7 @@ async function dispatch(request: Request, env: Env, url: URL): Promise<Response>
     }
 
     if (request.method === "POST" && url.pathname === "/tts") {
-        return ttsHandler(request, env);
+        return ttsHandler(request, env, ctx);
     }
 
     if (request.method === "GET" && url.pathname === "/dash") {
@@ -296,7 +296,7 @@ export default {
     async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
         const url = new URL(request.url);
         try {
-            return await dispatch(request, env, url);
+            return await dispatch(request, env, url, ctx);
         } catch (e) {
             // Last-resort guard: route handlers catch their own upstream
             // failures, so anything landing here is an unexpected bug.

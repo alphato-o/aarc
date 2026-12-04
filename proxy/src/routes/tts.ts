@@ -21,6 +21,7 @@ export interface Env {
     /// Proxy stub that throws on access, so `!env.VOICES` was always false and
     /// the gateway silently took the CF path, generated fresh, and never cached.
     TTS_PROXY_ORIGIN?: string;
+    DB?: D1Database;
 }
 
 /// Stable cache key for a TTS request — same voice + text + params → same key.
@@ -52,7 +53,7 @@ const TTSRequestSchema = z.object({
     style: z.number().min(0).max(1).optional(),
 });
 
-export async function ttsHandler(request: Request, env: Env): Promise<Response> {
+export async function ttsHandler(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     let body: unknown;
     try {
         body = await request.json();
@@ -109,9 +110,16 @@ export async function ttsHandler(request: Request, env: Env): Promise<Response> 
     if (!voices) return await generateDirect(req, env);
 
     const cacheKey = await ttsCacheKey(req);
+    // Which take answered which line: the race video is rebuilt from this.
+    const logTake = (hit: boolean) => {
+        if (!env.DB || !ctx) return;
+        ctx.waitUntil(env.DB.prepare("INSERT INTO tts_log (at, voice_id, text, cache_key, hit) VALUES (?, ?, ?, ?, ?)")
+            .bind(Date.now(), req.voiceId, req.text, cacheKey, hit ? 1 : 0).run().then(() => undefined, () => undefined));
+    };
     try {
         const hit = await voices.get(cacheKey);
         if (hit) {
+            logTake(true);
             return new Response(louder(req.voiceId, await hit.arrayBuffer()), {
                 status: 200,
                 headers: { "content-type": "audio/mpeg", "x-tts-cache": "hit",
@@ -144,6 +152,7 @@ export async function ttsHandler(request: Request, env: Env): Promise<Response> 
     if (cacheKey) {
         try { await voices.put(cacheKey, audio, { httpMetadata: { contentType: "audio/mpeg" } }); }
         catch { /* cache write is best-effort */ }
+        logTake(false);
     }
 
     return new Response(louder(req.voiceId, audio), {

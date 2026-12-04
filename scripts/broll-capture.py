@@ -72,6 +72,55 @@ def r2_get(key, dest):
     return r.returncode == 0 and dest.exists() and dest.stat().st_size > 0
 
 
+def norm_line(text):
+    return re.sub(r"[^a-z0-9]+", "", re.sub(r"\[[^\]]*\]", "", (text or "").lower()))
+
+
+# The server serves this voice 7.5 dB up (tts.ts VOICE_GAIN_STEPS); the cache holds the raw take.
+SERVE_GAIN_DB = {"qXT8GHnNNyIOcyf6WrH9": 7.5}
+
+
+def recover_from_tts_log(timeline, out, start_ms, end_ms):
+    """Lines the phone never uploaded: find the take the server answered with (D1 tts_log)."""
+    missing = [r for r in timeline if r.get("lane") == "voice" and r.get("voiceId") not in (None, "", "local")
+               and not (r.get("audio") and (out / r["audio"]).exists())]
+    if not missing:
+        return 0
+    rows = d1(f"SELECT at, voice_id, text, cache_key FROM tts_log WHERE at BETWEEN {start_ms - 4 * 86400000} AND {end_ms + 120000} ORDER BY at")
+    takes = {}
+    for row in rows:
+        takes.setdefault((row["voice_id"], norm_line(row["text"])), []).append((int(row["at"]), row["cache_key"]))
+    jobs = {}
+    for rec in missing:
+        cands = takes.get((rec["voiceId"], norm_line(rec["text"])))
+        if not cands:
+            continue
+        before = [c for c in cands if c[0] <= rec["ms"] + 60000]
+        key = (before or cands)[-1][1]
+        name = "tts-" + key.rsplit("/", 1)[-1]
+        rec["audio"] = f"audio/{name}"
+        jobs[key] = (out / "audio" / name, rec["voiceId"])
+
+    def pull(item):
+        key, (dest, voice) = item
+        if dest.exists() and dest.stat().st_size > 0:
+            return True
+        raw = dest.with_suffix(".raw.mp3")
+        if not r2_get(key, raw):
+            return False
+        gain = SERVE_GAIN_DB.get(voice)
+        if gain:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-filter:a", f"volume={gain}dB",
+                            "-b:a", "128k", str(dest)], capture_output=True)
+            raw.unlink(missing_ok=True)
+        else:
+            raw.rename(dest)
+        return dest.exists() and dest.stat().st_size > 0
+
+    with cf.ThreadPoolExecutor(6) as pool:
+        return sum(pool.map(pull, jobs.items()))
+
+
 def duration(path):
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
                        capture_output=True, text=True)
@@ -460,6 +509,9 @@ def main():
         with cf.ThreadPoolExecutor(6) as pool:
             ok = dict(zip([f[1] for f in fetch], pool.map(lambda f: r2_get(*f), fetch)))
         fetched = sum(ok.values())
+    recovered = 0
+    if not args.no_audio:
+        recovered = recover_from_tts_log(timeline, out, start_ms, end_ms)
     for rec in timeline:
         if rec.get("audio"):
             p = out / rec["audio"]
@@ -488,14 +540,14 @@ def main():
         "endedAt": iso_of(end_ms),
         "durationS": round((end_ms - start_ms) / 1000, 1),
         "counts": counts,
-        "audioFiles": {"wanted": len(fetch), "fetched": fetched},
+        "audioFiles": {"wanted": len(fetch), "fetched": fetched, "recoveredFromTtsLog": recovered},
         "voiceNotesAfter": [{"noteId": n["note_id"], "at": n["created_at"], "audioKey": n["audio_key"],
                              "durationS": n["duration_s"], "text": n["clean_text"] or n["raw_text"]} for n in notes],
         "sources": ["D1 run_events", "D1 agent_thread", "D1 voice_note", "R2 aarc-voices", "agent session transcript"],
         "capturedAt": iso_of(int(datetime.now(timezone.utc).timestamp() * 1000)),
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False))
-    print(f"{out}: {len(timeline)} records {counts}, audio {fetched}/{len(fetch)}")
+    print(f"{out}: {len(timeline)} records {counts}, audio {fetched}/{len(fetch)}, recovered {recovered}")
 
 
 if __name__ == "__main__":
