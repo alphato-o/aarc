@@ -44,6 +44,7 @@ export interface Course {
     city?: string[];
     finish?: string;
     terrain?: string;
+    turnarounds?: { m: number; name: string }[];
 }
 
 const COURSES: Record<string, Course> = {
@@ -78,7 +79,7 @@ function fmtKm(m: number): string { return (m / 1000).toFixed(1); }
 /// reads long, several hundred metres by km 30, so the book read by watch
 /// distance runs ahead of him. A GPS fix within 150 m of the route wins; the
 /// search stays near the watch distance so the out-and-back legs (turns at
-/// km 12.5 and 27) cannot swap. No fix, or off the route: the watch distance.
+/// the turnarounds) cannot swap. No fix, or off the route: the watch distance.
 export function onCourseMeters(raceMode: string | undefined, watchMeters: number, lat?: number, lon?: number): number {
     const course = courseFor(raceMode);
     if (!course || lat == null || lon == null || !course.polyline.length) return watchMeters;
@@ -143,8 +144,12 @@ export function courseBlock(course: Course, distanceMeters: number): string[] {
         out.push(`- next, in ${Math.round(inM / 100) * 100} m: km ${next.km}${next.street ? ` on ${next.street}` : ""}${next.landmarks.length ? `, ${next.landmarks.slice(0, 3).join(", ")}` : ""}${next.note ? `. ${next.note}` : ""}`);
     }
     if (after && after.note) out.push(`- then: ${after.note}`);
-    const station = course.km.find((k) => k.km * 1000 > d && k.stations && k.stations.length);
-    if (station) out.push(`- next aid station: km ${station.km}, ${Math.round((station.km * 1000 - d) / 100) * 100} m ahead (${station.stations!.join(", ")})`);
+    // A half-kilometre station is filed under its whole kilometre ("medical (7.5 km)").
+    const stationM = (k: CourseKm) => k.km * 1000 + (k.stations?.some((x) => x.includes(".5 km")) ? 500 : 0);
+    const station = course.km.find((k) => k.stations && k.stations.length && stationM(k) > d);
+    if (station) out.push(`- next aid station: km ${fmtKm(stationM(station))}, ${Math.round((stationM(station) - d) / 100) * 100} m ahead (${station.stations!.join(", ")})`);
+    const turn = course.turnarounds?.find((t) => t.m > d && t.m - d < 3000);
+    if (turn) out.push(`- next turnaround: ${Math.round((turn.m - d) / 100) * 100} m ahead, at ${turn.name} (km ${fmtKm(turn.m)}); he runs back along the same road after it`);
     // The watch reads long on a race, so near the end the book, not the
     // number, says where the finish is (founder, 2026-10-18).
     out.push(course.totalM - d > 400

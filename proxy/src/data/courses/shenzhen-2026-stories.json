@@ -4,7 +4,7 @@
   "The name means deep drains: a 圳 (zhen) is a ditch between rice paddies. One of the world's great tech cities is named after an irrigation ditch.",
   "The slogan of the place was painted on a board in Shekou in the early 1980s: Time is money, efficiency is life. In the mid 1980s the Guomao tower went up at a floor every three days, and the country called that Shenzhen speed.",
   "The city's official emblem is a bull pulling up a tree root, the Pioneering Bull: the statue stands outside the old party offices in the east of town. The city likes to describe itself as an ox that cleared wasteland.",
-  "This course is point to point: it starts in Futian, the business centre, crosses all of Nanshan, the tech district, and ends in Bao'an, the old county the whole city was carved out of. Hong Kong is in view across the bay for five kilometres.",
+  "This course is point to point: it starts in Futian, the business centre, crosses all of Nanshan, the tech district, and ends in Bao'an, the old county the whole city was carved out of. It has three turnarounds: on the bay at about 17.6 km, north of Shennan Avenue at about 25.1 km, and at the Qianhai Stone at about 36.7 km. Hong Kong is in view across the bay for about five kilometres.",
   "It is a December race because the rest of the year is too hot. Even so it runs warm and humid: twenty degrees and more by mid-morning, where his first marathon, Tianjin in October, was run in twelve."
  ],
  "stories": [
@@ -15,28 +15,52 @@
    "text": "He starts under the Civic Center, the city hall whose roof is one curved sheet nearly half a kilometre long, built to look like a great bird, the roc, opening its wings. Lotus Hill is behind it and the city's central axis runs south from its doors. Thirty thousand runners go off under the wing."
   },
   {
-   "atM": 1500,
+   "atM": 1300,
    "span": 600,
    "title": "Shennan Avenue",
    "text": "Shennan Avenue is the spine of the city, about twenty five kilometres east to west. Its first two kilometres were laid around 1980, when the zone was founded. He will spend about sixteen of his forty two kilometres on it, in two visits."
   },
   {
-   "atM": 3200,
+   "atM": 2200,
    "span": 600,
    "title": "Deep drains",
    "text": "The city's name, Shenzhen, means deep drains, after the ditches between the rice paddies. Forty five years ago this stretch of avenue was fields and fish ponds. Every tower he can see is younger than he is."
   },
   {
-   "atM": 5600,
+   "atM": 3100,
+   "span": 500,
+   "title": "Honey Lake",
+   "text": "Honey Lake, on his right, was lychee orchards and a reservoir until the 1980s, when one of the first amusement parks in China opened on it. The rides are long gone; the land is being turned into the city's new financial district, which tells you which business paid better."
+  },
+  {
+   "atM": 4100,
+   "span": 500,
+   "title": "General Che's temple",
+   "text": "This office district is Chegongmiao, named after a temple to General Che, a Song dynasty commander worshipped around the Pearl River delta as a protector against plague. Nobody working in these towers could point to where the temple stood."
+  },
+  {
+   "atM": 5300,
    "span": 600,
    "title": "Shenzhen speed",
    "text": "In the mid 1980s the Guomao building, then the tallest in China, was raised at one floor every three days. The country named the pace Shenzhen speed. It is the only standard this city respects, and he is being measured against it today."
   },
   {
-   "atM": 7300,
+   "atM": 6050,
+   "span": 500,
+   "title": "The garden expo",
+   "text": "The park on his right was built for China's international garden expo in 2004, with dozens of show gardens from cities across the country on one hillside. This dip is also the lowest point of Shennan Avenue and the line where Futian ends and Nanshan begins."
+  },
+  {
+   "atM": 6800,
    "span": 500,
    "title": "All of China in an afternoon",
    "text": "On his left is Splendid China, opened in 1989: the Great Wall, the Forbidden City and the Potala Palace as miniatures in one park. It was the first of the theme parks of OCT, Overseas Chinese Town, built on what had been a state farm for returned overseas Chinese."
+  },
+  {
+   "atM": 7800,
+   "span": 500,
+   "title": "Overseas Chinese Town",
+   "text": "Overseas Chinese Town began in 1985 as a state enterprise meant to draw investment from Chinese abroad. Its planners kept the hills and the trees, which is why these two kilometres are the greenest of the avenue. Its old factories became the OCT Loft art district; the He Xiangning Art Museum here opened in 1997."
   },
   {
    "atM": 8700,
@@ -45,49 +69,61 @@
    "text": "Window of the World, opened in 1994, sits on his left: the pyramids, the Taj Mahal and an Eiffel Tower at one third scale, a hundred and eight metres of it, visible over the trees. In the nineties most people here could not get a passport, so the city built abroad at home."
   },
   {
-   "atM": 10400,
+   "atM": 9700,
    "span": 500,
-   "title": "The left turn",
-   "text": "Ten kilometres of Shennan Avenue done; he turns south onto Shahe West Road beside the Dasha River, the stream that runs through the middle of Nanshan down to the bay. Everything from here to halfway is an out and back to the sea."
+   "title": "Handshake buildings",
+   "text": "Baishizhou, on both sides of him, was Shenzhen's biggest urban village: about a hundred and fifty thousand people in a couple of thousand tenements built so close that neighbours could shake hands between windows. For forty years it was the first cheap bed for anyone arriving to try the city. It is being demolished block by block for towers."
   },
   {
-   "atM": 11400,
+   "atM": 10450,
+   "span": 500,
+   "title": "The left turn",
+   "text": "Ten and a half kilometres of Shennan Avenue done. He crosses the Dasha River, the stream that runs through the middle of Nanshan down to the bay, and goes round a motorway loop ramp to come out heading south on Shahe West Road. Everything from here to halfway is an out and back to the sea."
+  },
+  {
+   "atM": 11900,
    "span": 600,
    "title": "Yuehai subdistrict",
    "text": "He is in Yuehai, a subdistrict of a few square kilometres that was reclaimed mud in the 1990s. Tencent, ZTE and DJI all grew up here, and Huawei began a few kilometres away. During the trade war the joke in China was that America was not fighting a country, it was fighting one subdistrict office."
   },
   {
-   "atM": 13200,
+   "atM": 13300,
+   "span": 500,
+   "title": "The Spring Cocoon",
+   "text": "The white lattice coming up on his right is the Shenzhen Bay Sports Centre, called the Spring Cocoon, built for the 2011 Universiade. Stadium, arena and pool sit under one steel shell. Binhai Avenue, which he has just passed under, ran along the shoreline when it opened in 1999; everything seaward of it has been filled in since."
+  },
+  {
+   "atM": 14000,
    "span": 500,
    "title": "The torch",
    "text": "The tower by the water is the cauldron of the 2011 Universiade, the world student games, which is when the bay front he is about to run was finished. The park was sea until the 2000s; this whole shore is landfill with a lawn on it."
   },
   {
-   "atM": 14300,
+   "atM": 14800,
    "span": 500,
    "title": "Friday's park",
    "text": "Talent Park, on his left, is where he ran five kilometres on Friday morning at five thirty seven a kilometre with a sore right ankle, two days before a marathon. The park is named for the engineers the city imports. One of the bridges over its lake is named for pi."
   },
   {
-   "atM": 15200,
+   "atM": 15700,
    "span": 600,
    "title": "Hong Kong, on the left",
    "text": "The hills across the water are Hong Kong: the New Territories, with the Mai Po marshes on the shoreline. The bay between is the wintering ground for tens of thousands of migratory birds, including the rare black-faced spoonbill. In the 1960s and 70s people swam this water at night to get to Hong Kong."
   },
   {
-   "atM": 16300,
+   "atM": 16800,
    "span": 500,
    "title": "The bridge",
-   "text": "The long bridge ahead is the Shenzhen Bay Bridge, five and a half kilometres, opened in 2007. Traffic on it keeps left, Hong Kong style, and swaps sides at the port on this shore. He turns around just short of it, by the bay sports park."
+   "text": "The long bridge ahead is the Shenzhen Bay Bridge, five and a half kilometres, opened in 2007. Traffic on it keeps left, Hong Kong style, and swaps sides at the port on this shore. He runs under its landing, turns around about half a kilometre past it by the Sea Breeze sports park, and comes back under it again."
   },
   {
-   "atM": 17200,
+   "atM": 17900,
    "span": 500,
    "title": "Shekou, behind him",
    "text": "The headland he just turned his back on is Shekou. In 1979, a year before the Special Economic Zone, a state shipping company was allowed to blast a hill there and open China's first export zone. The man who ran it, Yuan Geng, put up the board that read: Time is money, efficiency is life."
   },
   {
-   "atM": 19000,
+   "atM": 19300,
    "span": 500,
    "title": "The port",
    "text": "Shenzhen Bay Port, beside him, is one building with two jurisdictions inside it: mainland officers on one side of the hall and Hong Kong officers on the other, under a lease that lets Hong Kong law apply on a patch of Shenzhen soil."
@@ -96,73 +132,115 @@
    "atM": 21100,
    "span": 500,
    "title": "Halfway",
-   "text": "Half the marathon, twenty one point one kilometres, lands on Shahe West Road beside the bay, a few hundred metres from where he ran on Friday. His first marathon, Tianjin, took four hours forty."
+   "text": "Half the marathon, twenty one point one kilometres, lands on Shahe West Road beside the bay, about a kilometre north of where he ran on Friday. His first marathon, Tianjin, took four hours forty."
   },
   {
-   "atM": 24200,
+   "atM": 22300,
+   "span": 500,
+   "title": "The old shoreline",
+   "text": "He passes back under Binhai Avenue here. When that road opened in 1999 it was the coast road, with the tide on its south side. Every metre he has run since the fourteen kilometre mark, the parks, the sports centre and the bridge landing, was sea within his lifetime."
+  },
+  {
+   "atM": 23300,
+   "span": 500,
+   "title": "The eco park",
+   "text": "The glass blocks on his left are the Shenzhen Bay Science and Technology Eco Park, a city-owned campus built in the 2010s to keep growing companies from leaving Nanshan for cheaper districts. Office rents around here are among the highest in mainland China."
+  },
+  {
+   "atM": 24300,
    "span": 500,
    "title": "The stub",
-   "text": "The course crosses Shennan Avenue and runs one kilometre further north for no reason except arithmetic: the organisers needed two more kilometres to make forty two. He turns by China Resources City, built on Dachong, once one of the largest urban villages in Shenzhen, cleared in the 2010s."
+   "text": "The course crosses Shennan Avenue and runs one kilometre further north for no reason except arithmetic: the organisers needed two more kilometres to make forty two. He turns just past the twenty five kilometre mat, by China Resources City, built on Dachong, once one of the largest urban villages in Shenzhen, cleared in the 2010s."
   },
   {
-   "atM": 27200,
+   "atM": 27100,
+   "span": 500,
+   "title": "The Hi-Tech Park",
+   "text": "The Hi-Tech Industrial Park, both sides of him, was laid out in 1996 on eleven square kilometres. ZTE's headquarters tower is here on the avenue; Skyworth and Lenovo have the towers at this interchange. Shenzhen files more international patents than any other city in China, and most of them come from addresses near this road."
+  },
+  {
+   "atM": 27850,
    "span": 500,
    "title": "The university",
    "text": "Shenzhen University, on his left, was founded in 1983 and admitted students the same year, before most of its buildings existed. Pony Ma, who founded Tencent, studied computer science here, and so did three of his four co-founders."
   },
   {
-   "atM": 28000,
+   "atM": 28600,
    "span": 500,
    "title": "The penguin's tower",
    "text": "On his right is the Tencent Building, the company's first tower, finished in 2009. Tencent started in 1998 as five people copying an Israeli chat program in a borrowed office a few kilometres east; early on Pony Ma tried to sell the chat service and nobody would meet his price."
   },
   {
-   "atM": 29200,
+   "atM": 29650,
    "span": 500,
    "title": "The old county seat",
    "text": "Behind the buildings on his right is Nantou Ancient City. A county was first governed from here in the year 331, and for centuries the magistrate inside those walls administered the coast that later became Hong Kong. The city that calls itself forty five years old has a seventeen hundred year old town in it."
   },
   {
-   "atM": 30300,
+   "atM": 30400,
+   "span": 500,
+   "title": "The oldest park",
+   "text": "Zhongshan Park, on his right, is the oldest park in the city, laid out in 1925 beside the walls of Nantou and named for Sun Yat-sen. It is fifty five years older than the city it is in."
+  },
+  {
+   "atM": 31100,
    "span": 600,
    "title": "The second line",
    "text": "Where Shennan Avenue ends stood the Nantou checkpoint. Until the 2000s a patrolled fence, the second line, ran eighty odd kilometres around the Special Economic Zone, and Chinese citizens needed a pass to enter. Bao'an, ahead, was outside it. The fence was formally abolished in 2018. He crosses for free."
   },
   {
-   "atM": 32200,
+   "atM": 32250,
+   "span": 400,
+   "title": "Xin'an",
+   "text": "The district he has just entered is called Xin'an, new peace. That was the name of the whole county from the sixteenth century, and Xin'an County included all of what is now Hong Kong until the British leases. On old maps, Hong Kong is a corner of this place and not the other way round."
+  },
+  {
+   "atM": 32900,
    "span": 500,
    "title": "Qianhai",
    "text": "Over the Shuangjie River is Qianhai, fifteen square kilometres of land that was open sea and oyster beds until it was filled in. It was designated in 2010 as a zone for Hong Kong services and law, and most of what stands on it is less than ten years old."
   },
   {
-   "atM": 33300,
+   "atM": 33800,
    "span": 500,
    "title": "The dream factory",
    "text": "The low campus on Menghai Avenue is the Qianhai Shenzhen and Hong Kong Youth Innovation and Entrepreneur Hub, opened in 2014 and known as the Dream Factory, built to tempt young Hong Kong founders across the bay with cheap desks. Menghai itself means dream sea. A founder is running past it at walking pace."
   },
   {
-   "atM": 35900,
-   "span": 500,
-   "title": "The stone",
-   "text": "The turnaround is at the Qianhai Stone, a boulder with the zone's name cut into it, set on what was bare landfill a little over ten years ago. People queue to be photographed with a rock. He just has to go round it: it is the last turn of the day, and everything after it points at the finish."
+   "atM": 35750,
+   "span": 350,
+   "title": "The court",
+   "text": "On Qianhai Avenue he passes the Supreme People's Court's First Circuit Court, the first branch the top court opened outside Beijing, in 2015, and beside it its international commercial court. Qianhai was sold to investors as the place where Hong Kong style contract law meets the mainland, and this is the building that claim rests on."
   },
   {
-   "atM": 38500,
+   "atM": 36300,
+   "span": 500,
+   "title": "The stone",
+   "text": "The turnaround, at about thirty six point seven kilometres, is at the Qianhai Stone, a boulder with the zone's name cut into it, set on what was bare landfill a little over ten years ago. People queue to be photographed with a rock. He just has to go round it: it is the last turn of the day, and everything after it points at the finish."
+  },
+  {
+   "atM": 38600,
    "span": 600,
    "title": "Menghai, again",
    "text": "Menghai Avenue a second time, northbound, every tower already seen. The sea is two blocks to his left behind the towers and he will not see it. This is the stretch of the course with the least to look at and the most to do."
   },
   {
-   "atM": 40100,
+   "atM": 39200,
+   "span": 500,
+   "title": "Reclaimed",
+   "text": "Everything in sight on Menghai Avenue stands on fill: Qianhai was open water until it was dredged and packed with rock and soil through the 2000s. The towers are on piles driven through the old seabed, and the ground under his feet is younger than his company."
+  },
+  {
+   "atM": 40450,
    "span": 500,
    "title": "Back into Bao'an",
    "text": "Over the Shuangjie River again and he is in Bao'an for good. Bao'an is the name the whole area carried from the fourth century until 1979, when the county was renamed after its smallest market town, Shenzhen. The parent finishes the race; the child got the name."
   },
   {
-   "atM": 41700,
+   "atM": 41500,
    "span": 400,
    "title": "The wheel",
-   "text": "The ferris wheel ahead is Bay Glory, a hundred and twenty eight metres tall, opened in 2021 on the Bao'an waterfront. The finish is in Binhai Square beneath it, at the edge of Qianhai Bay."
+   "text": "The ferris wheel off to his left is Bay Glory, a hundred and twenty eight metres tall, opened in 2021 on the Bao'an waterfront. The finish arch is at Binhai Square, a few hundred metres north of it, at the edge of Qianhai Bay."
   }
  ]
 }

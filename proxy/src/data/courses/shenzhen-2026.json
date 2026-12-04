@@ -3,6 +3,22 @@
  "name": "Shenzhen Marathon (2026深圳马拉松)",
  "date": "6 December 2026",
  "totalM": 42195,
+ "finish": "海滨广场 (Bao'an Binhai Square, under the Bay Glory ferris wheel)",
+ "terrain": "The course is flat: gentle rises at the interchanges and the two river bridges into and out of Qianhai, nothing more. The heat and humidity are the difficulty, not the ground.",
+ "turnarounds": [
+  {
+   "m": 17550,
+   "name": "the Sea Breeze sports park on Wanghai Road, just past the Shenzhen Bay Bridge"
+  },
+  {
+   "m": 25120,
+   "name": "the Jintong interchange on Shahe West Road"
+  },
+  {
+   "m": 36660,
+   "name": "Qianhai Stone Park"
+  }
+ ],
  "km": [
   {
    "km": 0,
@@ -12,9 +28,10 @@
     "市民广场-水晶岛",
     "市民中心公园",
     "市民广场南广场",
-    "市民广场"
+    "市民广场",
+    "市民中心灯光秀"
    ],
-   "note": "Start on 深南大道 (Shennan Avenue) beside 深圳市民中心 (the Civic Center), its long winged roof on his right, 莲花山 (Lotus Hill) behind it; the corral is here. 07:00 gun, wave start.",
+   "note": "Start on 深南大道 (Shennan Avenue) in front of 深圳市民中心 (the Civic Center), on the city's central axis: the long winged roof on his right, 市民广场 (Civic Square) around him, 莲花山 (Lotus Hill) behind it. 07:00 gun, wave start.",
    "stations": [
     "water",
     "toilet",
@@ -26,11 +43,13 @@
    "district": "福田区",
    "street": "深南大道",
    "landmarks": [
-    "航天大厦",
+    "深圳广播电影电视集团(深南大道)",
+    "深南新洲立交桥",
     "航天大厦B座",
-    "航天大厦A座"
+    "航天大厦",
+    "广电大厦-SZMG电视演播厅"
    ],
-   "note": "West on 深南大道 (Shennan Avenue), north carriageway, out of the 福田 (Futian) business district; towers both sides, flat and wide.",
+   "note": "West on 深南大道 (Shennan Avenue), north carriageway, through 深南新洲立交 (the Xinzhou interchange); 广电大厦 (the Shenzhen broadcasting building) is on this stretch. Still 福田 (Futian).",
    "stations": null
   },
   {
@@ -38,11 +57,9 @@
    "district": "福田区",
    "street": "深南大道",
    "landmarks": [
-    "玫瑰路",
-    "东方玫瑰花园",
-    "梅岭社区居民委员会"
+    "东方玫瑰花园"
    ],
-   "note": "深南大道 past 香蜜湖 (Honey Lake); the avenue runs dead straight west with a planted median.",
+   "note": "深南大道 at 香梅路 (Xiangmei Road): dead straight west with a planted median. Toilets and a medical point around here.",
    "stations": null
   },
   {
@@ -50,12 +67,13 @@
    "district": "福田区",
    "street": "深南大道",
    "landmarks": [
+    "深圳金融文化中心(建设中)",
     "安徽大厦创展中心",
     "安徽大厦",
-    "深圳艺美汇医疗美容诊所",
-    "深圳市政协文史馆"
+    "深圳市政协文史馆",
+    "金茂深圳JW万豪酒店"
    ],
-   "note": "深南大道, banks and office blocks; still Futian, nothing to do but settle.",
+   "note": "深南大道 at 香蜜湖 (Honey Lake) and its interchange; 深圳金融文化中心 (the Financial Culture Centre) is going up beside it.",
    "stations": null
   },
   {
@@ -63,12 +81,13 @@
    "district": "福田区",
    "street": "深南大道",
    "landmarks": [
+    "东海国际中心B座",
+    "深圳东海朗廷酒店-会议厅",
+    "大庆大厦",
     "英龙大厦",
-    "英龙展业中心",
-    "耀华创建大厦",
-    "大庆大厦"
+    "世纪豪庭大厦"
    ],
-   "note": "深南大道 through 车公庙 (Chegongmiao), an office district of glass mid-rises.",
+   "note": "深南大道 through 车公庙 (Chegongmiao), an office district of glass mid-rises: 东海国际中心 (Donghai International Centre) and its Langham hotel.",
    "stations": null
   },
   {
@@ -76,13 +95,15 @@
    "district": "福田区",
    "street": "深南大道",
    "landmarks": [
+    "紫竹七道6号",
     "联泰大厦",
-    "办税服务厅",
-    "中华人民共和国财政部深圳监管局"
+    "东方银座"
    ],
-   "note": "深南大道 at 竹子林 (Zhuzilin): 5 km, first refreshment station.",
+   "note": "5 km at 竹子林 (Zhuzilin): timing mat and the first refreshment station. 55 minutes is the cut-off.",
    "stations": [
+    "timing mat",
     "refreshment",
+    "water",
     "toilet",
     "medical"
    ]
@@ -93,11 +114,12 @@
    "street": "深南大道",
    "landmarks": [
     "园博园2",
+    "迎宾广场(深圳国际园林花卉博览园)",
     "深圳国际园林花卉博览园-粤清园",
     "深圳国际园林花卉博览园-叠翠楼",
     "寻诗亭"
    ],
-   "note": "深南大道 beside 园博园 (the Garden Expo park) on his right; the Futian and Nanshan line is here.",
+   "note": "深南大道 beside 园博园 (the Garden Expo park) on his right: the low point of the avenue, and the line between Futian and Nanshan.",
    "stations": null
   },
   {
@@ -105,14 +127,16 @@
    "district": "南山区",
    "street": "深南大道",
    "landmarks": [
-    "锦绣中华-香妃墓",
-    "成吉思汗陵",
-    "锦绣中华-那达慕大会",
-    "居庸关八达岭(北京)"
+    "居庸关八达岭(北京)",
+    "御花园",
+    "锦绣花园图书室",
+    "锦绣中华-卢沟桥",
+    "深圳锦绣中华民俗村-长陵(北京)"
    ],
-   "note": "Into 华侨城 (OCT, Overseas Chinese Town): 锦绣中华 (Splendid China, the miniature park) on his left. 7.5 km water and food.",
+   "note": "Into 华侨城 (OCT, Overseas Chinese Town): 锦绣中华 (Splendid China, the miniature park) on his left. 7.5 km water, sponges and food.",
    "stations": [
     "water",
+    "sponges",
     "food",
     "toilet",
     "medical (7.5 km)"
@@ -123,39 +147,39 @@
    "district": "南山区",
    "street": "深南大道",
    "landmarks": [
-    "樱花阁",
-    "杜鹃阁",
-    "紫薇阁",
-    "玉兰阁"
+    "华·美术馆",
+    "刘人岛艺术馆",
+    "瓴·艺术空间",
+    "华侨城大厦O‘BOX",
+    "华侨城集团有限公司"
    ],
-   "note": "深南大道 through 华侨城, tree-lined; 世界之窗 (Window of the World) and its Eiffel Tower copy coming on the left.",
+   "note": "华侨城 (OCT): 华侨城大厦 (OCT Tower) and 华·美术馆 (the OCT art gallery), tree-lined; 世界之窗 (Window of the World) is next on the left.",
    "stations": null
   },
   {
    "km": 9,
    "district": "南山区",
    "street": "深南大道",
-   "landmarks": [
-    "世纪假日广场D座",
-    "世纪假日广场C座",
-    "世纪假日广场B座"
-   ],
-   "note": "Past 世界之窗 (Window of the World); 深南大道 dips toward 大沙河 (the Dasha River).",
+   "landmarks": [],
+   "note": "世界之窗 (Window of the World) on his left, its Eiffel Tower copy over the trees; 益田假日广场 (Holiday Plaza) on his right.",
    "stations": null
   },
   {
    "km": 10,
    "district": "南山区",
-   "street": "沙河西路",
+   "street": "深南大道",
    "landmarks": [
-    "沙河大桥",
-    "大沙河生态长廊绿道",
-    "深南沙河立交",
-    "万象天地T4座"
+    "祥景阁B座",
+    "深圳SoYoung青年旅舍世界之窗店",
+    "中海·深圳湾畔花园",
+    "深圳湾花园鹏飞苑",
+    "深圳国际市长交流中心格兰云天·阅酒店"
    ],
-   "note": "10 km at 深南沙河立交 (the Shennan and Shahe interchange): refreshment station, then left, south, onto 沙河西路 (Shahe West Road). 万象天地 (MixC World) towers here.",
+   "note": "10 km at 白石洲 (Baishizhou), just before 沙河东路 (Shahe East Road): timing mat and refreshment station. 1:30 is the cut-off. The interchange and the turn south are 600 m ahead.",
    "stations": [
+    "timing mat",
     "refreshment",
+    "water",
     "toilet",
     "medical"
    ]
@@ -165,12 +189,13 @@
    "district": "南山区",
    "street": "沙河西路",
    "landmarks": [
-    "金蝶软件园A座",
-    "金蝶研究院",
-    "金蝶软件园(高新南七道)",
-    "金蝶软件园B座"
+    "深南沙河立交",
+    "万象天地T4座",
+    "沙河大桥",
+    "大沙河生态长廊绿道",
+    "手技王(深圳万象天地)"
    ],
-   "note": "South on 沙河西路 through 粤海街道 (Yuehai subdistrict), the tech district: 金蝶 (Kingdee) software park, 科技园 (the Hi-Tech Park) to his right.",
+   "note": "深南沙河立交 (the Shennan and Shahe interchange): over 大沙河 (the Dasha River), round the loop ramp, and out heading south on 沙河西路 (Shahe West Road). 万象天地 (MixC World) towers above it.",
    "stations": null
   },
   {
@@ -178,13 +203,16 @@
    "district": "南山区",
    "street": "沙河西路",
    "landmarks": [
-    "大沙河",
-    "国实大厦",
-    "博海名苑"
+    "南山区党群服务中心新时代大讲堂",
+    "金蝶云大厦",
+    "云财研究院",
+    "金蝶软件园A座",
+    "金蝶研究院"
    ],
-   "note": "沙河西路 with 大沙河 (the Dasha River) alongside; apartment towers, the bay ahead. 12.5 km water and food.",
+   "note": "South on 沙河西路 through 粤海街道 (Yuehai subdistrict), the tech district: 金蝶软件园 (the Kingdee software park) at 白石路 (Baishi Road). 12.5 km water, sponges and food.",
    "stations": [
     "water",
+    "sponges",
     "food",
     "toilet",
     "medical (12.5 km)"
@@ -195,12 +223,13 @@
    "district": "南山区",
    "street": "沙河西路",
    "landmarks": [
-    "深圳湾公园B区",
-    "大运会火炬塔纪念广场-观景台",
-    "深圳湾公园流花山-观景台",
-    "后海二桥"
+    "大沙河",
+    "国实大厦",
+    "博海名苑",
+    "愈康荟",
+    "纯海岸雅居"
    ],
-   "note": "Under 滨海大道 (Binhai Avenue) and out to the bay: 深圳湾公园 (Shenzhen Bay Park) and the 大运会 (2011 Universiade) torch tower plaza.",
+   "note": "沙河西路 south, 大沙河 (the Dasha River) on his left and 高新南 (Hi-Tech Park South) on his right; under 滨海大道 (Binhai Avenue) at about 13.2 km.",
    "stations": null
   },
   {
@@ -208,12 +237,13 @@
    "district": "南山区",
    "street": "沙河西路",
    "landmarks": [
-    "深圳湾草地公园",
-    "东滨沙河西立交桥",
-    "弯月山谷公园",
-    "深圳人才公园儿童乐园"
+    "后海二桥",
+    "深圳湾公园B区",
+    "大运会火炬塔纪念广场-观景台",
+    "深圳湾公园流花山-观景台",
+    "环北沙河西立交桥"
    ],
-   "note": "Past 深圳人才公园 (Shenzhen Talent Park), where he ran his shakeout on Friday; then right onto 望海路 (Wanghai Road) along the water.",
+   "note": "Out onto the bay over 后海 (Houhai): 深圳湾体育中心 (the Shenzhen Bay Sports Centre, the Spring Cocoon) just behind on his right, the 大运会 (2011 Universiade) torch tower plaza on his left.",
    "stations": null
   },
   {
@@ -221,14 +251,17 @@
    "district": "南山区",
    "street": "望海路",
    "landmarks": [
-    "深圳湾口岸的士落客区",
-    "深圳湾公园日出剧场",
-    "深圳湾口岸离境私家车通道",
-    "深圳湾口岸离境旅游巴士通道"
+    "东滨沙河西立交桥",
+    "深圳人才公园儿童乐园",
+    "深圳湾草地公园",
+    "花海森林",
+    "弯月山谷公园"
    ],
-   "note": "望海路 (Wanghai Road) south with 深圳湾 (Shenzhen Bay) on his left and Hong Kong across the water: 15 km refreshment station by 日出剧场 (the Sunrise Theatre).",
+   "note": "15 km at 深圳人才公园 (Shenzhen Talent Park), where he ran on Friday: timing mat and refreshment station. 2:10 is the cut-off. 沙河西路 becomes 望海路 (Wanghai Road) here.",
    "stations": [
+    "timing mat",
     "refreshment",
+    "water",
     "toilet",
     "medical"
    ]
@@ -238,11 +271,10 @@
    "district": "南山区",
    "street": "望海路",
    "landmarks": [
-    "深圳湾公园观桥公园",
-    "深圳湾公园-深圳苏梅岛",
-    "港深西部公路出口(西北向)"
+    "深圳湾公园日出剧场",
+    "深圳湾公园"
    ],
-   "note": "望海路 past 观桥公园 (Bridge View Park): 深圳湾公路大桥 (the Shenzhen Bay Bridge to Hong Kong) is in front of him. The turnaround is at 16.8 km by 深圳湾运动公园 (the Bay sports park).",
+   "note": "望海路 (Wanghai Road) south along 深圳湾公园 (Shenzhen Bay Park), the bay and Hong Kong on his left; the 日出剧场 (Sunrise Theatre) lawn.",
    "stations": null
   },
   {
@@ -250,14 +282,16 @@
    "district": "南山区",
    "street": "望海路",
    "landmarks": [
-    "肯德基(海风广场kcoffeetruck)",
-    "深圳湾观海栈桥",
+    "深圳湾公园观桥公园",
     "深圳湾小型消防站",
-    "深圳湾公园海风运动公园"
+    "深圳湾公园-深圳苏梅岛",
+    "深圳湾消防局",
+    "深圳湾公园"
    ],
-   "note": "Turned, heading back north-east on 望海路; 蛇口 (Shekou) is behind him now. 17.5 km water, food and the first mist station.",
+   "note": "望海路 at 观桥公园 (Bridge View Park), where 深圳湾公路大桥 (the Shenzhen Bay Bridge to Hong Kong) leaves the shore. He runs under its approach; 17.5 km has water, sponges, food and the first mist station, and the turnaround is at about 17.6 km by 海风运动公园 (the Sea Breeze sports park).",
    "stations": [
     "water",
+    "sponges",
     "food",
     "mist",
     "toilet",
@@ -269,11 +303,13 @@
    "district": "南山区",
    "street": "望海路",
    "landmarks": [
-    "深圳湾公园C区婚庆公园-观景平台",
-    "深圳湾公园婚庆公园",
-    "深圳湾公园"
+    "深圳湾小型消防站",
+    "深圳湾公园观桥公园",
+    "深圳湾消防局",
+    "肯德基(海风广场kcoffeetruck)",
+    "深圳湾公园-深圳苏梅岛"
    ],
-   "note": "望海路 north, bay on his right now; wedding-photo lawns and the promenade.",
+   "note": "Turned: back past the bridge and north on 望海路, the bay on his right now.",
    "stations": null
   },
   {
@@ -281,12 +317,10 @@
    "district": "南山区",
    "street": "望海路",
    "landmarks": [
-    "续证大楼",
-    "深圳湾口岸(网约车入境)",
-    "深圳湾口岸(入境)",
-    "海关大厦"
+    "深圳湾公园C区婚庆公园-观景平台",
+    "深圳湾公园"
    ],
-   "note": "Past 深圳湾口岸 (Shenzhen Bay Port, the border crossing to Hong Kong), then left, north, back onto 沙河西路.",
+   "note": "望海路 north past the 婚庆公园 (wedding park) lawns; 深圳湾口岸 (Shenzhen Bay Port, the border crossing to Hong Kong) is behind the trees on his left.",
    "stations": null
   },
   {
@@ -294,14 +328,17 @@
    "district": "南山区",
    "street": "沙河西路",
    "landmarks": [
-    "深圳人才公园人才星光桥",
-    "后海大桥",
-    "π桥",
-    "深圳人才公园人才星光大道"
+    "东滨沙河西立交桥",
+    "弯月山谷公园",
+    "深圳湾草地公园",
+    "深圳人才公园儿童乐园",
+    "续证大楼"
    ],
-   "note": "20 km beside 深圳人才公园 (Talent Park) again, northbound: refreshment station.",
+   "note": "20 km back at 深圳人才公园 (Talent Park): timing mat and refreshment station. 2:50 is the cut-off. 望海路 becomes 沙河西路 again.",
    "stations": [
+    "timing mat",
     "refreshment",
+    "water",
     "toilet",
     "medical"
    ]
@@ -311,12 +348,13 @@
    "district": "南山区",
    "street": "沙河西路",
    "landmarks": [
-    "大运会火炬塔纪念广场",
-    "小沙山-观景平台",
-    "小沙山",
-    "赛艇广场"
+    "深圳湾公园流花山公园",
+    "后海二桥",
+    "深圳湾公园流花山-观景台",
+    "大运会火炬塔纪念广场-观景台",
+    "深圳湾公园B区"
    ],
-   "note": "Halfway, 21.1 km, on 沙河西路 by the Universiade torch tower plaza; 3:00 is the cut-off here.",
+   "note": "沙河西路 north past 流花山 (Liuhua Hill) and the torch tower plaza. The half marathon mat, 21.1 km, is just ahead: 3:00 is the cut-off there.",
    "stations": null
   },
   {
@@ -324,14 +362,16 @@
    "district": "南山区",
    "street": "沙河西路",
    "landmarks": [
-    "活力水岸",
-    "高新区社区居委会",
-    "高新区社区",
-    "高新区社区党委"
+    "赛艇广场",
+    "滨海沙河西立交",
+    "和鹭赛艇俱乐部",
+    "纯海岸雅居",
+    "博海名苑"
    ],
-   "note": "沙河西路 north through the Hi-Tech Park, 粤海街道 (Yuehai). 22.5 km water, food, mist.",
+   "note": "Under 滨海大道 (Binhai Avenue) by 赛艇广场 (the rowing plaza) on 大沙河. 22.5 km water, sponges, food and mist.",
    "stations": [
     "water",
+    "sponges",
     "food",
     "mist",
     "toilet",
@@ -343,10 +383,13 @@
    "district": "南山区",
    "street": "沙河西路",
    "landmarks": [
-    "长虹科技大厦",
-    "曙光大厦"
+    "深圳南山人力资源服务产业园",
+    "深圳湾科技生态园2区",
+    "南山区党群服务中心新时代大讲堂",
+    "深圳湾公安局",
+    "慧舍正念静观工作室"
    ],
-   "note": "沙河西路 north, crossing 深南大道 (Shennan Avenue) at 23.2 km and carrying on for a one-kilometre stub.",
+   "note": "沙河西路 north past 深圳湾科技生态园 (the Shenzhen Bay Science and Technology Eco Park).",
    "stations": null
   },
   {
@@ -354,12 +397,13 @@
    "district": "南山区",
    "street": "沙河西路",
    "landmarks": [
-    "华润城润府5期",
-    "华润城润玺二期",
-    "华润城润玺",
-    "南山外国语学校(集团)科华学校小学部"
+    "长虹科技大厦",
+    "大沙河生态长廊绿道",
+    "嘉联支付大厦",
+    "平安科技(深圳)有限公司",
+    "先健科技大厦"
    ],
-   "note": "The short northern stub: turnaround at 24.2 km by 金铜沙河西立交 (the Jintong interchange), 华润城 (China Resources City) on his left; then back south.",
+   "note": "Just short of 深南大道: he goes straight across 深南沙河立交 (the Shennan and Shahe interchange) at 24.1 km and on north for a one-kilometre stub.",
    "stations": null
   },
   {
@@ -367,14 +411,17 @@
    "district": "南山区",
    "street": "沙河西路",
    "landmarks": [
-    "沙河大桥",
-    "深南沙河立交",
-    "万象天地T4座",
-    "华润置地"
+    "金铜沙河西立交",
+    "华润城润府5期",
+    "华润城润玺二期",
+    "大沙河生态长廊儿童乐园",
+    "南山外国语学校(集团)科华学校小学部"
    ],
-   "note": "25 km: refreshment station, back at 深南沙河立交; right turn, west, onto 深南大道 again.",
+   "note": "25 km on the stub beside 华润城 (China Resources City): timing mat and refreshment station. 3:30 is the cut-off. The turnaround is about 100 m further, at 金铜沙河西立交 (the Jintong interchange).",
    "stations": [
+    "timing mat",
     "refreshment",
+    "water",
     "toilet",
     "medical"
    ]
@@ -383,8 +430,14 @@
    "km": 26,
    "district": "南山区",
    "street": "深南大道",
-   "landmarks": [],
-   "note": "West on 深南大道 past 万象天地 (MixC World) and 大冲 (Dachong).",
+   "landmarks": [
+    "深南沙河立交",
+    "万象天地T4座",
+    "沙河大桥",
+    "大沙河生态长廊绿道",
+    "手技王(深圳万象天地)"
+   ],
+   "note": "Back south to 深南沙河立交 and the ramp right, west, onto 深南大道 (Shennan Avenue) again, past 万象天地 (MixC World).",
    "stations": null
   },
   {
@@ -392,14 +445,16 @@
    "district": "南山区",
    "street": "深南大道",
    "landmarks": [
-    "深南科苑立交",
-    "功柔堂",
-    "深南花园裙房A区",
-    "深南花园-裙楼"
+    "深南科技立交桥",
+    "桑达科技大厦",
+    "朗景园",
+    "创维大厦A座",
+    "联想大厦"
    ],
-   "note": "深南大道 past 深圳大学 (Shenzhen University) on his left and the Hi-Tech Park on his right. 27.5 km water, food, mist.",
+   "note": "深南大道 at 深南科技立交 (the Science Park interchange): 科技园 (the Hi-Tech Park) both sides, 创维 (Skyworth) and 联想 (Lenovo) towers. 27.5 km water, sponges, food and mist.",
    "stations": [
     "water",
+    "sponges",
     "food",
     "mist",
     "toilet",
@@ -411,20 +466,27 @@
    "district": "南山区",
    "street": "深南大道",
    "landmarks": [
-    "腾讯",
-    "腾讯大厦",
-    "大族科技中心南座",
-    "大族科技中心"
+    "深大北天阶",
+    "威盛科技大厦",
+    "森那美大厦",
+    "中钢大厦西座",
+    "蓝凌大厦"
    ],
-   "note": "腾讯大厦 (the Tencent Building) on his right, the first Tencent tower; 大族 (Han's Laser) next door.",
+   "note": "深圳大学 (Shenzhen University) north gate on his left; 腾讯大厦 (the Tencent Building) on his right about half a kilometre on.",
    "stations": null
   },
   {
    "km": 29,
    "district": "南山区",
    "street": "深南大道",
-   "landmarks": [],
-   "note": "深南大道 at 南头古城 (Nantou Ancient City) on his right, the old county seat.",
+   "landmarks": [
+    "深圳南山科技园如家精选PLUS酒店",
+    "南山工商物价大厦",
+    "南山区泉园路工商物价大厦麒麟大厅",
+    "同乐工商所",
+    "深南南海立交"
+   ],
+   "note": "深南南海立交 (the Nanhai Avenue interchange); 南头 (Nantou) begins.",
    "stations": null
   },
   {
@@ -432,11 +494,17 @@
    "district": "南山区",
    "street": "深南大道",
    "landmarks": [
-    "振业同创汇"
+    "南头古城-关帝庙",
+    "南头古城牌坊",
+    "南头古城博物馆",
+    "南门公园",
+    "英达钰龙园"
    ],
-   "note": "30 km: refreshment station near the west end of 深南大道 at 南头 (Nantou), where the old 南头关 (Nantou checkpoint) stood. 4:15 is the cut-off.",
+   "note": "30 km at 南头古城 (Nantou Ancient City), its gate and 关帝庙 (Guandi temple) on his right: timing mat and refreshment station. 4:15 is the cut-off.",
    "stations": [
+    "timing mat",
     "refreshment",
+    "water",
     "toilet",
     "medical"
    ]
@@ -444,29 +512,31 @@
   {
    "km": 31,
    "district": "南山区",
-   "street": "宝安大道",
+   "street": "深南大道",
    "landmarks": [
-    "新城立交",
-    "中国中冶",
-    "天健悦湾府",
-    "前海中冶大厦"
+    "南山巡警",
+    "博雅红木馆",
+    "南山汽车站",
+    "丰庭保育园托育亲子",
+    "星海名城五期"
    ],
-   "note": "深南大道 has become 宝安大道 (Bao'an Avenue): over 新城立交, then 湖滨西路 (Hubin West Road) toward 前海 (Qianhai).",
+   "note": "The west end of 深南大道 past 中山公园 (Zhongshan Park), where the old 南头关 (Nantou checkpoint) stood; the road becomes 宝安大道 (Bao'an Avenue) and swings north-west.",
    "stations": null
   },
   {
    "km": 32,
    "district": "南山区",
-   "street": "梦海大道",
+   "street": "宝安大道",
    "landmarks": [
-    "梦海双界河桥",
-    "前海中心河",
-    "南方医科大学深圳医院行政楼",
-    "南方医科大学深圳医院学术会议中心"
+    "新城立交",
+    "草莓田美术·书法(新锦安校区)",
+    "波尔卡艺术传媒",
+    "宝安区社会治安综合治理中心"
    ],
-   "note": "Left, south, onto 梦海大道 (Menghai Avenue) over 双界河 (Shuangjie River) into 前海 (Qianhai); running against the normal traffic direction. 32.5 km water, food, mist.",
+   "note": "宝安大道 over 新城立交 (the Xincheng interchange) into 宝安 (Bao'an). At about 32.2 km a sharp left onto 湖滨西路 (Hubin West Road), run against the traffic direction. 32.5 km water, sponges, food and mist.",
    "stations": [
     "water",
+    "sponges",
     "food",
     "mist",
     "toilet",
@@ -478,11 +548,13 @@
    "district": "南山区",
    "street": "梦海大道",
    "landmarks": [
-    "香港大学青年科创学院",
-    "建滔总部大厦",
-    "平安信用卡大厦A塔"
+    "梦海双界河桥",
+    "前海中心河",
+    "南方医科大学深圳医院行政楼",
+    "南方医科大学深圳医院学术会议中心",
+    "深圳市宝安实验学校-养成楼"
    ],
-   "note": "梦海大道 south through 前海: 深港青年梦工场 (the Shenzhen and Hong Kong Youth Dream Factory), bank towers on reclaimed land.",
+   "note": "Left over 梦海双界河桥 (the Menghai bridge on the Shuangjie River) into 前海 (Qianhai), then south on 梦海大道 (Menghai Avenue), against the normal traffic direction.",
    "stations": null
   },
   {
@@ -490,26 +562,31 @@
    "district": "南山区",
    "street": "梦海大道",
    "landmarks": [
-    "华海金融创新中心C塔",
-    "华海金融创新中心",
-    "深圳图书馆前海湾分馆"
+    "香港大学青年科创学院",
+    "前海5号楼",
+    "平安信用卡大厦A塔",
+    "前海深港青年梦工场北区一期",
+    "平安信用卡大厦B塔"
    ],
-   "note": "梦海大道 south to 34.6 km, then right, west, onto 前海大道 (Qianhai Avenue); cranes and new towers.",
+   "note": "梦海大道 south: 前海深港青年梦工场 (the Shenzhen and Hong Kong Youth Dream Factory) and the 香港大学 (University of Hong Kong) innovation campus.",
    "stations": null
   },
   {
    "km": 35,
    "district": "南山区",
-   "street": "前海大道",
+   "street": "梦海大道",
    "landmarks": [
-    "桂湾公园",
-    "听海桂湾河桥",
-    "中集前海国际中心T3D座",
-    "中集产城前海公司城市展厅"
+    "华海金融创新中心C塔",
+    "华海金融创新中心",
+    "深圳图书馆前海湾分馆",
+    "岭南大学文化与创意研究院",
+    "IMD商学院中国管理发展中心"
    ],
-   "note": "35 km on 前海大道 by 桂湾公园 (Guiwan Park): refreshment station and mist. 5:00 is the cut-off.",
+   "note": "35 km on 梦海大道 at 滨海大道 (Binhai Avenue): timing mat, refreshment station and mist. 5:00 is the cut-off. The right turn onto 前海大道 (Qianhai Avenue) is 500 m ahead.",
    "stations": [
+    "timing mat",
     "refreshment",
+    "water",
     "toilet",
     "medical",
     "mist"
@@ -520,12 +597,13 @@
    "district": "南山区",
    "street": "前海大道",
    "landmarks": [
-    "前海石公园",
-    "夕阳广场",
-    "前海石",
-    "植藤·鱼屋寿司料理酒场"
+    "最高人民法院第一国际商事法庭",
+    "最高人民法院第一巡回法庭",
+    "最高人民法院第一巡回法庭诉讼服务中心",
+    "听海桂湾河桥",
+    "深圳前海CBD福朋喜来登酒店(装修中)"
    ],
-   "note": "前海石公园 (Qianhai Stone Park): the turnaround at 36 km, by the stone itself; the last turn of the day.",
+   "note": "North-west on 前海大道 (Qianhai Avenue) past 最高人民法院第一巡回法庭 (the Supreme People's Court's First Circuit Court), over 桂湾河 (the Guiwan River). The turnaround is at about 36.7 km by 前海石公园 (Qianhai Stone Park).",
    "stations": null
   },
   {
@@ -533,14 +611,16 @@
    "district": "南山区",
    "street": "前海大道",
    "landmarks": [
-    "中集产城前海公司城市展厅",
-    "乘乘大厦",
-    "前湾社区党群服务中心",
-    "中集前海国际中心T3D座"
+    "招商仁和人寿大厦",
+    "徕芬科技",
+    "嘉里中心T7座",
+    "深圳前海CBD福朋喜来登酒店(装修中)",
+    "MFG写字楼(前海嘉里中心)"
    ],
-   "note": "Back east on 前海大道 to 梦海大道. 37.5 km water, food, mist: the last food on the course.",
+   "note": "Turned at the stone: back south-east on 前海大道 past 嘉里中心 (Kerry Centre). 37.5 km water, sponges, food and mist: the last food on the course.",
    "stations": [
     "water",
+    "sponges",
     "food",
     "mist",
     "toilet",
@@ -552,11 +632,13 @@
    "district": "南山区",
    "street": "梦海大道",
    "landmarks": [
-    "华海金融创新中心C塔",
-    "华海金融创新中心",
-    "深圳图书馆前海湾分馆"
+    "沙田广场",
+    "中集前海国际中心T1A座",
+    "穗宝床垫(前海红星美凯龙)",
+    "园梦桥",
+    "中集产城前海公司城市展厅"
    ],
-   "note": "Left, north, on 梦海大道; the same towers in reverse, five kilometres to go.",
+   "note": "Left, north, onto 梦海大道 again; the same towers in reverse, four kilometres to go.",
    "stations": null
   },
   {
@@ -564,26 +646,30 @@
    "district": "南山区",
    "street": "梦海大道",
    "landmarks": [
-    "建滔总部大厦",
-    "华强金融大厦",
-    "香港大学青年科创学院"
+    "万象前海东广场",
+    "米仓食堂(万象前海)",
+    "深圳市前海公证处",
+    "前海人寿大厦"
    ],
-   "note": "梦海大道 north past the Dream Factory again.",
+   "note": "梦海大道 north past 万象前海 (MixC Qianhai).",
    "stations": null
   },
   {
    "km": 40,
-   "district": "宝安区",
+   "district": "南山区",
    "street": "梦海大道",
    "landmarks": [
-    "梦海双界河桥",
-    "南方医科大学深圳医院行政楼",
-    "南方医科大学深圳医院学术会议中心",
-    "前海中心河"
+    "中国国有资本风投大厦",
+    "前海太平金融大厦(建设中)",
+    "敏华控股大厦",
+    "深业云海湾花园",
+    "深圳南山前海城际酒店"
    ],
-   "note": "40 km: the last refreshment station and mist, back over 双界河 into 宝安 (Bao'an). 5:50 is the cut-off. Then left onto 湖滨西路 (Hubin West Road).",
+   "note": "40 km on 梦海大道: timing mat, the last refreshment station and mist. 5:50 is the cut-off. The bridge back over 双界河 into 宝安 is about 400 m ahead, then left onto 湖滨西路 (Hubin West Road).",
    "stations": [
+    "timing mat",
     "refreshment",
+    "water",
     "toilet",
     "medical",
     "mist"
@@ -593,8 +679,12 @@
    "km": 41,
    "district": "宝安区",
    "street": "海秀路",
-   "landmarks": [],
-   "note": "湖滨西路 west, then right, north, onto 海秀路 (Haixiu Road) through 宝安中心区 (Bao'an centre).",
+   "landmarks": [
+    "荟非遗杨坚平艺术空间",
+    "字觉书院",
+    "鸿荣源·熙龙湾二期"
+   ],
+   "note": "湖滨西路 has become 海秀路 (Haixiu Road), north-west through 宝安中心区 (Bao'an centre) past 新安 (Xin'an) metro station.",
    "stations": null
   },
   {
@@ -602,11 +692,12 @@
    "district": "宝安区",
    "street": "海秀路",
    "landmarks": [
-    "少儿图书馆",
-    "宝安区图书馆",
-    "宝安区图书馆24小时自助图书馆"
+    "龙光·世纪大厦B座",
+    "鹏城文学院",
+    "仁慈佑物",
+    "龙光·世纪大厦"
    ],
-   "note": "Finish at 海滨广场 (Bao'an Binhai Square) off 海秀路, 湾区之光 (the Bay Glory ferris wheel) close by; the last 195 m into the square.",
+   "note": "海秀路 at 宝华 (Baohua) station: the last 195 m to the arch at 海滨广场 (Bao'an Binhai Square), 湾区之光 (the Bay Glory ferris wheel) off to his left.",
    "stations": [
     "medical",
     "finish: refreshment, toilet, medical, timing"
@@ -615,2826 +706,3529 @@
  ],
  "polyline": [
   [
-   114.05958,
-   22.54059,
+   114.06008,
+   22.54045,
    0
   ],
   [
-   114.05889,
-   22.54061,
-   75
+   114.05949,
+   22.54046,
+   60
   ],
   [
-   114.05818,
-   22.54053,
-   150
+   114.05892,
+   22.54036,
+   120
   ],
   [
-   114.05808,
-   22.53987,
-   225
+   114.05835,
+   22.54025,
+   180
   ],
   [
-   114.05727,
-   22.53987,
+   114.05778,
+   22.54014,
+   240
+  ],
+  [
+   114.05721,
+   22.54003,
    300
   ],
   [
-   114.05645,
-   22.53987,
-   375
+   114.05663,
+   22.53998,
+   360
   ],
   [
-   114.05564,
-   22.53987,
-   450
+   114.05604,
+   22.53996,
+   420
   ],
   [
-   114.05493,
-   22.53977,
-   525
+   114.05546,
+   22.53995,
+   480
   ],
   [
-   114.05493,
-   22.53902,
+   114.05488,
+   22.53993,
+   540
+  ],
+  [
+   114.05429,
+   22.53991,
    600
   ],
   [
-   114.05451,
-   22.53906,
-   675
+   114.05371,
+   22.5399,
+   660
   ],
   [
-   114.05369,
-   22.53905,
-   750
+   114.05313,
+   22.53989,
+   720
   ],
   [
-   114.05288,
-   22.53904,
-   825
+   114.05254,
+   22.53987,
+   780
   ],
   [
-   114.05208,
-   22.53896,
+   114.05196,
+   22.53987,
+   840
+  ],
+  [
+   114.05138,
+   22.53985,
    900
   ],
   [
-   114.05127,
-   22.53894,
-   975
+   114.0508,
+   22.53982,
+   960
   ],
   [
-   114.05047,
-   22.53889,
-   1050
+   114.05021,
+   22.53981,
+   1020
   ],
   [
-   114.0503,
-   22.53818,
-   1125
+   114.04963,
+   22.53981,
+   1080
   ],
   [
-   114.04957,
-   22.53805,
+   114.04905,
+   22.5398,
+   1140
+  ],
+  [
+   114.04846,
+   22.53978,
    1200
   ],
   [
-   114.04876,
-   22.53804,
-   1275
+   114.04788,
+   22.53977,
+   1260
   ],
   [
-   114.04857,
-   22.53877,
-   1350
+   114.0473,
+   22.53977,
+   1320
   ],
   [
-   114.04782,
-   22.53893,
-   1425
+   114.04671,
+   22.53977,
+   1380
   ],
   [
-   114.04703,
-   22.53906,
+   114.04613,
+   22.53974,
+   1440
+  ],
+  [
+   114.04555,
+   22.53968,
    1500
   ],
   [
-   114.04627,
+   114.04497,
+   22.5396,
+   1560
+  ],
+  [
+   114.0444,
+   22.53952,
+   1620
+  ],
+  [
+   114.04382,
+   22.53942,
+   1680
+  ],
+  [
+   114.04325,
    22.53932,
-   1575
+   1740
   ],
   [
-   114.04546,
-   22.53926,
-   1650
-  ],
-  [
-   114.04466,
-   22.53916,
-   1725
-  ],
-  [
-   114.04385,
-   22.53903,
+   114.04267,
+   22.53923,
    1800
   ],
   [
-   114.04305,
-   22.53889,
-   1875
+   114.0421,
+   22.53914,
+   1860
   ],
   [
-   114.04225,
-   22.53875,
-   1950
+   114.04152,
+   22.53905,
+   1920
   ],
   [
-   114.04145,
-   22.53862,
-   2025
+   114.04095,
+   22.53894,
+   1980
   ],
   [
-   114.04065,
-   22.53848,
+   114.04038,
+   22.53884,
+   2040
+  ],
+  [
+   114.03981,
+   22.53874,
    2100
   ],
   [
-   114.03985,
-   22.53834,
-   2175
+   114.03923,
+   22.53864,
+   2160
   ],
   [
-   114.03905,
-   22.5382,
-   2250
+   114.03866,
+   22.53853,
+   2220
   ],
   [
-   114.03825,
-   22.53806,
-   2325
+   114.03809,
+   22.53843,
+   2280
   ],
   [
-   114.03745,
-   22.53793,
+   114.03751,
+   22.53833,
+   2340
+  ],
+  [
+   114.03694,
+   22.53823,
    2400
   ],
   [
-   114.03665,
-   22.5378,
-   2475
+   114.03637,
+   22.53813,
+   2460
   ],
   [
-   114.03585,
-   22.53766,
-   2550
+   114.03579,
+   22.53804,
+   2520
   ],
   [
-   114.03505,
-   22.53752,
-   2625
+   114.03522,
+   22.53794,
+   2580
   ],
   [
-   114.03425,
-   22.53739,
+   114.03464,
+   22.53784,
+   2640
+  ],
+  [
+   114.03407,
+   22.53774,
    2700
   ],
   [
-   114.03345,
+   114.0335,
+   22.53764,
+   2760
+  ],
+  [
+   114.03292,
+   22.53754,
+   2820
+  ],
+  [
+   114.03235,
+   22.53744,
+   2880
+  ],
+  [
+   114.03178,
+   22.53734,
+   2940
+  ],
+  [
+   114.0312,
    22.53725,
-   2775
-  ],
-  [
-   114.03276,
-   22.53698,
-   2850
-  ],
-  [
-   114.03196,
-   22.53692,
-   2925
-  ],
-  [
-   114.03125,
-   22.53685,
    3000
   ],
   [
-   114.0305,
-   22.53665,
-   3075
+   114.03063,
+   22.53715,
+   3060
   ],
   [
-   114.02974,
-   22.53646,
-   3150
+   114.03005,
+   22.53705,
+   3120
   ],
   [
-   114.02907,
-   22.53611,
-   3225
+   114.02948,
+   22.53695,
+   3180
   ],
   [
-   114.02901,
-   22.53545,
-   3300
+   114.02891,
+   22.53685,
+   3240
   ],
   [
    114.02833,
-   22.53548,
-   3375
+   22.53676,
+   3300
   ],
   [
-   114.02791,
-   22.53604,
-   3450
+   114.02776,
+   22.53666,
+   3360
   ],
   [
-   114.02711,
-   22.536,
-   3525
+   114.02719,
+   22.53656,
+   3420
   ],
   [
-   114.02629,
-   22.53601,
+   114.02661,
+   22.53647,
+   3480
+  ],
+  [
+   114.02604,
+   22.53637,
+   3540
+  ],
+  [
+   114.02546,
+   22.53628,
    3600
   ],
   [
-   114.02549,
+   114.02489,
+   22.53618,
+   3660
+  ],
+  [
+   114.02431,
+   22.53608,
+   3720
+  ],
+  [
+   114.02374,
+   22.53599,
+   3780
+  ],
+  [
+   114.02317,
    22.53589,
-   3675
+   3840
   ],
   [
-   114.02469,
-   22.53575,
-   3750
-  ],
-  [
-   114.02407,
-   22.53544,
-   3825
-  ],
-  [
-   114.0233,
-   22.53529,
+   114.02259,
+   22.53578,
    3900
   ],
   [
-   114.02268,
-   22.5354,
-   3975
+   114.02202,
+   22.53568,
+   3960
   ],
   [
-   114.02188,
-   22.53526,
-   4050
+   114.02145,
+   22.53557,
+   4020
   ],
   [
-   114.02108,
-   22.5351,
-   4125
+   114.02088,
+   22.53547,
+   4080
   ],
   [
-   114.02031,
-   22.53486,
+   114.0203,
+   22.53537,
+   4140
+  ],
+  [
+   114.01973,
+   22.53527,
    4200
   ],
   [
-   114.01951,
-   22.53474,
-   4275
+   114.01915,
+   22.53518,
+   4260
   ],
   [
-   114.01888,
-   22.53437,
-   4350
+   114.01858,
+   22.53509,
+   4320
   ],
   [
-   114.01829,
-   22.53395,
-   4425
+   114.018,
+   22.53499,
+   4380
   ],
   [
-   114.01749,
-   22.5338,
+   114.01743,
+   22.5349,
+   4440
+  ],
+  [
+   114.01686,
+   22.5348,
    4500
   ],
   [
-   114.01669,
-   22.53367,
-   4575
+   114.01628,
+   22.5347,
+   4560
   ],
   [
-   114.01589,
-   22.53353,
-   4650
+   114.01571,
+   22.5346,
+   4620
   ],
   [
-   114.01518,
-   22.53384,
-   4725
+   114.01514,
+   22.5345,
+   4680
   ],
   [
-   114.01442,
-   22.53393,
+   114.01456,
+   22.5344,
+   4740
+  ],
+  [
+   114.01399,
+   22.53431,
    4800
   ],
   [
-   114.01362,
-   22.53381,
-   4875
+   114.01341,
+   22.53422,
+   4860
   ],
   [
-   114.01281,
-   22.53371,
-   4950
+   114.01284,
+   22.53413,
+   4920
   ],
   [
-   114.01202,
-   22.53356,
-   5025
+   114.01226,
+   22.53403,
+   4980
   ],
   [
-   114.01122,
-   22.53342,
+   114.01169,
+   22.53394,
+   5040
+  ],
+  [
+   114.01111,
+   22.53385,
    5100
   ],
   [
-   114.01042,
-   22.53327,
-   5175
+   114.01054,
+   22.53375,
+   5160
   ],
   [
-   114.00966,
-   22.53305,
-   5250
+   114.00996,
+   22.53367,
+   5220
   ],
   [
-   114.00887,
-   22.53296,
-   5325
+   114.00939,
+   22.53358,
+   5280
   ],
   [
-   114.00808,
-   22.53299,
+   114.00881,
+   22.5335,
+   5340
+  ],
+  [
+   114.00824,
+   22.53338,
    5400
   ],
   [
-   114.00758,
-   22.53332,
-   5475
+   114.00767,
+   22.53327,
+   5460
   ],
   [
-   114.00678,
-   22.53318,
-   5550
+   114.0071,
+   22.53315,
+   5520
   ],
   [
-   114.00598,
-   22.53304,
-   5625
+   114.00653,
+   22.53303,
+   5580
   ],
   [
-   114.00518,
+   114.00597,
    22.53291,
+   5640
+  ],
+  [
+   114.00539,
+   22.53281,
    5700
   ],
   [
-   114.00438,
-   22.53278,
-   5775
+   114.00482,
+   22.53271,
+   5760
   ],
   [
-   114.00358,
-   22.53264,
-   5850
+   114.00424,
+   22.53261,
+   5820
   ],
   [
-   114.00278,
-   22.53248,
-   5925
+   114.00367,
+   22.53251,
+   5880
   ],
   [
-   114.00198,
-   22.53235,
+   114.0031,
+   22.53241,
+   5940
+  ],
+  [
+   114.00252,
+   22.53232,
    6000
   ],
   [
-   114.00117,
-   22.53224,
-   6075
-  ],
-  [
-   114.00036,
-   22.5322,
-   6150
-  ],
-  [
-   113.99955,
-   22.53218,
-   6225
-  ],
-  [
-   113.99874,
+   114.00195,
    22.53223,
+   6060
+  ],
+  [
+   114.00137,
+   22.53214,
+   6120
+  ],
+  [
+   114.00079,
+   22.53208,
+   6180
+  ],
+  [
+   114.00021,
+   22.53206,
+   6240
+  ],
+  [
+   113.99963,
+   22.53206,
    6300
   ],
   [
-   113.99793,
-   22.53232,
-   6375
+   113.99904,
+   22.53209,
+   6360
   ],
   [
-   113.99713,
-   22.53248,
-   6450
+   113.99846,
+   22.53214,
+   6420
   ],
   [
-   113.99634,
-   22.53265,
-   6525
+   113.99789,
+   22.53223,
+   6480
   ],
   [
-   113.99555,
-   22.53283,
+   113.99731,
+   22.53233,
+   6540
+  ],
+  [
+   113.99675,
+   22.53246,
    6600
   ],
   [
-   113.99477,
-   22.53304,
-   6675
+   113.99618,
+   22.5326,
+   6660
   ],
   [
-   113.99399,
-   22.53326,
-   6750
+   113.99562,
+   22.53274,
+   6720
   ],
   [
-   113.99321,
-   22.53346,
-   6825
+   113.99506,
+   22.53289,
+   6780
   ],
   [
-   113.9924,
-   22.53356,
+   113.9945,
+   22.53303,
+   6840
+  ],
+  [
+   113.99393,
+   22.53317,
    6900
   ],
   [
-   113.99159,
-   22.53361,
-   6975
+   113.99337,
+   22.5333,
+   6960
   ],
   [
-   113.99078,
-   22.53363,
-   7050
+   113.9928,
+   22.5334,
+   7020
   ],
   [
-   113.98996,
-   22.53364,
-   7125
+   113.99221,
+   22.53344,
+   7080
   ],
   [
-   113.98915,
-   22.53366,
+   113.99163,
+   22.53345,
+   7140
+  ],
+  [
+   113.99105,
+   22.53345,
    7200
   ],
   [
-   113.98833,
-   22.53367,
-   7275
+   113.99046,
+   22.53346,
+   7260
   ],
   [
-   113.98752,
-   22.53368,
-   7350
+   113.98988,
+   22.53347,
+   7320
   ],
   [
-   113.98671,
-   22.53369,
-   7425
+   113.9893,
+   22.53348,
+   7380
   ],
   [
-   113.98589,
-   22.53369,
+   113.98871,
+   22.53349,
+   7440
+  ],
+  [
+   113.98813,
+   22.5335,
    7500
   ],
   [
-   113.98508,
-   22.5337,
-   7575
+   113.98755,
+   22.53351,
+   7560
   ],
   [
-   113.98426,
-   22.53371,
-   7650
+   113.98696,
+   22.53352,
+   7620
   ],
   [
-   113.98345,
-   22.53373,
-   7725
+   113.98638,
+   22.53353,
+   7680
   ],
   [
-   113.98264,
-   22.53379,
+   113.9858,
+   22.53353,
+   7740
+  ],
+  [
+   113.98521,
+   22.53354,
    7800
   ],
   [
-   113.98186,
-   22.53399,
-   7875
+   113.98463,
+   22.53356,
+   7860
   ],
   [
-   113.98111,
-   22.53429,
-   7950
+   113.98405,
+   22.53357,
+   7920
   ],
   [
-   113.98039,
-   22.53463,
-   8025
+   113.98346,
+   22.53359,
+   7980
   ],
   [
-   113.97966,
-   22.53497,
+   113.98288,
+   22.53364,
+   8040
+  ],
+  [
+   113.98231,
+   22.53374,
    8100
   ],
   [
-   113.97893,
-   22.53531,
-   8175
+   113.98175,
+   22.53389,
+   8160
   ],
   [
-   113.9782,
-   22.53564,
-   8250
+   113.98121,
+   22.53411,
+   8220
   ],
   [
-   113.97746,
-   22.53595,
-   8325
+   113.98068,
+   22.53432,
+   8280
   ],
   [
-   113.97671,
-   22.53624,
+   113.98016,
+   22.53456,
+   8340
+  ],
+  [
+   113.97964,
+   22.53482,
    8400
   ],
   [
-   113.97596,
-   22.53653,
-   8475
+   113.97912,
+   22.53506,
+   8460
   ],
   [
-   113.97521,
-   22.53682,
-   8550
+   113.9786,
+   22.53531,
+   8520
   ],
   [
-   113.97445,
-   22.5371,
-   8625
+   113.97809,
+   22.53556,
+   8580
   ],
   [
-   113.9737,
-   22.53738,
+   113.97756,
+   22.53579,
+   8640
+  ],
+  [
+   113.97702,
+   22.53599,
    8700
   ],
   [
-   113.97294,
-   22.53765,
-   8775
+   113.97648,
+   22.5362,
+   8760
   ],
   [
-   113.97218,
-   22.53793,
-   8850
+   113.97594,
+   22.5364,
+   8820
   ],
   [
-   113.97145,
-   22.53826,
-   8925
+   113.9754,
+   22.5366,
+   8880
   ],
   [
-   113.9707,
-   22.53854,
+   113.97486,
+   22.5368,
+   8940
+  ],
+  [
+   113.97431,
+   22.537,
    9000
   ],
   [
-   113.96993,
-   22.53881,
-   9075
+   113.97377,
+   22.5372,
+   9060
   ],
   [
-   113.96924,
-   22.53917,
-   9150
+   113.97324,
+   22.53742,
+   9120
   ],
   [
-   113.96848,
-   22.53944,
-   9225
+   113.97271,
+   22.53764,
+   9180
   ],
   [
-   113.96772,
-   22.5397,
+   113.97216,
+   22.53783,
+   9240
+  ],
+  [
+   113.97161,
+   22.53801,
    9300
   ],
   [
-   113.96693,
-   22.53982,
-   9375
+   113.97106,
+   22.5382,
+   9360
   ],
   [
-   113.96618,
-   22.54009,
-   9450
+   113.97052,
+   22.5384,
+   9420
   ],
   [
-   113.96538,
-   22.54024,
-   9525
+   113.96998,
+   22.5386,
+   9480
   ],
   [
-   113.96471,
-   22.54037,
+   113.96944,
+   22.53879,
+   9540
+  ],
+  [
+   113.96891,
+   22.53903,
    9600
   ],
   [
-   113.96401,
-   22.54048,
-   9675
+   113.96839,
+   22.53926,
+   9660
   ],
   [
-   113.96322,
-   22.54062,
-   9750
+   113.96785,
+   22.53947,
+   9720
   ],
   [
-   113.96241,
-   22.54064,
-   9825
+   113.96731,
+   22.53968,
+   9780
   ],
   [
-   113.9616,
-   22.54064,
+   113.96677,
+   22.53989,
+   9840
+  ],
+  [
+   113.96623,
+   22.54009,
    9900
   ],
   [
-   113.96078,
-   22.54062,
-   9975
+   113.96566,
+   22.54019,
+   9960
   ],
   [
-   113.95997,
-   22.5406,
-   10050
+   113.96508,
+   22.5403,
+   10020
   ],
   [
-   113.95927,
-   22.54083,
-   10125
+   113.96451,
+   22.5404,
+   10080
   ],
   [
-   113.95952,
-   22.54085,
+   113.96394,
+   22.54049,
+   10140
+  ],
+  [
+   113.96335,
+   22.54053,
    10200
   ],
   [
-   113.95946,
-   22.5401,
-   10275
+   113.96277,
+   22.54054,
+   10260
   ],
   [
-   113.95942,
-   22.53934,
-   10350
+   113.96218,
+   22.54053,
+   10320
   ],
   [
-   113.95927,
-   22.5386,
-   10425
+   113.96158,
+   22.54053,
+   10380
   ],
   [
-   113.95892,
-   22.53793,
+   113.96099,
+   22.54052,
+   10440
+  ],
+  [
+   113.9604,
+   22.54051,
    10500
   ],
   [
-   113.95851,
-   22.53727,
-   10575
+   113.9598,
+   22.5405,
+   10560
   ],
   [
-   113.95812,
-   22.53661,
-   10650
+   113.95921,
+   22.54049,
+   10620
   ],
   [
-   113.95773,
-   22.53595,
-   10725
+   113.95861,
+   22.54049,
+   10680
   ],
   [
-   113.95734,
-   22.53529,
+   113.95808,
+   22.54067,
+   10740
+  ],
+  [
+   113.95783,
+   22.54114,
    10800
   ],
   [
-   113.95695,
-   22.53463,
-   10875
+   113.95814,
+   22.54159,
+   10860
   ],
   [
-   113.95655,
-   22.53397,
-   10950
+   113.9587,
+   22.54157,
+   10920
   ],
   [
-   113.95605,
-   22.53344,
-   11025
+   113.95892,
+   22.5411,
+   10980
   ],
   [
-   113.95566,
-   22.53278,
+   113.95891,
+   22.54055,
+   11040
+  ],
+  [
+   113.9589,
+   22.54,
    11100
   ],
   [
-   113.95532,
-   22.53209,
-   11175
+   113.95888,
+   22.53946,
+   11160
   ],
   [
-   113.9554,
-   22.53141,
-   11250
+   113.95877,
+   22.53892,
+   11220
   ],
   [
-   113.95529,
-   22.53067,
-   11325
+   113.95856,
+   22.53841,
+   11280
   ],
   [
-   113.95517,
-   22.52993,
+   113.95827,
+   22.53793,
+   11340
+  ],
+  [
+   113.95797,
+   22.53746,
    11400
   ],
   [
-   113.9551,
-   22.52918,
-   11475
+   113.9577,
+   22.53697,
+   11460
   ],
   [
-   113.95503,
-   22.52843,
-   11550
+   113.95752,
+   22.53646,
+   11520
   ],
   [
-   113.95496,
-   22.52768,
-   11625
+   113.95723,
+   22.53599,
+   11580
   ],
   [
-   113.95478,
-   22.52697,
+   113.95713,
+   22.53545,
+   11640
+  ],
+  [
+   113.95684,
+   22.53497,
    11700
   ],
   [
-   113.95472,
-   22.52622,
-   11775
+   113.95656,
+   22.53448,
+   11760
   ],
   [
-   113.95466,
-   22.52547,
-   11850
+   113.95628,
+   22.534,
+   11820
   ],
   [
-   113.95455,
-   22.52472,
-   11925
+   113.95599,
+   22.53352,
+   11880
   ],
   [
-   113.95453,
-   22.52398,
+   113.9557,
+   22.53305,
+   11940
+  ],
+  [
+   113.95542,
+   22.53256,
    12000
   ],
   [
-   113.95455,
-   22.52323,
-   12075
+   113.95522,
+   22.53205,
+   12060
   ],
   [
-   113.95439,
-   22.5225,
-   12150
+   113.95509,
+   22.53151,
+   12120
   ],
   [
-   113.95446,
-   22.52177,
-   12225
+   113.95505,
+   22.53097,
+   12180
   ],
   [
-   113.95452,
-   22.52108,
-   12300
-  ],
-  [
-   113.95444,
-   22.52033,
-   12375
-  ],
-  [
-   113.9544,
-   22.51961,
-   12450
-  ],
-  [
-   113.95455,
-   22.5189,
-   12525
-  ],
-  [
-   113.95429,
-   22.5182,
-   12600
-  ],
-  [
-   113.95434,
-   22.51745,
-   12675
-  ],
-  [
-   113.95462,
-   22.51675,
-   12750
+   113.95501,
+   22.53042,
+   12240
   ],
   [
    113.95498,
-   22.51608,
-   12825
+   22.52987,
+   12300
   ],
   [
-   113.95496,
-   22.51534,
+   113.95494,
+   22.52933,
+   12360
+  ],
+  [
+   113.95491,
+   22.52878,
+   12420
+  ],
+  [
+   113.95488,
+   22.52823,
+   12480
+  ],
+  [
+   113.95483,
+   22.52768,
+   12540
+  ],
+  [
+   113.95479,
+   22.52714,
+   12600
+  ],
+  [
+   113.95475,
+   22.52659,
+   12660
+  ],
+  [
+   113.95471,
+   22.52604,
+   12720
+  ],
+  [
+   113.95467,
+   22.5255,
+   12780
+  ],
+  [
+   113.95458,
+   22.52496,
+   12840
+  ],
+  [
+   113.95451,
+   22.52441,
    12900
   ],
   [
-   113.95449,
-   22.51474,
-   12975
+   113.95444,
+   22.52387,
+   12960
   ],
   [
-   113.95393,
-   22.51421,
-   13050
+   113.95437,
+   22.52332,
+   13020
   ],
   [
-   113.95365,
-   22.51372,
-   13125
+   113.95428,
+   22.52278,
+   13080
   ],
   [
-   113.95326,
-   22.51331,
+   113.9542,
+   22.52224,
+   13140
+  ],
+  [
+   113.95412,
+   22.52169,
    13200
   ],
   [
-   113.95314,
-   22.51256,
-   13275
+   113.95404,
+   22.52115,
+   13260
   ],
   [
-   113.95301,
-   22.51182,
-   13350
+   113.95397,
+   22.52061,
+   13320
   ],
   [
-   113.95282,
-   22.51115,
-   13425
+   113.95391,
+   22.52006,
+   13380
   ],
   [
-   113.95256,
-   22.51053,
+   113.95384,
+   22.51952,
+   13440
+  ],
+  [
+   113.95378,
+   22.51897,
    13500
   ],
   [
-   113.9524,
-   22.50979,
-   13575
+   113.95372,
+   22.51843,
+   13560
   ],
   [
-   113.95234,
-   22.50911,
-   13650
+   113.95365,
+   22.51788,
+   13620
   ],
   [
-   113.9524,
-   22.5084,
-   13725
+   113.95357,
+   22.51734,
+   13680
   ],
   [
-   113.95223,
-   22.50767,
+   113.9535,
+   22.51679,
+   13740
+  ],
+  [
+   113.95343,
+   22.51625,
    13800
   ],
   [
-   113.95205,
-   22.50693,
-   13875
+   113.95336,
+   22.51571,
+   13860
   ],
   [
-   113.95195,
-   22.50619,
-   13950
+   113.95328,
+   22.51516,
+   13920
   ],
   [
-   113.95249,
-   22.50571,
-   14025
+   113.95323,
+   22.51462,
+   13980
   ],
   [
-   113.95249,
-   22.50497,
+   113.95318,
+   22.51407,
+   14040
+  ],
+  [
+   113.9531,
+   22.51353,
    14100
   ],
   [
-   113.95238,
-   22.50426,
-   14175
+   113.95302,
+   22.51298,
+   14160
   ],
   [
-   113.95167,
-   22.50396,
-   14250
+   113.95294,
+   22.51244,
+   14220
   ],
   [
-   113.95147,
-   22.50417,
-   14325
+   113.95285,
+   22.5119,
+   14280
   ],
   [
-   113.95178,
-   22.50355,
+   113.95274,
+   22.51136,
+   14340
+  ],
+  [
+   113.95262,
+   22.51082,
    14400
   ],
   [
-   113.95191,
-   22.50288,
-   14475
+   113.95251,
+   22.51029,
+   14460
   ],
   [
-   113.95184,
-   22.5022,
-   14550
+   113.95239,
+   22.50975,
+   14520
   ],
   [
-   113.95162,
-   22.50154,
-   14625
+   113.95228,
+   22.50921,
+   14580
   ],
   [
-   113.95158,
-   22.50087,
+   113.95216,
+   22.50867,
+   14640
+  ],
+  [
+   113.95203,
+   22.50814,
    14700
   ],
   [
-   113.95162,
-   22.50018,
-   14775
+   113.95192,
+   22.5076,
+   14760
   ],
   [
-   113.95165,
-   22.4995,
-   14850
-  ],
-  [
-   113.95166,
-   22.49881,
-   14925
-  ],
-  [
-   113.95164,
-   22.49813,
-   15000
-  ],
-  [
-   113.9516,
-   22.49744,
-   15075
-  ],
-  [
-   113.95155,
-   22.49676,
-   15150
-  ],
-  [
-   113.95149,
-   22.49607,
-   15225
-  ],
-  [
-   113.95144,
-   22.49539,
-   15300
-  ],
-  [
-   113.9514,
-   22.4947,
-   15375
-  ],
-  [
-   113.95139,
-   22.49402,
-   15450
-  ],
-  [
-   113.9514,
-   22.49333,
-   15525
-  ],
-  [
-   113.95143,
-   22.49264,
-   15600
-  ],
-  [
-   113.95148,
-   22.49196,
-   15675
-  ],
-  [
-   113.95155,
-   22.49128,
-   15750
-  ],
-  [
-   113.95165,
-   22.4906,
-   15825
-  ],
-  [
-   113.95176,
-   22.48992,
-   15900
-  ],
-  [
-   113.95188,
-   22.48924,
-   15975
-  ],
-  [
-   113.95184,
-   22.48856,
-   16050
+   113.95182,
+   22.50706,
+   14820
   ],
   [
    113.95171,
-   22.48795,
-   16125
+   22.50652,
+   14880
   ],
   [
-   113.95126,
-   22.48741,
-   16200
-  ],
-  [
-   113.95065,
-   22.48702,
-   16275
-  ],
-  [
-   113.95011,
-   22.48663,
-   16350
-  ],
-  [
-   113.94951,
-   22.48623,
-   16425
-  ],
-  [
-   113.94887,
-   22.48631,
-   16500
-  ],
-  [
-   113.94835,
-   22.48675,
-   16575
-  ],
-  [
-   113.94772,
-   22.48701,
-   16650
-  ],
-  [
-   113.94698,
-   22.48704,
-   16725
-  ],
-  [
-   113.94695,
-   22.48704,
-   16800
-  ],
-  [
-   113.94769,
-   22.48702,
-   16875
-  ],
-  [
-   113.94833,
-   22.48677,
-   16950
-  ],
-  [
-   113.94885,
-   22.48632,
-   17025
-  ],
-  [
-   113.94949,
-   22.48621,
-   17100
-  ],
-  [
-   113.95009,
-   22.48661,
-   17175
-  ],
-  [
-   113.95062,
-   22.48701,
-   17250
-  ],
-  [
-   113.95124,
-   22.48739,
-   17325
-  ],
-  [
-   113.9517,
-   22.48792,
-   17400
-  ],
-  [
-   113.95183,
-   22.48853,
-   17475
-  ],
-  [
-   113.95189,
-   22.48921,
-   17550
-  ],
-  [
-   113.95177,
-   22.48989,
-   17625
-  ],
-  [
-   113.95166,
-   22.49056,
-   17700
-  ],
-  [
-   113.95156,
-   22.49125,
-   17775
+   113.9516,
+   22.50598,
+   14940
   ],
   [
    113.95148,
-   22.49193,
-   17850
+   22.50544,
+   15000
   ],
   [
-   113.95143,
-   22.49261,
-   17925
+   113.95141,
+   22.5049,
+   15060
   ],
   [
-   113.9514,
-   22.4933,
-   18000
+   113.95141,
+   22.50435,
+   15120
   ],
   [
-   113.95139,
-   22.49398,
-   18075
+   113.95164,
+   22.50385,
+   15180
   ],
   [
-   113.9514,
-   22.49467,
-   18150
+   113.95187,
+   22.50335,
+   15240
   ],
   [
-   113.95143,
-   22.49536,
-   18225
+   113.95191,
+   22.5028,
+   15300
   ],
   [
-   113.95149,
-   22.49604,
-   18300
+   113.95185,
+   22.50226,
+   15360
   ],
   [
-   113.95154,
-   22.49673,
-   18375
+   113.95169,
+   22.50173,
+   15420
+  ],
+  [
+   113.95155,
+   22.50121,
+   15480
+  ],
+  [
+   113.9516,
+   22.50066,
+   15540
+  ],
+  [
+   113.95162,
+   22.50011,
+   15600
+  ],
+  [
+   113.95165,
+   22.49957,
+   15660
+  ],
+  [
+   113.95166,
+   22.49902,
+   15720
+  ],
+  [
+   113.95165,
+   22.49847,
+   15780
+  ],
+  [
+   113.95162,
+   22.49792,
+   15840
   ],
   [
    113.95159,
-   22.49741,
-   18450
+   22.49737,
+   15900
+  ],
+  [
+   113.95155,
+   22.49683,
+   15960
+  ],
+  [
+   113.95151,
+   22.49628,
+   16020
+  ],
+  [
+   113.95146,
+   22.49573,
+   16080
+  ],
+  [
+   113.95143,
+   22.49519,
+   16140
+  ],
+  [
+   113.9514,
+   22.49464,
+   16200
+  ],
+  [
+   113.95139,
+   22.49409,
+   16260
+  ],
+  [
+   113.95139,
+   22.49354,
+   16320
+  ],
+  [
+   113.95141,
+   22.493,
+   16380
+  ],
+  [
+   113.95144,
+   22.49245,
+   16440
+  ],
+  [
+   113.95148,
+   22.4919,
+   16500
+  ],
+  [
+   113.95155,
+   22.49136,
+   16560
+  ],
+  [
+   113.95162,
+   22.49081,
+   16620
+  ],
+  [
+   113.9517,
+   22.49027,
+   16680
+  ],
+  [
+   113.95179,
+   22.48973,
+   16740
+  ],
+  [
+   113.95189,
+   22.48919,
+   16800
+  ],
+  [
+   113.95186,
+   22.48864,
+   16860
+  ],
+  [
+   113.95169,
+   22.48812,
+   16920
+  ],
+  [
+   113.95137,
+   22.48766,
+   16980
+  ],
+  [
+   113.95096,
+   22.48727,
+   17040
+  ],
+  [
+   113.95044,
+   22.487,
+   17100
+  ],
+  [
+   113.94987,
+   22.48686,
+   17160
+  ],
+  [
+   113.94928,
+   22.48687,
+   17220
+  ],
+  [
+   113.9487,
+   22.487,
+   17280
+  ],
+  [
+   113.94817,
+   22.48707,
+   17340
+  ],
+  [
+   113.94768,
+   22.48702,
+   17400
+  ],
+  [
+   113.94709,
+   22.48703,
+   17460
+  ],
+  [
+   113.9465,
+   22.48701,
+   17520
+  ],
+  [
+   113.94649,
+   22.48701,
+   17580
+  ],
+  [
+   113.94707,
+   22.48703,
+   17640
+  ],
+  [
+   113.94765,
+   22.48702,
+   17700
+  ],
+  [
+   113.94816,
+   22.48703,
+   17760
+  ],
+  [
+   113.94864,
+   22.48701,
+   17820
+  ],
+  [
+   113.9492,
+   22.48688,
+   17880
+  ],
+  [
+   113.94978,
+   22.48686,
+   17940
+  ],
+  [
+   113.95034,
+   22.48697,
+   18000
+  ],
+  [
+   113.95086,
+   22.4872,
+   18060
+  ],
+  [
+   113.95129,
+   22.48757,
+   18120
+  ],
+  [
+   113.95162,
+   22.488,
+   18180
+  ],
+  [
+   113.95183,
+   22.4885,
+   18240
+  ],
+  [
+   113.95189,
+   22.48903,
+   18300
+  ],
+  [
+   113.95182,
+   22.48956,
+   18360
+  ],
+  [
+   113.95173,
+   22.49009,
+   18420
+  ],
+  [
+   113.95165,
+   22.49062,
+   18480
+  ],
+  [
+   113.95157,
+   22.49115,
+   18540
+  ],
+  [
+   113.95151,
+   22.49169,
+   18600
+  ],
+  [
+   113.95146,
+   22.49222,
+   18660
+  ],
+  [
+   113.95142,
+   22.49275,
+   18720
+  ],
+  [
+   113.9514,
+   22.49329,
+   18780
+  ],
+  [
+   113.95139,
+   22.49382,
+   18840
+  ],
+  [
+   113.95139,
+   22.49436,
+   18900
+  ],
+  [
+   113.95141,
+   22.4949,
+   18960
+  ],
+  [
+   113.95144,
+   22.49543,
+   19020
+  ],
+  [
+   113.95148,
+   22.49597,
+   19080
+  ],
+  [
+   113.95152,
+   22.4965,
+   19140
+  ],
+  [
+   113.95157,
+   22.49703,
+   19200
+  ],
+  [
+   113.9516,
+   22.49757,
+   19260
   ],
   [
    113.95163,
    22.4981,
-   18525
+   19320
   ],
   [
    113.95166,
-   22.49878,
-   18600
+   22.49864,
+   19380
   ],
   [
-   113.95165,
-   22.49947,
-   18675
-  ],
-  [
-   113.95162,
-   22.50016,
-   18750
-  ],
-  [
-   113.95159,
-   22.50084,
-   18825
-  ],
-  [
-   113.95161,
-   22.50151,
-   18900
-  ],
-  [
-   113.95183,
-   22.50217,
-   18975
-  ],
-  [
-   113.95191,
-   22.50285,
-   19050
-  ],
-  [
-   113.95179,
-   22.50352,
-   19125
-  ],
-  [
-   113.95149,
-   22.50414,
-   19200
+   113.95166,
+   22.49917,
+   19440
   ],
   [
    113.95164,
-   22.50393,
-   19275
-  ],
-  [
-   113.95236,
-   22.50423,
-   19350
-  ],
-  [
-   113.9525,
-   22.50494,
-   19425
-  ],
-  [
-   113.9525,
-   22.50568,
+   22.49971,
    19500
   ],
   [
-   113.95196,
-   22.50615,
-   19575
+   113.95162,
+   22.50025,
+   19560
   ],
   [
-   113.95204,
-   22.5069,
-   19650
+   113.95159,
+   22.50078,
+   19620
   ],
   [
-   113.95222,
-   22.50763,
-   19725
+   113.95154,
+   22.50131,
+   19680
   ],
   [
-   113.95239,
-   22.50837,
+   113.95172,
+   22.50182,
+   19740
+  ],
+  [
+   113.95186,
+   22.50234,
    19800
   ],
   [
-   113.95234,
-   22.50908,
-   19875
+   113.95191,
+   22.50287,
+   19860
   ],
   [
-   113.95239,
-   22.50976,
-   19950
+   113.95184,
+   22.5034,
+   19920
   ],
   [
-   113.95255,
-   22.5105,
-   20025
+   113.95162,
+   22.50389,
+   19980
   ],
   [
-   113.95278,
-   22.51115,
+   113.95141,
+   22.50439,
+   20040
+  ],
+  [
+   113.95141,
+   22.50492,
    20100
   ],
   [
-   113.953,
-   22.51179,
-   20175
+   113.95148,
+   22.50545,
+   20160
   ],
   [
-   113.95313,
-   22.51253,
-   20250
+   113.9516,
+   22.50598,
+   20220
   ],
   [
-   113.95326,
-   22.51328,
-   20325
+   113.95171,
+   22.5065,
+   20280
   ],
   [
-   113.95362,
-   22.51373,
+   113.95181,
+   22.50703,
+   20340
+  ],
+  [
+   113.95192,
+   22.50756,
    20400
   ],
   [
-   113.95391,
-   22.51418,
-   20475
+   113.95202,
+   22.50808,
+   20460
   ],
   [
-   113.95446,
-   22.51472,
-   20550
+   113.95215,
+   22.50861,
+   20520
   ],
   [
-   113.95495,
-   22.51531,
-   20625
+   113.95226,
+   22.50913,
+   20580
   ],
   [
-   113.95499,
-   22.51605,
+   113.95237,
+   22.50966,
+   20640
+  ],
+  [
+   113.95249,
+   22.51018,
    20700
   ],
   [
-   113.95464,
-   22.51672,
-   20775
+   113.9526,
+   22.51071,
+   20760
   ],
   [
-   113.95435,
-   22.51742,
-   20850
+   113.95271,
+   22.51124,
+   20820
   ],
   [
-   113.95428,
-   22.51817,
-   20925
+   113.95282,
+   22.51176,
+   20880
   ],
   [
-   113.95452,
-   22.51888,
+   113.95292,
+   22.51229,
+   20940
+  ],
+  [
+   113.953,
+   22.51282,
    21000
   ],
   [
-   113.9544,
-   22.51957,
-   21075
+   113.95307,
+   22.51335,
+   21060
   ],
   [
-   113.95443,
-   22.5203,
-   21150
+   113.95316,
+   22.51388,
+   21120
   ],
   [
-   113.95451,
-   22.52105,
-   21225
+   113.95321,
+   22.51441,
+   21180
   ],
   [
-   113.95448,
-   22.52174,
+   113.95326,
+   22.51495,
+   21240
+  ],
+  [
+   113.95333,
+   22.51548,
    21300
   ],
   [
-   113.9544,
-   22.52247,
-   21375
+   113.9534,
+   22.51601,
+   21360
   ],
   [
-   113.95454,
-   22.5232,
-   21450
+   113.95347,
+   22.51654,
+   21420
   ],
   [
-   113.95454,
-   22.52395,
-   21525
+   113.95354,
+   22.51708,
+   21480
   ],
   [
-   113.95454,
-   22.5247,
+   113.95361,
+   22.51761,
+   21540
+  ],
+  [
+   113.95368,
+   22.51814,
    21600
   ],
   [
-   113.95466,
-   22.52544,
-   21675
+   113.95375,
+   22.51867,
+   21660
   ],
   [
-   113.95472,
-   22.52619,
-   21750
+   113.95381,
+   22.5192,
+   21720
   ],
   [
-   113.95477,
-   22.52694,
-   21825
+   113.95387,
+   22.51974,
+   21780
   ],
   [
-   113.95496,
-   22.52765,
+   113.95393,
+   22.52027,
+   21840
+  ],
+  [
+   113.95399,
+   22.5208,
    21900
   ],
   [
-   113.95502,
-   22.5284,
-   21975
+   113.95406,
+   22.52134,
+   21960
   ],
   [
-   113.95509,
-   22.52915,
-   22050
+   113.95415,
+   22.52186,
+   22020
   ],
   [
-   113.95516,
-   22.5299,
-   22125
+   113.95423,
+   22.5224,
+   22080
   ],
   [
-   113.95528,
-   22.53064,
+   113.95431,
+   22.52293,
+   22140
+  ],
+  [
+   113.95439,
+   22.52346,
    22200
   ],
   [
-   113.95539,
-   22.53138,
-   22275
+   113.95446,
+   22.52399,
+   22260
   ],
   [
-   113.95531,
-   22.53207,
-   22350
+   113.95452,
+   22.52452,
+   22320
   ],
   [
-   113.95564,
-   22.53276,
-   22425
+   113.95459,
+   22.52505,
+   22380
   ],
   [
-   113.95603,
-   22.53342,
+   113.95468,
+   22.52558,
+   22440
+  ],
+  [
+   113.95471,
+   22.52612,
    22500
   ],
   [
-   113.95654,
-   22.53394,
-   22575
+   113.95475,
+   22.52665,
+   22560
   ],
   [
-   113.95693,
-   22.5346,
-   22650
+   113.95479,
+   22.52719,
+   22620
   ],
   [
-   113.95732,
-   22.53526,
-   22725
+   113.95484,
+   22.52772,
+   22680
   ],
   [
-   113.95771,
-   22.53592,
+   113.95488,
+   22.52825,
+   22740
+  ],
+  [
+   113.95491,
+   22.52879,
    22800
   ],
   [
-   113.9581,
-   22.53658,
-   22875
+   113.95494,
+   22.52932,
+   22860
   ],
   [
-   113.95849,
-   22.53725,
-   22950
+   113.95498,
+   22.52986,
+   22920
   ],
   [
-   113.9589,
-   22.5379,
-   23025
+   113.95501,
+   22.53039,
+   22980
   ],
   [
-   113.95926,
-   22.53857,
+   113.95505,
+   22.53093,
+   23040
+  ],
+  [
+   113.95508,
+   22.53146,
    23100
   ],
   [
-   113.95941,
-   22.53931,
-   23175
+   113.95519,
+   22.53199,
+   23160
   ],
   [
-   113.95945,
-   22.54,
-   23250
+   113.95539,
+   22.53249,
+   23220
   ],
   [
-   113.9595,
-   22.54068,
-   23325
+   113.95566,
+   22.53297,
+   23280
   ],
   [
-   113.95956,
-   22.54136,
+   113.95594,
+   22.53344,
+   23340
+  ],
+  [
+   113.95622,
+   22.5339,
    23400
   ],
   [
-   113.9595,
-   22.54204,
-   23475
+   113.9565,
+   22.53437,
+   23460
   ],
   [
-   113.95955,
-   22.54271,
-   23550
+   113.95677,
+   22.53485,
+   23520
   ],
   [
-   113.95977,
-   22.54336,
-   23625
+   113.95706,
+   22.53531,
+   23580
   ],
   [
-   113.95987,
-   22.54403,
+   113.95735,
+   22.53578,
+   23640
+  ],
+  [
+   113.95764,
+   22.53624,
    23700
   ],
   [
-   113.96002,
-   22.54469,
-   23775
+   113.95793,
+   22.53671,
+   23760
   ],
   [
-   113.96012,
-   22.54537,
-   23850
+   113.95821,
+   22.53717,
+   23820
   ],
   [
-   113.95997,
-   22.54584,
-   23925
+   113.95849,
+   22.53764,
+   23880
   ],
   [
-   113.9598,
-   22.54649,
+   113.95876,
+   22.53812,
+   23940
+  ],
+  [
+   113.959,
+   22.5386,
    24000
   ],
   [
-   113.95947,
-   22.5471,
-   24075
+   113.95914,
+   22.53912,
+   24060
+  ],
+  [
+   113.95917,
+   22.53966,
+   24120
+  ],
+  [
+   113.95916,
+   22.54019,
+   24180
   ],
   [
    113.95915,
-   22.54771,
-   24150
+   22.54073,
+   24240
   ],
   [
-   113.95898,
-   22.54805,
-   24225
-  ],
-  [
-   113.95929,
-   22.54744,
+   113.95915,
+   22.54127,
    24300
   ],
   [
-   113.95961,
-   22.54683,
-   24375
+   113.95915,
+   22.5418,
+   24360
   ],
   [
-   113.9599,
-   22.5462,
-   24450
+   113.95921,
+   22.54233,
+   24420
   ],
   [
-   113.96015,
-   22.54574,
-   24525
-  ],
-  [
-   113.9601,
-   22.54506,
-   24600
-  ],
-  [
-   113.95995,
-   22.5444,
-   24675
-  ],
-  [
-   113.95987,
-   22.54373,
-   24750
-  ],
-  [
-   113.95968,
-   22.54307,
-   24825
-  ],
-  [
-   113.95951,
-   22.54242,
-   24900
-  ],
-  [
-   113.95952,
-   22.54174,
-   24975
-  ],
-  [
-   113.95955,
-   22.54106,
-   25050
+   113.95932,
+   22.54286,
+   24480
   ],
   [
    113.95947,
-   22.54038,
-   25125
+   22.54338,
+   24540
   ],
   [
-   113.95944,
-   22.5397,
+   113.95963,
+   22.54389,
+   24600
+  ],
+  [
+   113.95985,
+   22.54438,
+   24660
+  ],
+  [
+   113.95997,
+   22.5449,
+   24720
+  ],
+  [
+   113.96001,
+   22.54544,
+   24780
+  ],
+  [
+   113.95994,
+   22.54597,
+   24840
+  ],
+  [
+   113.9598,
+   22.54648,
+   24900
+  ],
+  [
+   113.95954,
+   22.54696,
+   24960
+  ],
+  [
+   113.95928,
+   22.54744,
+   25020
+  ],
+  [
+   113.95904,
+   22.54793,
+   25080
+  ],
+  [
+   113.95896,
+   22.54809,
+   25140
+  ],
+  [
+   113.9592,
+   22.54761,
    25200
   ],
   [
    113.95945,
-   22.53988,
-   25275
+   22.54713,
+   25260
   ],
   [
-   113.9595,
-   22.54066,
-   25350
+   113.9597,
+   22.54666,
+   25320
   ],
   [
-   113.95925,
-   22.54099,
-   25425
+   113.95991,
+   22.54617,
+   25380
   ],
   [
-   113.95983,
-   22.5406,
+   113.95999,
+   22.54564,
+   25440
+  ],
+  [
+   113.96,
+   22.54511,
    25500
   ],
   [
-   113.96068,
-   22.54061,
-   25575
+   113.9599,
+   22.54459,
+   25560
   ],
   [
-   113.96022,
-   22.54069,
-   25650
+   113.95975,
+   22.54408,
+   25620
+  ],
+  [
+   113.95953,
+   22.54359,
+   25680
   ],
   [
    113.95938,
-   22.54067,
-   25725
+   22.54308,
+   25740
   ],
   [
-   113.95853,
-   22.54066,
+   113.95925,
+   22.54257,
    25800
   ],
   [
-   113.95794,
-   22.54114,
-   25875
+   113.95917,
+   22.54204,
+   25860
   ],
   [
-   113.95753,
-   22.54088,
-   25950
+   113.95915,
+   22.54151,
+   25920
   ],
   [
-   113.95686,
-   22.54055,
-   26025
+   113.959,
+   22.54107,
+   25980
   ],
   [
-   113.95602,
-   22.54055,
+   113.95847,
+   22.54085,
+   26040
+  ],
+  [
+   113.95795,
+   22.54064,
    26100
   ],
   [
-   113.95518,
-   22.54051,
-   26175
+   113.95741,
+   22.54046,
+   26160
   ],
   [
-   113.95433,
-   22.54053,
-   26250
+   113.95684,
+   22.54047,
+   26220
   ],
   [
-   113.95349,
-   22.54056,
-   26325
+   113.95626,
+   22.54048,
+   26280
   ],
   [
-   113.95264,
+   113.95569,
+   22.5405,
+   26340
+  ],
+  [
+   113.95511,
    22.54051,
    26400
   ],
   [
-   113.9518,
-   22.54041,
-   26475
+   113.95454,
+   22.54053,
+   26460
   ],
   [
-   113.95096,
-   22.54036,
-   26550
+   113.95397,
+   22.54054,
+   26520
   ],
   [
-   113.95011,
-   22.54033,
-   26625
+   113.95339,
+   22.54056,
+   26580
   ],
   [
-   113.94927,
-   22.5403,
+   113.95282,
+   22.54052,
+   26640
+  ],
+  [
+   113.95226,
+   22.5404,
    26700
   ],
   [
-   113.94842,
+   113.9517,
+   22.54031,
+   26760
+  ],
+  [
+   113.95112,
    22.54027,
-   26775
+   26820
   ],
   [
-   113.94758,
-   22.54022,
-   26850
+   113.95055,
+   22.54024,
+   26880
   ],
   [
-   113.94673,
-   22.54018,
-   26925
+   113.94998,
+   22.5402,
+   26940
   ],
   [
-   113.94589,
-   22.54012,
+   113.9494,
+   22.5402,
    27000
   ],
   [
-   113.94507,
-   22.54002,
-   27075
+   113.94883,
+   22.54017,
+   27060
   ],
   [
-   113.94424,
+   113.94826,
+   22.54012,
+   27120
+  ],
+  [
+   113.94768,
+   22.54009,
+   27180
+  ],
+  [
+   113.94711,
    22.54006,
-   27150
+   27240
   ],
   [
-   113.94339,
-   22.54003,
-   27225
-  ],
-  [
-   113.94255,
-   22.53999,
+   113.94653,
+   22.54004,
    27300
   ],
   [
-   113.9417,
-   22.53995,
-   27375
+   113.94596,
+   22.54004,
+   27360
   ],
   [
-   113.94086,
-   22.53991,
-   27450
+   113.94539,
+   22.54002,
+   27420
   ],
   [
-   113.94001,
-   22.53988,
-   27525
+   113.94481,
+   22.53998,
+   27480
   ],
   [
-   113.93917,
-   22.53984,
+   113.94424,
+   22.53996,
+   27540
+  ],
+  [
+   113.94366,
+   22.53994,
    27600
   ],
   [
-   113.93832,
-   22.5398,
-   27675
+   113.94309,
+   22.53991,
+   27660
   ],
   [
-   113.93747,
-   22.53978,
-   27750
+   113.94252,
+   22.53989,
+   27720
   ],
   [
-   113.93663,
-   22.53979,
-   27825
+   113.94194,
+   22.53986,
+   27780
   ],
   [
-   113.93578,
+   113.94137,
+   22.53984,
+   27840
+  ],
+  [
+   113.94079,
    22.53981,
    27900
   ],
   [
-   113.93494,
-   22.53985,
-   27975
+   113.94022,
+   22.53979,
+   27960
   ],
   [
-   113.93409,
-   22.53989,
-   28050
+   113.93965,
+   22.53976,
+   28020
   ],
   [
-   113.93325,
-   22.53998,
-   28125
+   113.93907,
+   22.53973,
+   28080
   ],
   [
-   113.93241,
-   22.54004,
+   113.9385,
+   22.5397,
+   28140
+  ],
+  [
+   113.93792,
+   22.53968,
    28200
   ],
   [
-   113.93209,
-   22.54068,
-   28275
+   113.93735,
+   22.53967,
+   28260
   ],
   [
-   113.93144,
-   22.54097,
-   28350
+   113.93677,
+   22.53967,
+   28320
   ],
   [
-   113.93071,
-   22.54098,
-   28425
+   113.9362,
+   22.5397,
+   28380
   ],
   [
-   113.93019,
-   22.54037,
+   113.93563,
+   22.53973,
+   28440
+  ],
+  [
+   113.93505,
+   22.53976,
    28500
   ],
   [
-   113.92941,
-   22.54014,
-   28575
+   113.93448,
+   22.53979,
+   28560
   ],
   [
-   113.92856,
-   22.54014,
-   28650
+   113.9339,
+   22.53981,
+   28620
   ],
   [
-   113.92772,
-   22.54015,
-   28725
+   113.93333,
+   22.53983,
+   28680
   ],
   [
-   113.92687,
-   22.54016,
+   113.93276,
+   22.53985,
+   28740
+  ],
+  [
+   113.93218,
+   22.53988,
    28800
   ],
   [
-   113.92603,
-   22.54012,
-   28875
+   113.93161,
+   22.5399,
+   28860
   ],
   [
-   113.92518,
-   22.54017,
-   28950
+   113.93103,
+   22.53992,
+   28920
   ],
   [
-   113.92435,
-   22.54024,
-   29025
+   113.93046,
+   22.53994,
+   28980
   ],
   [
-   113.92379,
-   22.54037,
+   113.92988,
+   22.53996,
+   29040
+  ],
+  [
+   113.92931,
+   22.53997,
    29100
   ],
   [
-   113.92305,
-   22.54033,
-   29175
+   113.92874,
+   22.53997,
+   29160
   ],
   [
-   113.92221,
-   22.54037,
-   29250
+   113.92816,
+   22.53998,
+   29220
   ],
   [
-   113.92136,
-   22.54041,
-   29325
+   113.92759,
+   22.54001,
+   29280
   ],
   [
-   113.92052,
-   22.54049,
+   113.92701,
+   22.54004,
+   29340
+  ],
+  [
+   113.92644,
+   22.54009,
    29400
   ],
   [
-   113.9197,
-   22.5407,
-   29475
+   113.92587,
+   22.54013,
+   29460
   ],
   [
-   113.91891,
-   22.54097,
-   29550
+   113.92529,
+   22.54016,
+   29520
   ],
   [
-   113.91813,
-   22.54127,
-   29625
+   113.92472,
+   22.54019,
+   29580
   ],
   [
-   113.9174,
-   22.54166,
+   113.92415,
+   22.54022,
+   29640
+  ],
+  [
+   113.92357,
+   22.54023,
    29700
   ],
   [
-   113.91709,
-   22.54162,
-   29775
+   113.923,
+   22.54025,
+   29760
   ],
   [
-   113.91628,
-   22.54181,
-   29850
+   113.92242,
+   22.54028,
+   29820
   ],
   [
-   113.91544,
-   22.5419,
-   29925
+   113.92185,
+   22.5403,
+   29880
   ],
   [
-   113.9147,
-   22.54177,
+   113.92128,
+   22.54034,
+   29940
+  ],
+  [
+   113.9207,
+   22.54038,
    30000
   ],
   [
-   113.91396,
-   22.54177,
-   30075
+   113.92014,
+   22.54048,
+   30060
   ],
   [
-   113.91312,
-   22.5418,
-   30150
+   113.91959,
+   22.54063,
+   30120
   ],
   [
-   113.91227,
-   22.54181,
-   30225
+   113.91905,
+   22.54082,
+   30180
   ],
   [
-   113.91143,
-   22.5418,
+   113.91851,
+   22.541,
+   30240
+  ],
+  [
+   113.91797,
+   22.54119,
    30300
   ],
   [
-   113.91058,
-   22.54182,
-   30375
+   113.91743,
+   22.54136,
+   30360
   ],
   [
-   113.91003,
-   22.5424,
-   30450
+   113.91687,
+   22.54149,
+   30420
   ],
   [
-   113.90976,
-   22.54303,
-   30525
+   113.91631,
+   22.5416,
+   30480
   ],
   [
-   113.9092,
-   22.54332,
+   113.91574,
+   22.54166,
+   30540
+  ],
+  [
+   113.91517,
+   22.54167,
    30600
   ],
   [
-   113.90836,
-   22.54329,
-   30675
+   113.91459,
+   22.54166,
+   30660
   ],
   [
-   113.90786,
-   22.54368,
-   30750
+   113.91402,
+   22.54165,
+   30720
   ],
   [
-   113.9071,
-   22.54399,
-   30825
+   113.91344,
+   22.54164,
+   30780
   ],
   [
-   113.90648,
-   22.54451,
+   113.91287,
+   22.54163,
+   30840
+  ],
+  [
+   113.91229,
+   22.54162,
    30900
   ],
   [
-   113.90585,
-   22.54443,
-   30975
+   113.91172,
+   22.54161,
+   30960
   ],
   [
-   113.90514,
-   22.54483,
-   31050
+   113.91114,
+   22.54159,
+   31020
   ],
   [
-   113.90431,
-   22.54497,
-   31125
+   113.91057,
+   22.54159,
+   31080
   ],
   [
-   113.90371,
-   22.54534,
+   113.91,
+   22.54162,
+   31140
+  ],
+  [
+   113.90943,
+   22.54169,
    31200
   ],
   [
-   113.9034,
-   22.54607,
-   31275
+   113.90888,
+   22.54186,
+   31260
   ],
   [
-   113.90274,
-   22.54655,
-   31350
+   113.90837,
+   22.54209,
+   31320
   ],
   [
-   113.90216,
-   22.54685,
-   31425
+   113.90791,
+   22.54241,
+   31380
   ],
   [
-   113.90153,
-   22.54633,
+   113.90752,
+   22.5428,
+   31440
+  ],
+  [
+   113.90717,
+   22.54322,
    31500
   ],
   [
-   113.90088,
-   22.54582,
-   31575
+   113.90684,
+   22.54365,
+   31560
   ],
   [
-   113.90024,
-   22.54531,
-   31650
+   113.9065,
+   22.54408,
+   31620
   ],
   [
-   113.8996,
-   22.5448,
-   31725
+   113.90615,
+   22.54451,
+   31680
   ],
   [
-   113.89895,
-   22.5443,
+   113.90582,
+   22.54494,
+   31740
+  ],
+  [
+   113.90546,
+   22.54535,
    31800
   ],
   [
-   113.8984,
-   22.54387,
-   31875
+   113.90507,
+   22.54574,
+   31860
   ],
   [
-   113.89871,
-   22.54341,
-   31950
+   113.90468,
+   22.54613,
+   31920
   ],
   [
-   113.89925,
-   22.5429,
-   32025
+   113.90429,
+   22.54652,
+   31980
   ],
   [
-   113.89964,
-   22.54238,
+   113.904,
+   22.54697,
+   32040
+  ],
+  [
+   113.90365,
+   22.54738,
    32100
   ],
   [
-   113.9001,
-   22.54204,
-   32175
+   113.90322,
+   22.54774,
+   32160
   ],
   [
-   113.90054,
-   22.54146,
-   32250
+   113.90278,
+   22.54749,
+   32220
   ],
   [
-   113.9009,
-   22.54083,
-   32325
+   113.90235,
+   22.54713,
+   32280
   ],
   [
-   113.90113,
-   22.54016,
-   32400
-  ],
-  [
-   113.9013,
-   22.53947,
-   32475
-  ],
-  [
-   113.90136,
-   22.53876,
-   32550
-  ],
-  [
-   113.90138,
-   22.53805,
-   32625
-  ],
-  [
-   113.90129,
-   22.53746,
-   32700
-  ],
-  [
-   113.9014,
-   22.5368,
-   32775
-  ],
-  [
-   113.90141,
-   22.53608,
-   32850
-  ],
-  [
-   113.90142,
-   22.53537,
-   32925
-  ],
-  [
-   113.9014,
-   22.53478,
-   33000
+   113.90191,
+   22.54677,
+   32340
   ],
   [
    113.90147,
-   22.53408,
-   33075
+   22.5464,
+   32400
   ],
   [
-   113.90148,
-   22.53337,
-   33150
+   113.90104,
+   22.54604,
+   32460
   ],
   [
-   113.90149,
-   22.53266,
-   33225
+   113.9006,
+   22.54567,
+   32520
   ],
   [
-   113.9015,
-   22.53206,
-   33300
+   113.90016,
+   22.54531,
+   32580
   ],
   [
-   113.90153,
-   22.53141,
-   33375
+   113.89972,
+   22.54495,
+   32640
   ],
   [
-   113.90153,
-   22.5307,
-   33450
+   113.89929,
+   22.54458,
+   32700
   ],
   [
-   113.90154,
-   22.52999,
-   33525
+   113.89885,
+   22.54422,
+   32760
   ],
   [
-   113.90155,
-   22.52928,
-   33600
+   113.89841,
+   22.54386,
+   32820
   ],
   [
-   113.90157,
-   22.52857,
-   33675
+   113.89871,
+   22.54345,
+   32880
   ],
   [
-   113.90158,
-   22.52786,
-   33750
+   113.89911,
+   22.54305,
+   32940
   ],
   [
-   113.90159,
-   22.52714,
-   33825
+   113.89951,
+   22.54265,
+   33000
   ],
   [
-   113.90145,
-   22.52645,
-   33900
+   113.89991,
+   22.54226,
+   33060
   ],
   [
-   113.90119,
-   22.52578,
-   33975
+   113.90028,
+   22.54184,
+   33120
   ],
   [
-   113.90097,
-   22.5251,
-   34050
-  ],
-  [
-   113.90083,
-   22.52451,
-   34125
-  ],
-  [
-   113.90077,
-   22.52392,
-   34200
-  ],
-  [
-   113.90088,
-   22.52323,
-   34275
+   113.90059,
+   22.54138,
+   33180
   ],
   [
    113.90087,
-   22.52252,
-   34350
+   22.54089,
+   33240
   ],
   [
-   113.90074,
-   22.52182,
-   34425
+   113.90107,
+   22.54038,
+   33300
   ],
   [
-   113.90044,
-   22.52117,
+   113.90123,
+   22.53986,
+   33360
+  ],
+  [
+   113.90133,
+   22.53933,
+   33420
+  ],
+  [
+   113.90136,
+   22.53878,
+   33480
+  ],
+  [
+   113.90138,
+   22.53824,
+   33540
+  ],
+  [
+   113.90139,
+   22.5377,
+   33600
+  ],
+  [
+   113.90139,
+   22.53715,
+   33660
+  ],
+  [
+   113.9014,
+   22.53661,
+   33720
+  ],
+  [
+   113.90141,
+   22.53607,
+   33780
+  ],
+  [
+   113.90142,
+   22.53552,
+   33840
+  ],
+  [
+   113.90144,
+   22.53498,
+   33900
+  ],
+  [
+   113.90146,
+   22.53444,
+   33960
+  ],
+  [
+   113.90147,
+   22.53389,
+   34020
+  ],
+  [
+   113.90148,
+   22.53335,
+   34080
+  ],
+  [
+   113.90149,
+   22.53281,
+   34140
+  ],
+  [
+   113.90149,
+   22.53226,
+   34200
+  ],
+  [
+   113.90151,
+   22.53172,
+   34260
+  ],
+  [
+   113.90153,
+   22.53118,
+   34320
+  ],
+  [
+   113.90154,
+   22.53063,
+   34380
+  ],
+  [
+   113.90154,
+   22.53009,
+   34440
+  ],
+  [
+   113.90155,
+   22.52955,
    34500
   ],
   [
-   113.90032,
-   22.52082,
-   34575
+   113.90156,
+   22.529,
+   34560
   ],
   [
-   113.89986,
-   22.52125,
-   34650
+   113.90157,
+   22.52846,
+   34620
   ],
   [
-   113.89928,
-   22.52175,
-   34725
+   113.90158,
+   22.52792,
+   34680
   ],
   [
-   113.89884,
-   22.52226,
+   113.90159,
+   22.52737,
+   34740
+  ],
+  [
+   113.90154,
+   22.52683,
    34800
   ],
   [
-   113.89852,
-   22.52281,
-   34875
+   113.9014,
+   22.52631,
+   34860
   ],
   [
-   113.89815,
-   22.52343,
-   34950
+   113.9012,
+   22.5258,
+   34920
   ],
   [
-   113.89806,
-   22.52414,
-   35025
+   113.90102,
+   22.52528,
+   34980
   ],
   [
-   113.89755,
-   22.52455,
+   113.90091,
+   22.52475,
+   35040
+  ],
+  [
+   113.90086,
+   22.52421,
    35100
   ],
   [
-   113.89688,
-   22.52492,
-   35175
+   113.90087,
+   22.52366,
+   35160
   ],
   [
-   113.89619,
-   22.52523,
-   35250
+   113.90088,
+   22.52312,
+   35220
   ],
   [
-   113.89549,
-   22.52548,
-   35325
+   113.90087,
+   22.52258,
+   35280
   ],
   [
-   113.89495,
-   22.52599,
+   113.90079,
+   22.52204,
+   35340
+  ],
+  [
+   113.90062,
+   22.52152,
    35400
   ],
   [
-   113.89434,
-   22.52644,
-   35475
+   113.9004,
+   22.52101,
+   35460
   ],
   [
-   113.89374,
-   22.5269,
-   35550
+   113.90012,
+   22.52082,
+   35520
   ],
   [
-   113.8931,
-   22.5273,
-   35625
+   113.89966,
+   22.52117,
+   35580
   ],
   [
-   113.89237,
-   22.52755,
+   113.89921,
+   22.52152,
+   35640
+  ],
+  [
+   113.89876,
+   22.52186,
    35700
   ],
   [
-   113.89171,
-   22.52755,
-   35775
+   113.8983,
+   22.52221,
+   35760
   ],
   [
-   113.89119,
-   22.52734,
-   35850
+   113.89785,
+   22.52255,
+   35820
   ],
   [
-   113.89057,
-   22.52709,
-   35925
+   113.8974,
+   22.5229,
+   35880
   ],
   [
-   113.89042,
-   22.52711,
+   113.89694,
+   22.52325,
+   35940
+  ],
+  [
+   113.89649,
+   22.52359,
    36000
   ],
   [
-   113.89111,
-   22.52722,
-   36075
+   113.89604,
+   22.52394,
+   36060
   ],
   [
-   113.89161,
-   22.52744,
-   36150
+   113.89558,
+   22.52428,
+   36120
   ],
   [
-   113.89224,
-   22.52762,
-   36225
+   113.89513,
+   22.52463,
+   36180
   ],
   [
-   113.89295,
-   22.52733,
-   36300
-  ],
-  [
-   113.89363,
-   22.527,
-   36375
+   113.89468,
+   22.52498,
+   36240
   ],
   [
    113.89422,
-   22.52653,
-   36450
+   22.52532,
+   36300
   ],
   [
-   113.89483,
-   22.52608,
-   36525
+   113.89377,
+   22.52567,
+   36360
   ],
   [
-   113.89536,
-   22.52557,
+   113.89331,
+   22.52602,
+   36420
+  ],
+  [
+   113.89286,
+   22.52636,
+   36480
+  ],
+  [
+   113.89241,
+   22.52671,
+   36540
+  ],
+  [
+   113.89195,
+   22.52705,
    36600
   ],
   [
-   113.89608,
-   22.52533,
-   36675
+   113.8915,
+   22.5274,
+   36660
   ],
   [
-   113.89674,
-   22.52499,
-   36750
+   113.89195,
+   22.52705,
+   36720
   ],
   [
-   113.89742,
-   22.52463,
-   36825
+   113.89241,
+   22.52671,
+   36780
   ],
   [
-   113.898,
-   22.52427,
+   113.89286,
+   22.52636,
+   36840
+  ],
+  [
+   113.89331,
+   22.52602,
    36900
   ],
   [
-   113.8981,
-   22.52356,
-   36975
+   113.89376,
+   22.52567,
+   36960
   ],
   [
-   113.8984,
-   22.52291,
-   37050
+   113.89422,
+   22.52533,
+   37020
   ],
   [
-   113.8989,
-   22.52239,
-   37125
+   113.89467,
+   22.52498,
+   37080
   ],
   [
-   113.89917,
-   22.52185,
+   113.89512,
+   22.52464,
+   37140
+  ],
+  [
+   113.89558,
+   22.52429,
    37200
   ],
   [
-   113.89974,
-   22.52135,
-   37275
+   113.89603,
+   22.52394,
+   37260
   ],
   [
-   113.9003,
-   22.52096,
-   37350
+   113.89648,
+   22.5236,
+   37320
   ],
   [
-   113.90032,
-   22.52109,
-   37425
+   113.89693,
+   22.52325,
+   37380
   ],
   [
-   113.90069,
-   22.52169,
+   113.89739,
+   22.52291,
+   37440
+  ],
+  [
+   113.89784,
+   22.52256,
    37500
   ],
   [
-   113.90085,
-   22.52239,
-   37575
+   113.89829,
+   22.52222,
+   37560
+  ],
+  [
+   113.89874,
+   22.52187,
+   37620
+  ],
+  [
+   113.8992,
+   22.52153,
+   37680
+  ],
+  [
+   113.89965,
+   22.52118,
+   37740
+  ],
+  [
+   113.9001,
+   22.52083,
+   37800
+  ],
+  [
+   113.9004,
+   22.521,
+   37860
+  ],
+  [
+   113.90061,
+   22.5215,
+   37920
+  ],
+  [
+   113.90079,
+   22.52202,
+   37980
+  ],
+  [
+   113.90087,
+   22.52255,
+   38040
   ],
   [
    113.90088,
    22.5231,
-   37650
-  ],
-  [
-   113.90083,
-   22.5238,
-   37725
-  ],
-  [
-   113.90087,
-   22.52439,
-   37800
-  ],
-  [
-   113.90091,
-   22.52498,
-   37875
-  ],
-  [
-   113.90114,
-   22.52566,
-   37950
-  ],
-  [
-   113.90141,
-   22.52633,
-   38025
-  ],
-  [
-   113.90157,
-   22.52702,
    38100
   ],
   [
-   113.90159,
-   22.52773,
-   38175
+   113.90087,
+   22.52364,
+   38160
   ],
   [
-   113.90158,
-   22.52844,
-   38250
+   113.90086,
+   22.52418,
+   38220
   ],
   [
-   113.90156,
-   22.52916,
-   38325
+   113.90091,
+   22.52472,
+   38280
   ],
   [
-   113.90155,
-   22.52987,
+   113.90101,
+   22.52526,
+   38340
+  ],
+  [
+   113.90119,
+   22.52577,
    38400
   ],
   [
+   113.90139,
+   22.52628,
+   38460
+  ],
+  [
    113.90154,
-   22.53058,
-   38475
+   22.52681,
+   38520
   ],
   [
-   113.90153,
-   22.53129,
-   38550
+   113.90159,
+   22.52734,
+   38580
   ],
   [
-   113.9015,
-   22.53193,
-   38625
+   113.90158,
+   22.52789,
+   38640
   ],
   [
-   113.90149,
-   22.53254,
+   113.90157,
+   22.52843,
    38700
   ],
   [
-   113.90148,
-   22.53325,
-   38775
+   113.90156,
+   22.52897,
+   38760
   ],
   [
-   113.90147,
-   22.53397,
-   38850
+   113.90155,
+   22.52951,
+   38820
   ],
   [
-   113.90144,
-   22.53467,
-   38925
+   113.90154,
+   22.53006,
+   38880
   ],
   [
-   113.90136,
-   22.53526,
+   113.90154,
+   22.5306,
+   38940
+  ],
+  [
+   113.90153,
+   22.53114,
    39000
   ],
   [
-   113.90141,
-   22.53596,
-   39075
+   113.90152,
+   22.53168,
+   39060
   ],
   [
-   113.9014,
-   22.53668,
-   39150
+   113.90149,
+   22.53223,
+   39120
   ],
   [
-   113.90131,
-   22.53737,
-   39225
+   113.90149,
+   22.53277,
+   39180
   ],
   [
-   113.90137,
-   22.53792,
+   113.90148,
+   22.53331,
+   39240
+  ],
+  [
+   113.90147,
+   22.53385,
    39300
   ],
   [
-   113.90137,
-   22.53862,
-   39375
+   113.90146,
+   22.5344,
+   39360
   ],
   [
-   113.90133,
-   22.53934,
-   39450
+   113.90144,
+   22.53494,
+   39420
   ],
   [
-   113.90117,
-   22.54003,
-   39525
+   113.90143,
+   22.53548,
+   39480
   ],
   [
-   113.90095,
-   22.54071,
+   113.90141,
+   22.53602,
+   39540
+  ],
+  [
+   113.9014,
+   22.53656,
    39600
   ],
   [
-   113.90061,
-   22.54135,
-   39675
+   113.90139,
+   22.53711,
+   39660
   ],
   [
-   113.90019,
-   22.54195,
-   39750
+   113.90139,
+   22.53765,
+   39720
   ],
   [
-   113.8998,
-   22.54238,
-   39825
+   113.90138,
+   22.53819,
+   39780
   ],
   [
-   113.89936,
-   22.5428,
+   113.90136,
+   22.53873,
+   39840
+  ],
+  [
+   113.90133,
+   22.53928,
    39900
   ],
   [
-   113.89882,
-   22.54331,
-   39975
+   113.90124,
+   22.53981,
+   39960
   ],
   [
-   113.89836,
-   22.54377,
-   40050
+   113.90108,
+   22.54033,
+   40020
   ],
   [
-   113.89799,
-   22.54413,
-   40125
+   113.90089,
+   22.54085,
+   40080
   ],
   [
-   113.89747,
-   22.54463,
+   113.90062,
+   22.54133,
+   40140
+  ],
+  [
+   113.90032,
+   22.54179,
    40200
   ],
   [
-   113.89698,
-   22.54514,
-   40275
+   113.89995,
+   22.54221,
+   40260
   ],
   [
-   113.89646,
-   22.54564,
-   40350
+   113.89955,
+   22.54261,
+   40320
   ],
   [
-   113.89593,
-   22.54612,
-   40425
+   113.89915,
+   22.54301,
+   40380
   ],
   [
-   113.89539,
-   22.5466,
+   113.89876,
+   22.54341,
+   40440
+  ],
+  [
+   113.89836,
+   22.54381,
    40500
   ],
   [
-   113.89474,
-   22.5467,
-   40575
+   113.89781,
+   22.54402,
+   40560
   ],
   [
-   113.89421,
-   22.54622,
-   40650
+   113.89726,
+   22.54423,
+   40620
   ],
   [
-   113.89371,
-   22.54596,
-   40725
+   113.89671,
+   22.54444,
+   40680
   ],
   [
-   113.89324,
-   22.54623,
+   113.89615,
+   22.54465,
+   40740
+  ],
+  [
+   113.8956,
+   22.54486,
    40800
   ],
   [
-   113.89267,
-   22.54667,
-   40875
+   113.89505,
+   22.54507,
+   40860
   ],
   [
-   113.89208,
-   22.54709,
-   40950
+   113.89449,
+   22.54528,
+   40920
   ],
   [
-   113.89145,
-   22.54747,
-   41025
+   113.89396,
+   22.54551,
+   40980
   ],
   [
-   113.89087,
-   22.54766,
+   113.8935,
+   22.54587,
+   41040
+  ],
+  [
+   113.89304,
+   22.54623,
    41100
   ],
   [
-   113.89024,
-   22.54791,
-   41175
+   113.89259,
+   22.54658,
+   41160
   ],
   [
-   113.88958,
-   22.54822,
-   41250
+   113.89213,
+   22.54694,
+   41220
   ],
   [
-   113.88886,
-   22.5484,
-   41325
+   113.89165,
+   22.54727,
+   41280
   ],
   [
-   113.88812,
-   22.5484,
+   113.89114,
+   22.54755,
+   41340
+  ],
+  [
+   113.89063,
+   22.54784,
    41400
   ],
   [
-   113.88742,
-   22.54818,
-   41475
+   113.89012,
+   22.54813,
+   41460
   ],
   [
-   113.8867,
-   22.54832,
-   41550
+   113.88961,
+   22.54841,
+   41520
   ],
   [
-   113.88597,
-   22.54847,
-   41625
+   113.88908,
+   22.54866,
+   41580
   ],
   [
-   113.88548,
-   22.5488,
+   113.88851,
+   22.54883,
+   41640
+  ],
+  [
+   113.88795,
+   22.54901,
    41700
   ],
   [
-   113.88548,
-   22.54949,
-   41775
+   113.88738,
+   22.54919,
+   41760
   ],
   [
-   113.88496,
-   22.54972,
-   41850
+   113.88681,
+   22.54936,
+   41820
   ],
   [
-   113.88422,
-   22.54975,
-   41925
+   113.88623,
+   22.54948,
+   41880
   ],
   [
-   113.88362,
-   22.5499,
+   113.88564,
+   22.54955,
+   41940
+  ],
+  [
+   113.88505,
+   22.54961,
    42000
   ],
   [
-   113.88365,
-   22.55059,
-   42075
+   113.88445,
+   22.54967,
+   42060
   ],
   [
-   113.88356,
-   22.55116,
-   42150
+   113.88397,
+   22.54981,
+   42120
   ],
   [
-   113.88357,
-   22.55158,
+   113.88397,
+   22.55036,
+   42180
+  ],
+  [
+   113.88397,
+   22.5505,
    42195
   ]
- ],
- "finish": "海滨广场 (Bao'an Binhai Square, under the Bay Glory ferris wheel)",
- "terrain": "The course is flat: gentle rises at the interchanges and the two river bridges into and out of Qianhai, nothing more. The heat and humidity are the difficulty, not the ground."
+ ]
 }
