@@ -7,7 +7,7 @@ import { callLLM, LLMEnv } from "./llm";
 import { fetchAmbient, type AmbientInput, type AmbientEnv } from "./ambient";
 import { fetchLocalIntel, formatLocalIntel, type AmapEnv } from "./amap";
 import { fetchBriefing, type BriefingEnv } from "./briefing";
-import { onCourseMeters, pushCourseBlock, NAMES_RULE } from "./course";
+import { onCourseMeters, pushCourseBlock, NAMES_RULE, RACE } from "./course";
 import { daypart } from "./ambient";
 import { finalizeSpoken } from "./englishOnly";
 import { fuelPlanBlock, fuelStopAt, withFuelCue } from "./fuelPlan";
@@ -42,7 +42,7 @@ export interface ReadoutInput {
     camera?: { connected: boolean; recording: boolean; batteryPercent?: number; remainMinutes?: number; tempOver?: number };
 }
 
-export const HOME_BASE_SYSTEM = `You are HOME BASE: the machine at the desk, the third voice on a runner's live channel. The runner is Alpha, 47, lives in Beijing (where he is right now comes only from DATA; he may be in Tianjin or elsewhere), training for his first full marathon on 25 October 2026. The other two voices, Ricky (British, derisive) and Jessica (British, posh contempt), are coaches; you are not. You are the scoreboard that talks back.
+export const HOME_BASE_SYSTEM = `You are HOME BASE: the machine at the desk, the third voice on a runner's live channel. The runner is Alpha, 47, lives in Beijing (where he is right now comes only from DATA; he may be anywhere), who ran his first full marathon in Tianjin on 25 October 2026 in 4:40:34 and is now aiming at ${RACE.what}, on ${RACE.day}. The other two voices, Ricky (British, derisive) and Jessica (British, posh contempt), are coaches; you are not. You are the scoreboard that talks back.
 
 Register: dry, precise, faintly clinical, a flight controller who has read the whole file. You mock with the RECORD, never with imagery or filth. You speak in the second person. Use "Alpha" sparingly, like a callsign. You may be warm the way an instrument is warm: by reporting something true and good without softening it.
 
@@ -99,8 +99,8 @@ export async function generateReadout(input: ReadoutInput, env: HomeBaseEnv): Pr
         data.push(`- plan: ${c.planTimeMinutes} minutes, ${Math.max(0, Math.round((c.planTimeMinutes * 60 - c.elapsedSeconds) / 60))} minutes to go`);
     }
     data.push(race
-        ? "- THIS IS THE MARATHON: 25 October 2026, Tianjin, his first full marathon, happening now. Never call it a rehearsal or say it is tomorrow."
-        : `- marathon day: 25 October 2026, Tianjin (${daysUntil("2026-10-25")} days from today)`);
+        ? `- THIS IS THE MARATHON: ${RACE.day}, ${RACE.what}, happening now. Never call it a rehearsal or say it is tomorrow.`
+        : `- marathon day: ${RACE.day}, ${RACE.what} (${daysUntil(RACE.iso)} days from today)`);
     // Inside the last 600 m the readout said "done" 150 m short of the arch (23 Oct replay).
     if (race && 42_195 - onCourseMeters(c.raceMode, c.distanceMeters, c.ambient?.lat, c.ambient?.lon) < 600) {
         data.push("- HE HAS NOT FINISHED. The arch is ahead. Never say done, finished, over, or that he has made it; the finish belongs to the arch.");
@@ -306,7 +306,7 @@ export async function generateAnswer(
         pushCourseBlock(lines, ctx.raceMode, onCourseMeters(ctx.raceMode, ctx.distanceMeters, ctx.ambient?.lat, ctx.ambient?.lon));
     } else {
         lines.push("");
-        lines.push(`DATA: he is not running right now. ${localNow(undefined).slice(2)}. Marathon day: 25 October 2026 (${daysUntil("2026-10-25")} days from today).`);
+        lines.push(`DATA: he is not running right now. ${localNow(undefined).slice(2)}. Marathon day: ${RACE.day}, ${RACE.what} (${daysUntil(RACE.iso)} days from today).`);
     }
     if (recent.length) {
         lines.push("");

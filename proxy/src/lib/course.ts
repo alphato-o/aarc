@@ -9,6 +9,8 @@
 import { wgsToGcj } from "./amap";
 import tianjin from "../data/courses/tianjin-2026.json";
 import tianjinStories from "../data/courses/tianjin-2026-stories.json";
+import shenzhen from "../data/courses/shenzhen-2026.json";
+import shenzhenStories from "../data/courses/shenzhen-2026-stories.json";
 
 export interface CourseKm {
     km: number;
@@ -40,19 +42,34 @@ export interface Course {
     /// places on the route, so every voice can be a tour guide with a twist.
     stories?: CourseStory[];
     city?: string[];
+    finish?: string;
+    terrain?: string;
 }
 
 const COURSES: Record<string, Course> = {
     tianjin2026: { ...(tianjin as unknown as Course), stories: tianjinStories.stories as CourseStory[], city: tianjinStories.city as string[] },
+    shenzhen2026: { ...(shenzhen as unknown as Course), stories: shenzhenStories.stories as CourseStory[], city: shenzhenStories.city as string[] },
 };
 
+/// The goal race, in one place. Build 238 on his phone still asks for
+/// "tianjin2026" in Actual race mode; that id now means "the race".
+export const RACE = {
+    courseId: "shenzhen2026",
+    city: "Shenzhen",
+    iso: "2026-12-06",
+    day: "Sunday 6 December 2026",
+    what: "the Shenzhen Marathon, his second full marathon (his first was Tianjin on 25 October 2026, 4:40:34)",
+} as const;
+const PHONE_RACE_ALIAS = "tianjin2026";
+
 export function courseById(id: string): Course | null {
+    if (id === PHONE_RACE_ALIAS) return COURSES[RACE.courseId] ?? null;
     return COURSES[id] ?? null;
 }
 
 /// The course that applies to this run: actual race mode means the marathon.
 export function courseFor(raceMode: string | undefined): Course | null {
-    return raceMode === "actual" ? (COURSES.tianjin2026 ?? null) : null;
+    return raceMode === "actual" ? (COURSES[RACE.courseId] ?? null) : null;
 }
 
 function fmtKm(m: number): string { return (m / 1000).toFixed(1); }
@@ -95,7 +112,7 @@ export function onCourseMeters(raceMode: string | undefined, watchMeters: number
 /// English after; reversed 22 Oct (run CF3B6CD8): Chinese characters went into
 /// English lines and the TTS read them out mid-sentence. Lines are English only;
 /// lib/englishOnly.ts strips whatever slips through.
-export const NAMES_RULE = "NAMES, a hard rule: every line is ENGLISH ONLY and never contains a Chinese character. Say a Chinese place by its English name (\"Racecourse Road\", \"the Drum Tower\", \"the Tianjin Eye, the Ferris wheel on the bridge\", \"the Haihe river\"), else in pinyin (\"Jinghua Street\", \"Hujialou\"), else describe it (\"the river road\", \"the station square\"). If you cannot render a name in English or pinyin, leave it out. Numbers are English words or digits, never Chinese numerals.";
+export const NAMES_RULE = "NAMES, a hard rule: every line is ENGLISH ONLY and never contains a Chinese character. Say a Chinese place by its English name (\"Shennan Avenue\", \"Window of the World\", \"the Bay Glory ferris wheel\", \"Shenzhen Bay\"), else in pinyin (\"Shahe West Road\", \"Menghai Avenue\"), else describe it (\"the river road\", \"the station square\"). If you cannot render a name in English or pinyin, leave it out. Numbers are English words or digits, never Chinese numerals.";
 
 /// The story for this point (covering it, or the next one within `aheadM`).
 export function storyAt(course: Course, distanceMeters: number, aheadM = 700): { here: CourseStory | null; next: CourseStory | null } {
@@ -131,9 +148,9 @@ export function courseBlock(course: Course, distanceMeters: number): string[] {
     // The watch reads long on a race, so near the end the book, not the
     // number, says where the finish is (founder, 2026-10-18).
     out.push(course.totalM - d > 400
-        ? `- remaining: about ${fmtKm(course.totalM - d)} km to the finish at 天津奥林匹克中心 (the Water Drop stadium); his watch may read a little long`
-        : `- remaining: the finish arch at 天津奥林匹克中心 (the Water Drop stadium) is close. Never say the race is over or give a remaining number: his watch reads long, the arch is the finish`);
-    out.push("Use these as the REAL surroundings when the live GPS block is thin or absent; name the places in English or pinyin, never in Chinese characters. The course is flat; the only climbs are the bridges. Do not recite the list; pick the one thing that sharpens the line.");
+        ? `- remaining: about ${fmtKm(course.totalM - d)} km to the finish at ${course.finish ?? "the finish arch"}; his watch may read a little long`
+        : `- remaining: the finish arch at ${course.finish ?? "the finish"} is close. Never say the race is over or give a remaining number: his watch reads long, the arch is the finish`);
+    out.push(`Use these as the REAL surroundings when the live GPS block is thin or absent; name the places in English or pinyin, never in Chinese characters. ${course.terrain ?? "The course is flat."} Do not recite the list; pick the one thing that sharpens the line.`);
     out.push(NAMES_RULE);
     const st = storyAt(course, d);
     if (st.here) {

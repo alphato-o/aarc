@@ -3,7 +3,7 @@ import { softStrings } from "../schemas";
 import { systemPromptFor } from "../lib/personalities";
 import { finalizeSpoken } from "../lib/englishOnly";
 import { HOME_BASE_SYSTEM } from "../lib/homeBase";
-import { courseById, courseScriptBlock, Course } from "../lib/course";
+import { courseById, courseScriptBlock, Course, RACE } from "../lib/course";
 import { MARATHON_FUEL, fuelPlanBlock, withFuelCue } from "../lib/fuelPlan";
 import { callLLMJSON, LLMOutputError, describeUpstreamError, LLMEnv } from "../lib/llm";
 import { captureMessage, SentryEnv } from "../lib/sentry";
@@ -84,7 +84,7 @@ async function generate(env: Env, systemPrompt: string, userPrompt: string): Pro
 
 function jessicaPrompt(course: Course, notes: string[]): string {
     const lines: string[] = [];
-    lines.push("This is the night before his first marathon. Write your lines for the race now: they are cached on his phone and played while the phone has no signal, so nothing live reaches you. Each is tied to a kilometre and fires somewhere in that kilometre, in between Ricky and the music.");
+    lines.push(`This is the night before ${RACE.what}, on ${RACE.day}. Write your lines for the race now: they are cached on his phone and played while the phone has no signal, so nothing live reaches you. Each is tied to a kilometre and fires somewhere in that kilometre, in between Ricky and the music.`);
     lines.push("");
     lines.push("RACE DAY: you are exactly the same Jessica, same character, same energy, same appetite. Only less explicit: hint, don't spell it out. Innuendo, double meaning, a knowing pause; let him fill in the rest. Nothing a broadcast would have to bleep.");
     for (const l of courseScriptBlock(course)) lines.push(l);
@@ -128,7 +128,7 @@ function homePrompt(course: Course): string {
 function jessicaTrainingPrompt(km: number, notes: string[]): string {
     const count = Math.max(6, Math.round(km * 0.85));
     const lines: string[] = [];
-    lines.push(`This is the night before his last long run before the marathon: a ${km} km training race in Beijing, run exactly as race day will be (corral, gate, pack), before the Tianjin marathon on Sunday 25 October. Write your lines for it now: they are cached on his phone and played while the phone has no signal, so nothing live reaches you. Each is tied to a kilometre and fires somewhere in that kilometre, in between Ricky and the music.`);
+    lines.push(`This is the night before his last long run before the marathon: a ${km} km training race, run exactly as race day will be (corral, gate, pack), before ${RACE.what}, on ${RACE.day}. Write your lines for it now: they are cached on his phone and played while the phone has no signal, so nothing live reaches you. Each is tied to a kilometre and fires somewhere in that kilometre, in between Ricky and the music.`);
     lines.push("");
     lines.push("RACE MODE: you are exactly the same Jessica, same character, same energy, same appetite. Only less explicit: hint, don't spell it out. Nothing a broadcast would have to bleep.");
     lines.push("There is no course file: you do not know his streets. Hang lines on the rehearsal itself, Sunday's marathon, the state of him at that point of the run. The lines play DURING the run: speak in the present, 'today' and 'now', never 'tomorrow'.");
@@ -152,7 +152,7 @@ function jessicaTrainingPrompt(km: number, notes: string[]): string {
 
 function homeTrainingPrompt(km: number): string {
     const lines: string[] = [];
-    lines.push(`This is the night before his final rehearsal: a ${km} km training race in Beijing, run with the race-day flow, before the Tianjin marathon on Sunday 25 October. Write your kilometre lines now, one for every kilometre from 1 to ${km}. They are cached on his phone for stretches with no signal, where you cannot see his numbers: so no pace, no heart rate, no time, no comparisons. Ricky announces the kilometre itself.`);
+    lines.push(`This is the night before his final rehearsal: a ${km} km training race, run with the race-day flow, before ${RACE.what}, on ${RACE.day}. Write your kilometre lines now, one for every kilometre from 1 to ${km}. They are cached on his phone for stretches with no signal, where you cannot see his numbers: so no pace, no heart rate, no time, no comparisons. Ricky announces the kilometre itself.`);
     lines.push("There is no course file. Brief the rehearsal instead: what this kilometre is for in the plan (settle, find the pace, first fuel, check form, the second-half test, finish), and what the same kilometre will feel like on Sunday. The lines play DURING the run: speak in the present, 'today' and 'now', never 'tomorrow'.");
     lines.push("");
     lines.push("RULES:");
