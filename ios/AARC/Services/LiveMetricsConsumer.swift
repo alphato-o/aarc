@@ -145,6 +145,9 @@ final class LiveMetricsConsumer {
             pendingPersonalityId = m.personalityId
             ingestStarted(runId: m.runId, startedAt: m.startedAt, resuming: true)
         }
+        // Actual race: every engine below reads course position, not watch
+        // distance. Identity on any other run.
+        let metrics = CourseTracker.shared.apply(to: metrics)
         self.latest = metrics
         self.lastUpdateAt = .now
         // Keep the crash breadcrumb's clock current so recovery can tell a
@@ -319,6 +322,7 @@ final class LiveMetricsConsumer {
         // Race mode: the Osmo starts rolling with the session (corral
         // included on race day) and is watched for the whole run.
         RaceCameraDirector.shared.runStarted(raceMode: RunOrchestrator.shared.raceMode)
+        CourseTracker.shared.runStarted(raceMode: RunOrchestrator.shared.raceMode)
 
         // Safety net for the lost watch-End (run 3588B1AB): force-finalise a
         // run whose metrics stream has been dead for minutes.
@@ -592,6 +596,7 @@ final class LiveMetricsConsumer {
         Conversation.shared.stop()
         RunDirector.shared.stop()
         RaceCameraDirector.shared.runEnded()
+        CourseTracker.shared.runEnded()
         awaitingGate = false
         PlaceContext.shared.stop()
         VenueConfirm.shared.reset()

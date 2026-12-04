@@ -7,6 +7,7 @@ import AARCKit
 struct RacePackSection: View {
     @State private var store = RacePackStore.shared
     @State private var orchestrator = RunOrchestrator.shared
+    @AppStorage(CourseTracker.enabledKey) private var kmFromCourse = true
 
     /// Which race the pack is for. The marathon is locked to 42.2 km; the
     /// training race uses the plan on the home screen.
@@ -68,10 +69,15 @@ struct RacePackSection: View {
                     }
                 }
             }
+            if mode == .actual {
+                Toggle("Kilometre calls from the course map", isOn: $kmFromCourse)
+                Text("On: the phone places you on the organiser's course by GPS and calls each kilometre there. Off: kilometre calls follow the watch's distance, which reads long in a race.")
+                    .font(.caption2).foregroundStyle(.secondary)
+            }
         } header: {
             Text("Race pack (offline)")
         } footer: {
-            Text("One pack per race. The marathon pack is always 42.2 km on the Tianjin course; the training race pack is built for the plan on the home screen, with no course. Used only in that race mode and only for exactly the plan it was built for. Build on Wi‑Fi with the app open: it writes Ricky's script, Jessica's and Home Base's offline lines, and downloads every line. At the start the pack is the script; the live voices join when there is signal, and the pack covers any kilometre they cannot reach.")
+            Text("One pack per race. The marathon pack is always 42.2 km on the Shenzhen course; the training race pack is built for the plan on the home screen, with no course. Used only in that race mode and only for exactly the plan it was built for. Build on Wi‑Fi with the app open: it writes Ricky's script, Jessica's and Home Base's offline lines, and downloads every line. At the start the pack is the script; the live voices join when there is signal, and the pack covers any kilometre they cannot reach.")
         }
     }
 

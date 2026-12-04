@@ -11,7 +11,9 @@ enum RaceMode: String, CaseIterable, Sendable {
     var isRace: Bool { self != .off }
     /// The course the mode races on. A training race has none.
     var courseId: String? { self == .actual ? Self.marathonCourseId : nil }
-    static let marathonCourseId = "tianjin2026"
+    static let marathonCourseId = "shenzhen2026"
+    static let marathonName = "Shenzhen Marathon"
+    static let marathonDateLine = "6 December · 42.2 km · outdoor"
 }
 
 /// How a run is being conducted for testing. See `RunOrchestrator.testMode`.

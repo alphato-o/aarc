@@ -76,8 +76,10 @@ final class RacePackStore {
     /// The pack if it was built for exactly this plan, run type and persona.
     func usablePack(plan: RunPlan, runType: RunType, personalityId: String) -> RacePack? {
         guard let pack else { return nil }
+        // A pack written for another race's course is not this race's pack.
         guard pack.planKey == RacePack.key(plan: plan, personalityId: personalityId),
-              pack.runType == runType.rawValue else { return nil }
+              pack.runType == runType.rawValue,
+              pack.courseId == (RunOrchestrator.shared.raceMode.courseId ?? "") else { return nil }
         return pack
     }
 
@@ -118,6 +120,7 @@ final class RacePackStore {
     func isStale(mode: RaceMode, plan: RunPlan, runType: RunType, personalityId: String) -> Bool {
         guard let p = packs[mode] else { return false }
         return p.planKey != RacePack.key(plan: plan, personalityId: personalityId) || p.runType != runType.rawValue
+            || p.courseId != (mode.courseId ?? "")
     }
 
     func build(mode: RaceMode, plan: RunPlan, runType: RunType, personalityId: String) {

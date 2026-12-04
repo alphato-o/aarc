@@ -380,6 +380,7 @@ final class PlaceContext: NSObject, CLLocationManagerDelegate {
         // Every fix feeds the route geometry; geocoding/POI below throttles.
         routeShape.add(loc)
         lastWGS = loc.coordinate
+        CourseTracker.shared.consider(loc)
         // Map state: current position + metric-tagged trail, in display space.
         let disp = ChinaCoordinateTransform.displayCoordinate(loc.coordinate)
         displayCurrent = disp
