@@ -141,6 +141,32 @@ export async function ingestRunHandler(request: Request, env: Env): Promise<Resp
         return json({ ok: true, runId, kept: true, existingEvents: existing.event_count, incomingEvents: events.length });
     }
 
+    // The phone sends the whole log again after every post-run line. When ours
+    // is an exact prefix of it, store only the new tail: a full replace of a
+    // marathon log, eight times over, is what spent the daily D1 write quota.
+    const held = await env.DB
+        .prepare("SELECT COUNT(*) AS n FROM run_events WHERE run_id = ?")
+        .bind(runId)
+        .first<{ n: number }>();
+    const heldN = held?.n ?? 0;
+    let from = 0;
+    if (existing && heldN > 0 && heldN <= events.length) {
+        const last = await env.DB
+            .prepare("SELECT t, type, detail FROM run_events WHERE run_id = ? ORDER BY rowid DESC LIMIT 1")
+            .bind(runId)
+            .first<{ t: number; type: string; detail: string }>();
+        const e = events[heldN - 1];
+        if (last && e && Math.abs(last.t - e.t) < 1e-6 && last.type === e.type && last.detail === e.detail) from = heldN;
+    }
+    if (from > 0) {
+        if (from === events.length && existing?.event_count === events.length) {
+            return json({ ok: true, runId, events: events.length, appended: 0 });
+        }
+        await env.DB
+            .prepare("UPDATE runs SET uploaded_at = ?, event_count = ?, meta = json_patch(COALESCE(meta, '{}'), ?), deleted_at = NULL WHERE run_id = ?")
+            .bind(uploadedAt, events.length, meta, runId)
+            .run();
+    } else
     // Replace any previous copy (retries after a half-applied failure).
     await env.DB.batch([
         env.DB.prepare("DELETE FROM run_events WHERE run_id = ?").bind(runId),
@@ -158,7 +184,7 @@ export async function ingestRunHandler(request: Request, env: Env): Promise<Resp
     // under D1's 100-param limit), batched in transactional groups.
     const ROWS_PER_STATEMENT = 10;
     const statements: D1PreparedStatement[] = [];
-    for (let i = 0; i < events.length; i += ROWS_PER_STATEMENT) {
+    for (let i = from; i < events.length; i += ROWS_PER_STATEMENT) {
         const chunk = events.slice(i, i + ROWS_PER_STATEMENT);
         const placeholders = chunk.map(() => "(?, ?, ?, ?, ?, ?)").join(", ");
         const bindings: (string | number)[] = [];
@@ -178,7 +204,7 @@ export async function ingestRunHandler(request: Request, env: Env): Promise<Resp
         await env.DB.batch(statements.slice(i, i + STATEMENTS_PER_BATCH));
     }
 
-    return json({ ok: true, runId, events: events.length });
+    return json({ ok: true, runId, events: events.length, appended: events.length - from });
 }
 
 // MARK: - POST /ingest-audio?runId=...&key=...
