@@ -105,7 +105,13 @@ export async function generateReadout(input: ReadoutInput, env: HomeBaseEnv): Pr
     if (race && 42_195 - onCourseMeters(c.raceMode, c.distanceMeters, c.ambient?.lat, c.ambient?.lon) < 600) {
         data.push("- HE HAS NOT FINISHED. The arch is ahead. Never say done, finished, over, or that he has made it; the finish belongs to the arch.");
     }
-    pushCourseBlock(data, c.raceMode, onCourseMeters(c.raceMode, c.distanceMeters, c.ambient?.lat, c.ambient?.lon));
+    const courseM = onCourseMeters(c.raceMode, c.distanceMeters, c.ambient?.lat, c.ambient?.lon);
+    pushCourseBlock(data, c.raceMode, courseM);
+    // An app that still calls kilometres off the watch runs ahead of the
+    // boards; the readout is where he hears the true figure (4 Dec).
+    if (race && c.distanceMeters - courseM >= 150) {
+        data.push(`- WATCH READS LONG: the watch says ${(c.distanceMeters / 1000).toFixed(2)} km, the organiser's course puts him at ${(courseM / 1000).toFixed(2)} km. The course figure is the truth: give that one, and if a kilometre was just called, say its board is still about ${Math.round((c.distanceMeters - courseM) / 50) * 50} m ahead.`);
+    }
     if (race && !input.closing) {
         data.push(...fuelPlanBlock());
         const stop = fuelStopAt(input.km);
