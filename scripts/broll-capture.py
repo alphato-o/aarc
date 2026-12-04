@@ -27,6 +27,7 @@ audible on both.
 """
 import argparse
 import concurrent.futures as cf
+import hashlib
 import json
 import os
 import re
@@ -77,6 +78,7 @@ def norm_line(text):
 
 
 # The server serves this voice 7.5 dB up (tts.ts VOICE_GAIN_STEPS); the cache holds the raw take.
+TTS_MODEL, TTS_FORMAT = "eleven_v4", "mp3_44100_64"   # proxy/src/lib/elevenlabs.ts
 SERVE_GAIN_DB = {"qXT8GHnNNyIOcyf6WrH9": 7.5}
 
 
@@ -93,10 +95,14 @@ def recover_from_tts_log(timeline, out, start_ms, end_ms):
     jobs = {}
     for rec in missing:
         cands = takes.get((rec["voiceId"], norm_line(rec["text"])))
-        if not cands:
-            continue
-        before = [c for c in cands if c[0] <= rec["ms"] + 60000]
-        key = (before or cands)[-1][1]
+        if cands:
+            before = [c for c in cands if c[0] <= rec["ms"] + 60000]
+            key = (before or cands)[-1][1]
+        else:
+            # Voiced before the log existed (the fixed km calls): the phone sends text and
+            # voice only, so the server's cache key can be computed (tts.ts ttsCacheKey).
+            sig = "\x01".join([rec["voiceId"], TTS_MODEL, "", "", "", rec["text"]])
+            key = f"tts-cache/{rec['voiceId']}/{TTS_FORMAT}/{hashlib.sha256(sig.encode()).hexdigest()}.mp3"
         name = "tts-" + key.rsplit("/", 1)[-1]
         rec["audio"] = f"audio/{name}"
         jobs[key] = (out / "audio" / name, rec["voiceId"])
