@@ -62,7 +62,7 @@ aside{display:flex;flex-direction:column;gap:10px;overflow:hidden}
 #err{position:absolute;left:12px;bottom:12px;color:var(--amber);font-size:13px;background:rgba(11,15,20,.85);padding:6px 10px;border-radius:8px;display:none}
 </style></head><body>
 <div id="grid">
-<header><h1>AARC CONTROL ROOM</h1><span class="sub" id="race">Tianjin Marathon · 25 Oct 2026</span>
+<header><h1>AARC CONTROL ROOM</h1><span class="sub" id="race">Shenzhen Marathon · 6 Dec 2026</span>
 <div id="status"><span id="badge" class="badge off">NO FEED</span><span id="age" class="sub"></span><span id="clock">--:--:--</span></div></header>
 <div id="maps"><canvas id="follow"></canvas><canvas id="overview" width="600" height="560"></canvas><div id="where">waiting for the first fix…</div><div id="err"></div></div>
 <aside>
@@ -91,7 +91,7 @@ aside{display:flex;flex-direction:column;gap:10px;overflow:hidden}
 </div>
 <script>
 (() => {
-const COURSE_ID = 'tianjin2026';
+const COURSE_ID = 'shenzhen2026';
 // Broadcast mode (default): label-free muted map, no Chinese on screen except
 // the spoken lines. ?labels=1 shows the full Control Room detail instead.
 const BROADCAST = new URLSearchParams(location.search).get('labels') !== '1';
@@ -161,7 +161,7 @@ async function loadCourse(){
   let zoom = 13; for (let z = 15; z >= 10; z--) { const a = proj(minLon, maxLat, z), b = proj(maxLon, minLat, z); if ((b[0]-a[0])*256 < 560 && (b[1]-a[1])*256 < 520) { zoom = z; break; } }
   const kmPoints = []; for (let k = 0; k <= 42; k++) { let best = pl[0]; for (const p of pl) if (Math.abs(p[2]-k*1000) < Math.abs(best[2]-k*1000)) best = p; kmPoints[k] = { km: k, lon: best[0], lat: best[1] }; }
   state.course = { polyline: pl, km: c.km, kmPoints, center, zoom, totalM: c.totalM || 42195, name: c.name };
-  $('race').textContent = (BROADCAST ? 'Tianjin Marathon' : c.name) + ' · ' + c.date;
+  $('race').textContent = (BROADCAST ? 'Shenzhen Marathon' : c.name) + ' · ' + c.date;
 }
 function courseMetres(g){ const pl = state.course.polyline; let best = null, bd = 1e12; for (const p of pl) { const dx = (p[0]-g[0])*Math.cos(g[1]*PI/180)*111320, dy = (p[1]-g[1])*110540; const d = dx*dx+dy*dy; if (d < bd) { bd = d; best = p; } } return { m: best[2], off: Math.sqrt(bd) }; }
 
