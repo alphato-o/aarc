@@ -29,8 +29,9 @@ enum RaceSimHarness {
             try? await Task.sleep(for: .seconds(20))
             sim.jump(meters: from * 1000)
         }
-        // The watch reads about 1% long: the arch comes at 42.6 on the watch.
-        let finish = 42_195 * 1.01 + 30
+        // The engines see course metres when the course is tracked, else the
+        // watch's, which reads about 1% long (the arch comes at 42.6).
+        let finish = CourseTracker.shared.isTracking ? 42_195 + 30 : 42_195 * 1.01 + 30
         while sim.isActive, (LiveMetricsConsumer.shared.latest?.distanceMeters ?? 0) < finish {
             try? await Task.sleep(for: .seconds(5))
         }
