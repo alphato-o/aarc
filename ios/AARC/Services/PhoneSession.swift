@@ -245,7 +245,12 @@ final class PhoneSession: NSObject {
             // HealthKit mirroring channel — skip the WC copy so each
             // tick isn't ingested twice. WC resumes the moment the
             // mirror drops (receiver clears itself on disconnect).
-            guard !MirroringReceiver.shared.isMirroring else { return }
+            // ...unless this copy is ahead of the mirror: that channel is in
+            // order and replays late when Bluetooth is slow (Tianjin).
+            if MirroringReceiver.shared.isMirroring {
+                guard LiveMetricsConsumer.shared.isAhead(metrics) else { return }
+                LiveMetricsConsumer.shared.noteLink(wcAhead: true)
+            }
             LiveMetricsConsumer.shared.ingest(metrics)
 
         case .startAck(let runId):

@@ -92,6 +92,11 @@ final class MirroringReceiver: NSObject {
                 LiveMetricsConsumer.shared.pendingPersonalityId = personalityId
                 LiveMetricsConsumer.shared.ingestStarted(runId: runId, startedAt: startedAt)
             case .metrics(let metrics):
+                // A late replay of ticks the other channel already delivered.
+                if LiveMetricsConsumer.shared.isBehind(metrics) {
+                    LiveMetricsConsumer.shared.noteLink(wcAhead: false)
+                    continue
+                }
                 LiveMetricsConsumer.shared.ingest(metrics)
             case .identityRequest:
                 break   // phone → watch only

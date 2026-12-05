@@ -532,18 +532,39 @@ final class WorkoutSessionHost: NSObject {
     private let mirrorEncoder = JSONEncoder()
 
     /// Best-effort send over the mirrored session's data channel.
-    /// Sub-KB payloads at 1 Hz — far inside HealthKit's 100 KB / 10 s cap.
+    ///
+    /// The channel is reliable and in order, so on a slow Bluetooth link
+    /// (talk-back mic open, a race crowd) a 1 Hz stream backs up and the
+    /// phone replays it minutes late: the Tianjin "bursts", kilometre calls
+    /// 800 m behind. A metrics tick is only sent once the one before it has
+    /// left; the next tick carries a fresh snapshot anyway. Ticks with a
+    /// kilometre split, and everything that is not metrics, always go.
     private func sendMirror(_ payload: MirrorPayload) {
         guard let session, let data = try? mirrorEncoder.encode(payload) else { return }
+        let gated: Bool
+        if case .metrics(let m) = payload, m.lastSplit == nil {
+            if let since = mirrorBusySince, Date().timeIntervalSince(since) < 4 {
+                mirrorSkipped += 1
+                return
+            }
+            mirrorBusySince = Date()
+            gated = true
+        } else {
+            gated = false
+        }
         // @Sendable: HealthKit invokes this on a background queue; an
         // inferred-@MainActor closure would trap there (same libdispatch
         // assert class as the 2026-06-11 phone crash).
-        let onDone: @Sendable (Bool, (any Error)?) -> Void = { _, _ in
+        let onDone: @Sendable (Bool, (any Error)?) -> Void = { [weak self] _, _ in
             // Errors here just mean "not mirroring right now" — the WC
             // path still carries the metrics; nothing to recover.
+            guard gated else { return }
+            Task { @MainActor [weak self] in self?.mirrorBusySince = nil }
         }
         session.sendToRemoteWorkoutSession(data: data, completion: onDone)
     }
+    private var mirrorBusySince: Date?
+    private(set) var mirrorSkipped = 0
 
     /// Crash recovery: watchOS relaunches us via
     /// WatchAppDelegate.handleActiveWorkoutRecovery when the app died

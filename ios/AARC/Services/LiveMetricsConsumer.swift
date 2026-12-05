@@ -453,6 +453,34 @@ final class LiveMetricsConsumer {
         }
     }
 
+    // MARK: - Two channels, freshest wins
+
+    /// The watch sends every tick over two channels. While both are running
+    /// ticks, the run clock inside a tick says which is newer.
+    private func bothRunning(_ m: LiveMetrics) -> LiveMetrics? {
+        // Not in the corral: the race clock stands at zero there, so every
+        // tick would look like a repeat.
+        guard let l = latest, l.state == .running, m.state == .running,
+              l.awaitingGate != true, m.awaitingGate != true else { return nil }
+        return l
+    }
+    func isAhead(_ m: LiveMetrics) -> Bool { bothRunning(m).map { m.elapsed > $0.elapsed } ?? false }
+    /// Older, or the very tick the other channel already delivered.
+    func isBehind(_ m: LiveMetrics) -> Bool { bothRunning(m).map { m.elapsed <= $0.elapsed } ?? false }
+
+    @ObservationIgnored private var wcAheadCount = 0
+    @ObservationIgnored private var mirrorStaleCount = 0
+    @ObservationIgnored private var lastLinkNote = Date.distantPast
+    /// One line a minute at most, so a race log shows when the mirror lagged.
+    func noteLink(wcAhead: Bool) {
+        if wcAhead { wcAheadCount += 1 } else { mirrorStaleCount += 1 }
+        guard Date().timeIntervalSince(lastLinkNote) >= 60 else { return }
+        lastLinkNote = Date()
+        RunEventLog.shared.record("watch.link", "mirror lagging: \(wcAheadCount) ticks taken from the direct channel, \(mirrorStaleCount) late mirror ticks dropped",
+                                  data: ["wcAhead": String(wcAheadCount), "mirrorStale": String(mirrorStaleCount)])
+        wcAheadCount = 0; mirrorStaleCount = 0
+    }
+
     /// Internal (not private) so Harness B can drive it with synthetic clocks.
     /// Returns true when it salvage-ended the run.
     @discardableResult

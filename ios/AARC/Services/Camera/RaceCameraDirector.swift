@@ -32,6 +32,16 @@ final class RaceCameraDirector {
     private var cardWarnedMinutes = Int.max
     private var lastKnownRecording = false
     private var stopSentAt: Date?
+    /// The app presses record only to get a recording going: at the start of
+    /// the session and after the camera comes back from being offline (a
+    /// battery swap). Once it is recording, or once he stops it by hand, the
+    /// camera is his (founder, 5 Dec 2026: "my control previls, if i pasue
+    /// recording on the camera, you only report, rather than help me resume").
+    /// Tianjin: the app restarted a recording four times in the last 50 s.
+    private var autoStart = false
+    private var startAttempts = 0
+    private var stoppedByHand = false
+    private var offlineSince: Date?
 
     func runStarted(raceMode: RaceMode) {
         guard raceMode != .off else { return }
@@ -49,6 +59,10 @@ final class RaceCameraDirector {
         lastTempWarned = 0
         cardWarnedMinutes = Int.max
         stopSentAt = nil
+        autoStart = true
+        startAttempts = 0
+        stoppedByHand = false
+        offlineSince = nil
         link.observer = { [weak self] event in self?.handle(event) }
         link.activate()
         RunEventLog.shared.record("camera.director", "armed (\(raceMode.rawValue)); link \(link.state.rawValue)")
@@ -108,12 +122,20 @@ final class RaceCameraDirector {
         switch event {
         case .state(let s):
             RunEventLog.shared.record("camera.link.state", s.rawValue)
+            if s != .connected, wasConnected { offlineSince = Date(); wasConnected = false }
             if s == .connected {
                 if wasConnected == false, reportedOffline {
                     // Back after a swap or a dropout: say so with the number.
                     let b = link.snapshot?.batteryPercent.map { " at \(Self.spoken($0)) percent" } ?? ""
                     say("Camera back online\(b). Starting the recording.", key: "back")
                     announcedRecording = false
+                }
+                if wasConnected == false {
+                    // A battery swap takes the camera away for a while; a radio
+                    // blip does not, and must not undo a stop he made by hand.
+                    let away = offlineSince.map { Date().timeIntervalSince($0) } ?? 0
+                    if !stoppedByHand || away >= 20 { autoStart = true; startAttempts = 0; stoppedByHand = false }
+                    offlineSince = nil
                 }
                 reportedOffline = false
                 wasConnected = true
@@ -133,9 +155,13 @@ final class RaceCameraDirector {
                 let battery = snap.batteryPercent.map { ", battery \(Self.spoken($0)) percent" } ?? ""
                 say("Camera recording\(battery).", key: "rec")
             }
+            if snap.isRecording { autoStart = false; stoppedByHand = false }
             if lastKnownRecording, !snap.isRecording, wantRecording, stopSentAt == nil {
-                RunEventLog.shared.record("camera.status", "recording stopped by itself")
+                RunEventLog.shared.record("camera.status", "recording stopped on the camera; left to him")
                 announcedRecording = false
+                autoStart = false
+                stoppedByHand = true
+                say(Self.stoppedLine, key: "stopped")
             }
             lastKnownRecording = snap.isRecording
             checkBattery(snap)
@@ -155,8 +181,14 @@ final class RaceCameraDirector {
             reportedOffline = true
             say("Camera offline. If that is a battery swap, carry on; I restart the recording when it is back.", key: "offline")
         }
-        guard link.state == .connected, wantRecording, let snap = link.snapshot else { return }
+        guard link.state == .connected, wantRecording, autoStart, let snap = link.snapshot else { return }
         guard !snap.isAsleep, snap.tempOver < 2, !snap.isRecording else { return }
+        if startAttempts >= 4 {
+            autoStart = false
+            RunEventLog.shared.record("camera.status", "not recording after \(startAttempts) tries; left to him")
+            say(Self.notRecordingLine, key: "norec")
+            return
+        }
         if snap.isVideoMode == false {
             if now.timeIntervalSince(lastModeSwitch) > 6 {
                 lastModeSwitch = now
@@ -167,6 +199,7 @@ final class RaceCameraDirector {
         }
         if now.timeIntervalSince(lastStartAttempt) > 8, now.timeIntervalSince(snap.updatedAt) < 5 {
             lastStartAttempt = now
+            startAttempts += 1
             link.startRecording()
             RunEventLog.shared.record("camera.cmd", "start recording")
         }
@@ -222,8 +255,13 @@ final class RaceCameraDirector {
     /// dark first half hour). The status line keeps the exact number.
     static func spoken(_ b: Int) -> Int { min(100, max(0, Int((Double(b) / 5).rounded()) * 5)) }
 
+    static let stoppedLine = "Camera stopped recording. Press record on the camera when you want it back."
+    static let notRecordingLine = "Camera is not recording. Press record on the camera."
+
     static var packLines: [String] {
         var out = [
+            stoppedLine,
+            notRecordingLine,
             "Camera recording.",
             "Camera back online. Starting the recording.",
             "Camera is asking for the pairing. Allow it on the camera screen.",
