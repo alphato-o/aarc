@@ -95,13 +95,29 @@ export function formatBriefing(items: BriefingItem[], voice: "ricky" | "jessica"
     return lines.join("\n");
 }
 
+/// Standing orders: what is true about the runner TODAY that every voice
+/// must respect (heat, an injury, a finish-only day). Never rationed and
+/// never dealt as a hand: an order withheld from two calls in three is not
+/// an order. Everything else on the board stays material.
+export const ORDERS_KIND = "orders";
+
+export function ordersBlock(items: BriefingItem[]): string[] {
+    const orders = items.filter((i) => i.kind === ORDERS_KIND);
+    if (orders.length === 0) return [];
+    return [
+        "",
+        "TODAY'S STANDING ORDERS from Home Base (true, about this runner today; wherever they conflict with your usual angle, they win):",
+        ...orders.reverse().map((o) => `- ${o.text}`),
+    ];
+}
+
 /// Fetch + format + push onto a prompt line array.
 ///
-/// `chance` gates whether the block is included AT ALL on this call. Telling a
-/// model "use this in one line in four" does not work — a live sweep had the
-/// briefing land in 8 of 8 lines and the run started sounding like a tech news
-/// bulletin. Withholding the material is the only reliable rate limit: if it
-/// isn't in the prompt, it can't be in the line.
+/// `chance` gates whether the material block is included AT ALL on this call.
+/// Telling a model "use this in one line in four" does not work — a live sweep
+/// had the briefing land in 8 of 8 lines and the run started sounding like a
+/// tech news bulletin. Withholding the material is the only reliable rate
+/// limit: if it isn't in the prompt, it can't be in the line.
 ///
 /// Pass `chance: 1` for the BATCH generators (generate-script, roast-pool) —
 /// they make one call and emit many lines, so their own prompt-level "spread
@@ -112,9 +128,11 @@ export async function pushBriefingBlock(
     voice: "ricky" | "jessica",
     opts: { chance?: number } = {},
 ): Promise<void> {
+    const items = await fetchBriefing(env);
+    lines.push(...ordersBlock(items));
     const chance = opts.chance ?? 0.35;
     if (chance < 1 && Math.random() >= chance) return;
-    const block = formatBriefing(await fetchBriefing(env), voice);
+    const block = formatBriefing(items.filter((i) => i.kind !== ORDERS_KIND), voice);
     if (block) {
         lines.push("");
         lines.push(block);

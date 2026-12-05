@@ -6,7 +6,7 @@
 import { callLLM, LLMEnv } from "./llm";
 import { fetchAmbient, type AmbientInput, type AmbientEnv } from "./ambient";
 import { fetchLocalIntel, formatLocalIntel, type AmapEnv } from "./amap";
-import { fetchBriefing, type BriefingEnv } from "./briefing";
+import { fetchBriefing, ordersBlock, ORDERS_KIND, type BriefingEnv } from "./briefing";
 import { onCourseMeters, pushCourseBlock, NAMES_RULE, RACE } from "./course";
 import { daypart } from "./ambient";
 import { finalizeSpoken } from "./englishOnly";
@@ -156,7 +156,8 @@ export async function generateReadout(input: ReadoutInput, env: HomeBaseEnv): Pr
     if (c.place?.road || c.place?.route) {
         data.push(`- route shape: ${[c.place.route, c.place.road ? `on ${c.place.road}` : ""].filter(Boolean).join(", ")}`);
     }
-    const items = briefing.filter((b) => b.kind !== "quiet");
+    data.push(...ordersBlock(briefing));
+    const items = briefing.filter((b) => b.kind !== "quiet" && b.kind !== ORDERS_KIND);
     if (items.length) {
         data.push("");
         data.push("CONTROL ROOM (from the desk, true today):");

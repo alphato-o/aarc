@@ -1,7 +1,8 @@
-/// His marathon fuel plan (founder, 2026-10-24): 8 GU gels, 2 packs of salt
-/// tablets (~10), first gel around 10 km; not all of it has to go. Each stop
-/// sits on an aid station from the course file. `km` is the kilometre whose
-/// readout (or pack line) carries the cue: the one just before the station.
+/// His marathon fuel plan. Tianjin (24 Oct): 5 gels and 4 tablets from 10 km.
+/// Shenzhen (5 Dec): a hot, humid race run to finish, about 10 gels, a few
+/// salt tablets and no bottle, so the gels sit on the 5 km stations from the
+/// first one and the salt on every other water point. `km` is the kilometre
+/// whose readout (or pack line) carries the cue: the one just before the station.
 export interface FuelStop {
     km: number;
     stationKm: number;
@@ -11,14 +12,16 @@ export interface FuelStop {
 }
 
 export const MARATHON_FUEL: FuelStop[] = [
-    { km: 10, stationKm: 10, item: "gel", n: 1, cue: "Gel one at this station, with water." },
-    { km: 12, stationKm: 12.5, item: "salt", n: 1, cue: "Salt tablet one at the twelve point five water." },
-    { km: 17, stationKm: 17.5, item: "gel", n: 2, cue: "Gel two at the seventeen point five water." },
-    { km: 22, stationKm: 22.5, item: "salt", n: 2, cue: "Salt tablet two at the twenty two point five water." },
-    { km: 25, stationKm: 25, item: "gel", n: 3, cue: "Gel three at this station, with water." },
-    { km: 30, stationKm: 30, item: "gel", n: 4, cue: "Gel four at this station, with water." },
-    { km: 32, stationKm: 32.5, item: "salt", n: 3, cue: "Salt tablet three at the thirty two point five water." },
-    { km: 35, stationKm: 35, item: "gel", n: 5, cue: "Gel five at this station, with water." },
+    { km: 5, stationKm: 5, item: "gel", n: 1, cue: "Gel one at this station, with water." },
+    { km: 7, stationKm: 7.5, item: "salt", n: 1, cue: "Salt tablet one at the seven point five water." },
+    { km: 10, stationKm: 10, item: "gel", n: 2, cue: "Gel two at this station, with water." },
+    { km: 15, stationKm: 15, item: "gel", n: 3, cue: "Gel three at this station, with water." },
+    { km: 17, stationKm: 17.5, item: "salt", n: 2, cue: "Salt tablet two at the seventeen point five water." },
+    { km: 20, stationKm: 20, item: "gel", n: 4, cue: "Gel four at this station, with water." },
+    { km: 25, stationKm: 25, item: "gel", n: 5, cue: "Gel five at this station, with water." },
+    { km: 27, stationKm: 27.5, item: "salt", n: 3, cue: "Salt tablet three at the twenty seven point five water." },
+    { km: 30, stationKm: 30, item: "gel", n: 6, cue: "Gel six at this station, with water." },
+    { km: 35, stationKm: 35, item: "gel", n: 7, cue: "Gel seven at this station, with water." },
     { km: 37, stationKm: 37.5, item: "salt", n: 4, cue: "Salt tablet four at the thirty seven point five water." },
 ];
 
@@ -37,9 +40,10 @@ export function withFuelCue(text: string, km: number): string {
 
 export function fuelPlanBlock(): string[] {
     return [
-        "FUEL PLAN (his own kit: 8 GU gels, about 10 salt tablets; every stop is at an aid station, always with water):",
+        "FUEL PLAN (his own kit: about 10 gels, a few salt tablets, no bottle; every stop is at an aid station, always with water):",
         ...MARATHON_FUEL.map((s) => `- ${s.item === "gel" ? `gel ${s.n}` : `salt tablet ${s.n}`} at the ${s.stationKm} km station (cued in the km ${s.km} line)`),
-        "- spares: 3 gels and about 6 tablets. A calf or hamstring twinge means one extra salt tablet now, with water; at most one every 20 minutes.",
+        "- water at EVERY station, one every 2.5 km: a cup to drink, a cup over the head and neck. Sponges at the point-five stations, mist from 17.5 km, sports drink at the 5 km stations.",
+        "- spares: 3 gels. A calf or hamstring twinge means one extra salt tablet now, with water; at most one every 20 minutes. A turning stomach means skip the next gel and keep the water.",
         "- no gel in the last 5 km: it lands after the finish.",
     ];
 }
