@@ -36,8 +36,9 @@ actor AudioCache {
     }
 
     /// Bump with the server's TTS model or format (proxy/src/lib/elevenlabs.ts).
-    /// Since 21 Oct 2026: Eleven v4 at 64 kbps.
-    nonisolated static let renderVersion = "v4-64"
+    /// Since 21 Oct 2026: Eleven v4 at 64 kbps. "b" (5 Dec): the server serves
+    /// every voice louder, so lines held from before would play quieter.
+    nonisolated static let renderVersion = "v4-64b"
     private static let renderVersionKey = "aarc.audioRenderVersion"
 
     /// Keep this entry where iOS cannot purge it. True if it is now pinned.

@@ -4,7 +4,8 @@ import Foundation
 /// GCJ-02. Pure geometry, so the harness can ride it without a run.
 struct CourseLine: Sendable {
     struct Point: Sendable { let lon: Double; let lat: Double; let m: Double }
-    struct Snap: Sendable, Equatable { let meters: Double; let offLine: Double }
+    /// `east`/`north`: unit vector of the course's direction of travel there.
+    struct Snap: Sendable, Equatable { let meters: Double; let offLine: Double; var east = 0.0; var north = 0.0 }
 
     let id: String
     let totalM: Double
@@ -35,6 +36,13 @@ struct CourseLine: Sendable {
     /// directions apart. Of the near-equal matches the one closest to the
     /// expectation wins.
     func snap(lat: Double, lon: Double, expected: Double, window: Double) -> Snap? {
+        candidates(lat: lat, lon: lon, expected: expected, window: window)
+            .min { abs($0.meters - expected) < abs($1.meters - expected) }
+    }
+
+    /// Every stretch of course the fix could be on: one per direction on an
+    /// out-and-back road.
+    func candidates(lat: Double, lon: Double, expected: Double, window: Double) -> [Snap] {
         let mPerLat = 111_320.0, mPerLon = 111_320.0 * cos(lat * .pi / 180)
         var hits: [Snap] = []
         for i in 0..<(points.count - 1) {
@@ -45,10 +53,11 @@ struct CourseLine: Sendable {
             let len2 = ux * ux + uy * uy
             let t = len2 > 0 ? max(0, min(1, (px * ux + py * uy) / len2)) : 0
             let dx = px - t * ux, dy = py - t * uy
-            hits.append(Snap(meters: a.m + t * (b.m - a.m), offLine: (dx * dx + dy * dy).squareRoot()))
+            let len = len2.squareRoot()
+            hits.append(Snap(meters: a.m + t * (b.m - a.m), offLine: (dx * dx + dy * dy).squareRoot(),
+                             east: len > 0 ? ux / len : 0, north: len > 0 ? uy / len : 0))
         }
-        guard let best = hits.map(\.offLine).min() else { return nil }
+        guard let best = hits.map(\.offLine).min() else { return [] }
         return hits.filter { $0.offLine <= best + 30 }
-            .min { abs($0.meters - expected) < abs($1.meters - expected) }
     }
 }
