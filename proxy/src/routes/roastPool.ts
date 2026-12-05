@@ -122,7 +122,7 @@ async function buildUserPrompt(req: z.infer<typeof RoastPoolRequestSchema>, n: n
     lines.push(c.runType === "outdoor"
         ? "   SETTING: he is outdoors on the streets. No treadmill, belt, gym or machine images."
         : "   SETTING: he is indoors on a treadmill. No streets, pavements or weather.");
-    lines.push("4. Most lines carry one ElevenLabs v4 tag: a sound ([scoffs] [sighs] [soft chuckle]), an emotion ([dismissive] [deadpan]) or a short delivery direction ([under his breath] [pause, dry amusement]); vary them. Older rule kept for the sounds: at most a third of the lines carry ONE sound tag ([scoffs]/[sighs]/[chuckles]/[laughs]/[snorts]/[exhales]); vary which, never the same tag twice in a row in the list; the rest land bare and deadpan.");
+    lines.push("4. Most lines carry one ElevenLabs v4 tag: a sound ([scoffs] [chuckles] [laughs]), an emotion ([dismissive] [deadpan] [smug] [incredulous]) or a short delivery direction ([pause, dry amusement] [punchy] [building, almost shouting]); vary them, never the same tag twice in a row in the list. Every line is heard over race noise, so it must be loud and clear: NEVER [snorts], [sighs], [exhales], [weary], a whisper, or any tag that lowers or slows the voice.");
     lines.push("5. Stay in persona: mock-pity, deadpan, specific. No motivational-poster lines.");
     lines.push("");
     lines.push(`Return ONLY JSON: {"lines": ["...", "..."]} with exactly ${n} strings.`);

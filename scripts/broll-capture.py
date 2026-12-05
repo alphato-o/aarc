@@ -79,7 +79,7 @@ def norm_line(text):
 
 # The server serves this voice 7.5 dB up (tts.ts VOICE_GAIN_STEPS); the cache holds the raw take.
 TTS_MODEL, TTS_FORMAT = "eleven_v4", "mp3_44100_64"   # proxy/src/lib/elevenlabs.ts
-SERVE_GAIN_DB = {"qXT8GHnNNyIOcyf6WrH9": 7.5}
+SERVE_GAIN_DB = {"lKMAeQD7Brvj7QCWByqK": 4.5, "Awx8TeMHHpDzbm42nIB6": 3.0, "qXT8GHnNNyIOcyf6WrH9": 10.5}
 
 
 def recover_from_tts_log(timeline, out, start_ms, end_ms):

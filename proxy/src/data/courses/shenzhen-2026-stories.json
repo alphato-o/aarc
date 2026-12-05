@@ -1,246 +1,246 @@
 {
- "city": [
-  "Shenzhen was a market town and a county of farms and fishing villages called Bao'an until 1979. The Special Economic Zone was declared in August 1980; the city now holds well over seventeen million people. Nobody here is from here, which is the point of the place.",
-  "The name means deep drains: a 圳 (zhen) is a ditch between rice paddies. One of the world's great tech cities is named after an irrigation ditch.",
-  "The slogan of the place was painted on a board in Shekou in the early 1980s: Time is money, efficiency is life. In the mid 1980s the Guomao tower went up at a floor every three days, and the country called that Shenzhen speed.",
-  "The city's official emblem is a bull pulling up a tree root, the Pioneering Bull: the statue stands outside the old party offices in the east of town. The city likes to describe itself as an ox that cleared wasteland.",
-  "This course is point to point: it starts in Futian, the business centre, crosses all of Nanshan, the tech district, and ends in Bao'an, the old county the whole city was carved out of. It has three turnarounds: on the bay at about 17.6 km, north of Shennan Avenue at about 25.1 km, and at the Qianhai Stone at about 36.7 km. Hong Kong is in view across the bay for about five kilometres.",
-  "It is a December race because the rest of the year is too hot. Even so it runs warm and humid: twenty degrees and more by mid-morning, where his first marathon, Tianjin in October, was run in twelve."
- ],
- "stories": [
-  {
-   "atM": 0,
-   "span": 500,
-   "title": "The roc's wings",
-   "text": "He starts under the Civic Center, the city hall whose roof is one curved sheet nearly half a kilometre long, built to look like a great bird, the roc, opening its wings. Lotus Hill is behind it and the city's central axis runs south from its doors. Thirty thousand runners go off under the wing."
-  },
-  {
-   "atM": 1300,
-   "span": 600,
-   "title": "Shennan Avenue",
-   "text": "Shennan Avenue is the spine of the city, about twenty five kilometres east to west. Its first two kilometres were laid around 1980, when the zone was founded. He will spend about sixteen of his forty two kilometres on it, in two visits."
-  },
-  {
-   "atM": 2200,
-   "span": 600,
-   "title": "Deep drains",
-   "text": "The city's name, Shenzhen, means deep drains, after the ditches between the rice paddies. Forty five years ago this stretch of avenue was fields and fish ponds. Every tower he can see is younger than he is."
-  },
-  {
-   "atM": 3100,
-   "span": 500,
-   "title": "Honey Lake",
-   "text": "Honey Lake, on his right, was lychee orchards and a reservoir until the 1980s, when one of the first amusement parks in China opened on it. The rides are long gone; the land is being turned into the city's new financial district, which tells you which business paid better."
-  },
-  {
-   "atM": 4100,
-   "span": 500,
-   "title": "General Che's temple",
-   "text": "This office district is Chegongmiao, named after a temple to General Che, a Song dynasty commander worshipped around the Pearl River delta as a protector against plague. Nobody working in these towers could point to where the temple stood."
-  },
-  {
-   "atM": 5300,
-   "span": 600,
-   "title": "Shenzhen speed",
-   "text": "In the mid 1980s the Guomao building, then the tallest in China, was raised at one floor every three days. The country named the pace Shenzhen speed. It is the only standard this city respects, and he is being measured against it today."
-  },
-  {
-   "atM": 6050,
-   "span": 500,
-   "title": "The garden expo",
-   "text": "The park on his right was built for China's international garden expo in 2004, with dozens of show gardens from cities across the country on one hillside. This dip is also the lowest point of Shennan Avenue and the line where Futian ends and Nanshan begins."
-  },
-  {
-   "atM": 6800,
-   "span": 500,
-   "title": "All of China in an afternoon",
-   "text": "On his left is Splendid China, opened in 1989: the Great Wall, the Forbidden City and the Potala Palace as miniatures in one park. It was the first of the theme parks of OCT, Overseas Chinese Town, built on what had been a state farm for returned overseas Chinese."
-  },
-  {
-   "atM": 7800,
-   "span": 500,
-   "title": "Overseas Chinese Town",
-   "text": "Overseas Chinese Town began in 1985 as a state enterprise meant to draw investment from Chinese abroad. Its planners kept the hills and the trees, which is why these two kilometres are the greenest of the avenue. Its old factories became the OCT Loft art district; the He Xiangning Art Museum here opened in 1997."
-  },
-  {
-   "atM": 8700,
-   "span": 500,
-   "title": "The fake Eiffel",
-   "text": "Window of the World, opened in 1994, sits on his left: the pyramids, the Taj Mahal and an Eiffel Tower at one third scale, a hundred and eight metres of it, visible over the trees. In the nineties most people here could not get a passport, so the city built abroad at home."
-  },
-  {
-   "atM": 9700,
-   "span": 500,
-   "title": "Handshake buildings",
-   "text": "Baishizhou, on both sides of him, was Shenzhen's biggest urban village: about a hundred and fifty thousand people in a couple of thousand tenements built so close that neighbours could shake hands between windows. For forty years it was the first cheap bed for anyone arriving to try the city. It is being demolished block by block for towers."
-  },
-  {
-   "atM": 10450,
-   "span": 500,
-   "title": "The left turn",
-   "text": "Ten and a half kilometres of Shennan Avenue done. He crosses the Dasha River, the stream that runs through the middle of Nanshan down to the bay, and goes round a motorway loop ramp to come out heading south on Shahe West Road. Everything from here to halfway is an out and back to the sea."
-  },
-  {
-   "atM": 11900,
-   "span": 600,
-   "title": "Yuehai subdistrict",
-   "text": "He is in Yuehai, a subdistrict of a few square kilometres that was reclaimed mud in the 1990s. Tencent, ZTE and DJI all grew up here, and Huawei began a few kilometres away. During the trade war the joke in China was that America was not fighting a country, it was fighting one subdistrict office."
-  },
-  {
-   "atM": 13300,
-   "span": 500,
-   "title": "The Spring Cocoon",
-   "text": "The white lattice coming up on his right is the Shenzhen Bay Sports Centre, called the Spring Cocoon, built for the 2011 Universiade. Stadium, arena and pool sit under one steel shell. Binhai Avenue, which he has just passed under, ran along the shoreline when it opened in 1999; everything seaward of it has been filled in since."
-  },
-  {
-   "atM": 14000,
-   "span": 500,
-   "title": "The torch",
-   "text": "The tower by the water is the cauldron of the 2011 Universiade, the world student games, which is when the bay front he is about to run was finished. The park was sea until the 2000s; this whole shore is landfill with a lawn on it."
-  },
-  {
-   "atM": 14800,
-   "span": 500,
-   "title": "Friday's park",
-   "text": "Talent Park, on his left, is where he ran five kilometres on Friday morning at five thirty seven a kilometre with a sore right ankle, two days before a marathon. The park is named for the engineers the city imports. One of the bridges over its lake is named for pi."
-  },
-  {
-   "atM": 15700,
-   "span": 600,
-   "title": "Hong Kong, on the left",
-   "text": "The hills across the water are Hong Kong: the New Territories, with the Mai Po marshes on the shoreline. The bay between is the wintering ground for tens of thousands of migratory birds, including the rare black-faced spoonbill. In the 1960s and 70s people swam this water at night to get to Hong Kong."
-  },
-  {
-   "atM": 16800,
-   "span": 500,
-   "title": "The bridge",
-   "text": "The long bridge ahead is the Shenzhen Bay Bridge, five and a half kilometres, opened in 2007. Traffic on it keeps left, Hong Kong style, and swaps sides at the port on this shore. He runs under its landing, turns around about half a kilometre past it by the Sea Breeze sports park, and comes back under it again."
-  },
-  {
-   "atM": 17900,
-   "span": 500,
-   "title": "Shekou, behind him",
-   "text": "The headland he just turned his back on is Shekou. In 1979, a year before the Special Economic Zone, a state shipping company was allowed to blast a hill there and open China's first export zone. The man who ran it, Yuan Geng, put up the board that read: Time is money, efficiency is life."
-  },
-  {
-   "atM": 19300,
-   "span": 500,
-   "title": "The port",
-   "text": "Shenzhen Bay Port, beside him, is one building with two jurisdictions inside it: mainland officers on one side of the hall and Hong Kong officers on the other, under a lease that lets Hong Kong law apply on a patch of Shenzhen soil."
-  },
-  {
-   "atM": 21100,
-   "span": 500,
-   "title": "Halfway",
-   "text": "Half the marathon, twenty one point one kilometres, lands on Shahe West Road beside the bay, about a kilometre north of where he ran on Friday. His first marathon, Tianjin, took four hours forty."
-  },
-  {
-   "atM": 22300,
-   "span": 500,
-   "title": "The old shoreline",
-   "text": "He passes back under Binhai Avenue here. When that road opened in 1999 it was the coast road, with the tide on its south side. Every metre he has run since the fourteen kilometre mark, the parks, the sports centre and the bridge landing, was sea within his lifetime."
-  },
-  {
-   "atM": 23300,
-   "span": 500,
-   "title": "The eco park",
-   "text": "The glass blocks on his left are the Shenzhen Bay Science and Technology Eco Park, a city-owned campus built in the 2010s to keep growing companies from leaving Nanshan for cheaper districts. Office rents around here are among the highest in mainland China."
-  },
-  {
-   "atM": 24300,
-   "span": 500,
-   "title": "The stub",
-   "text": "The course crosses Shennan Avenue and runs one kilometre further north for no reason except arithmetic: the organisers needed two more kilometres to make forty two. He turns just past the twenty five kilometre mat, by China Resources City, built on Dachong, once one of the largest urban villages in Shenzhen, cleared in the 2010s."
-  },
-  {
-   "atM": 27100,
-   "span": 500,
-   "title": "The Hi-Tech Park",
-   "text": "The Hi-Tech Industrial Park, both sides of him, was laid out in 1996 on eleven square kilometres. ZTE's headquarters tower is here on the avenue; Skyworth and Lenovo have the towers at this interchange. Shenzhen files more international patents than any other city in China, and most of them come from addresses near this road."
-  },
-  {
-   "atM": 27850,
-   "span": 500,
-   "title": "The university",
-   "text": "Shenzhen University, on his left, was founded in 1983 and admitted students the same year, before most of its buildings existed. Pony Ma, who founded Tencent, studied computer science here, and so did three of his four co-founders."
-  },
-  {
-   "atM": 28600,
-   "span": 500,
-   "title": "The penguin's tower",
-   "text": "On his right is the Tencent Building, the company's first tower, finished in 2009. Tencent started in 1998 as five people copying an Israeli chat program in a borrowed office a few kilometres east; early on Pony Ma tried to sell the chat service and nobody would meet his price."
-  },
-  {
-   "atM": 29650,
-   "span": 500,
-   "title": "The old county seat",
-   "text": "Behind the buildings on his right is Nantou Ancient City. A county was first governed from here in the year 331, and for centuries the magistrate inside those walls administered the coast that later became Hong Kong. The city that calls itself forty five years old has a seventeen hundred year old town in it."
-  },
-  {
-   "atM": 30400,
-   "span": 500,
-   "title": "The oldest park",
-   "text": "Zhongshan Park, on his right, is the oldest park in the city, laid out in 1925 beside the walls of Nantou and named for Sun Yat-sen. It is fifty five years older than the city it is in."
-  },
-  {
-   "atM": 31100,
-   "span": 600,
-   "title": "The second line",
-   "text": "Where Shennan Avenue ends stood the Nantou checkpoint. Until the 2000s a patrolled fence, the second line, ran eighty odd kilometres around the Special Economic Zone, and Chinese citizens needed a pass to enter. Bao'an, ahead, was outside it. The fence was formally abolished in 2018. He crosses for free."
-  },
-  {
-   "atM": 32250,
-   "span": 400,
-   "title": "Xin'an",
-   "text": "The district he has just entered is called Xin'an, new peace. That was the name of the whole county from the sixteenth century, and Xin'an County included all of what is now Hong Kong until the British leases. On old maps, Hong Kong is a corner of this place and not the other way round."
-  },
-  {
-   "atM": 32900,
-   "span": 500,
-   "title": "Qianhai",
-   "text": "Over the Shuangjie River is Qianhai, fifteen square kilometres of land that was open sea and oyster beds until it was filled in. It was designated in 2010 as a zone for Hong Kong services and law, and most of what stands on it is less than ten years old."
-  },
-  {
-   "atM": 33800,
-   "span": 500,
-   "title": "The dream factory",
-   "text": "The low campus on Menghai Avenue is the Qianhai Shenzhen and Hong Kong Youth Innovation and Entrepreneur Hub, opened in 2014 and known as the Dream Factory, built to tempt young Hong Kong founders across the bay with cheap desks. Menghai itself means dream sea. A founder is running past it at walking pace."
-  },
-  {
-   "atM": 35750,
-   "span": 350,
-   "title": "The court",
-   "text": "On Qianhai Avenue he passes the Supreme People's Court's First Circuit Court, the first branch the top court opened outside Beijing, in 2015, and beside it its international commercial court. Qianhai was sold to investors as the place where Hong Kong style contract law meets the mainland, and this is the building that claim rests on."
-  },
-  {
-   "atM": 36300,
-   "span": 500,
-   "title": "The stone",
-   "text": "The turnaround, at about thirty six point seven kilometres, is at the Qianhai Stone, a boulder with the zone's name cut into it, set on what was bare landfill a little over ten years ago. People queue to be photographed with a rock. He just has to go round it: it is the last turn of the day, and everything after it points at the finish."
-  },
-  {
-   "atM": 38600,
-   "span": 600,
-   "title": "Menghai, again",
-   "text": "Menghai Avenue a second time, northbound, every tower already seen. The sea is two blocks to his left behind the towers and he will not see it. This is the stretch of the course with the least to look at and the most to do."
-  },
-  {
-   "atM": 39200,
-   "span": 500,
-   "title": "Reclaimed",
-   "text": "Everything in sight on Menghai Avenue stands on fill: Qianhai was open water until it was dredged and packed with rock and soil through the 2000s. The towers are on piles driven through the old seabed, and the ground under his feet is younger than his company."
-  },
-  {
-   "atM": 40450,
-   "span": 500,
-   "title": "Back into Bao'an",
-   "text": "Over the Shuangjie River again and he is in Bao'an for good. Bao'an is the name the whole area carried from the fourth century until 1979, when the county was renamed after its smallest market town, Shenzhen. The parent finishes the race; the child got the name."
-  },
-  {
-   "atM": 41500,
-   "span": 400,
-   "title": "The wheel",
-   "text": "The ferris wheel off to his left is Bay Glory, a hundred and twenty eight metres tall, opened in 2021 on the Bao'an waterfront. The finish arch is at Binhai Square, a few hundred metres north of it, at the edge of Qianhai Bay."
-  }
- ]
+  "city": [
+    "He knows Shenzhen and does not want history. He wants the guide to say what each building is, who got rich here, what the flats and villas cost and how lavish they are. He calls it a dream city, the San Francisco of China, a free city like a video game map where anyone can turn up and take a run at it.",
+    "The numbers behind the dream: about 18 million people with an average age of 32.5, against 38.8 for the country. An economy of 3.87 trillion yuan in 2025, bigger than Hong Kong's across the bay. 44 unicorn startups by mid 2026, up from 10 a decade earlier.",
+    "The 2026 Hurun rich list counts 177 Shenzhen names, more than any other city in China and 30 more than the year before. Pony Ma of Tencent leads the local table at 346 billion yuan.",
+    "Property is two markets. Ordinary resale flats averaged about 80,000 yuan a square metre in 2021 and about 61,500 in mid 2026, a quarter off the peak. The top end went the other way: 1,273 new homes sold above 20 million yuan in the first ten months of 2026, more than three times the year before.",
+    "This course is point to point: it starts in Futian, the business centre, crosses all of Nanshan, the tech district, and ends in Bao'an. It has three turnarounds: on the bay at about 17.6 km, north of Shennan Avenue at about 25.1 km, and at the Qianhai Stone at about 36.7 km. Hong Kong is in view across the bay for about five kilometres.",
+    "It is a December race because the rest of the year is too hot. Even so it runs warm and humid: twenty degrees and more by mid-morning, where his first marathon, Tianjin in October, was run in twelve."
+  ],
+  "stories": [
+    {
+      "atM": 0,
+      "span": 500,
+      "title": "Under the wing and the tallest tower",
+      "text": "He starts under the Civic Center's long winged roof. Behind his left shoulder is the Ping An Finance Centre, 599 metres and 118 floors, the tallest building in Shenzhen and the second tallest in China. It was finished in 2017 for about one and a half billion US dollars."
+    },
+    {
+      "atM": 1300,
+      "span": 600,
+      "title": "What Ping An paid for the dirt",
+      "text": "Ping An Life owns that tower outright. The insurer bought the plot in 2007 for 1.66 billion yuan, about what eleven of the big flats on Shenzhen Bay are asking today, at 150 million each. This avenue, Shennan, is the address every company in the city wants on its letterhead."
+    },
+    {
+      "atM": 2200,
+      "span": 600,
+      "title": "A city of thirty two year olds",
+      "text": "The average person in Shenzhen is 32.5 years old; across China it is 38.8. About 18 million people live here, and it is a city people move to, not one they are from. They come to get rich, and enough of them manage it to keep the rest coming."
+    },
+    {
+      "atM": 3100,
+      "span": 500,
+      "title": "Honey Lake No. 1",
+      "text": "On his right is Xiangmi Lake, Honey Lake, the quiet money of Futian. In the estate called Xiangmi Lake No. 1 a villa of 424 square metres sold in April 2026 for 105 million yuan, and a 245 square metre flat went for about 55 million that summer. Next door a top floor duplex sold for 138 million."
+    },
+    {
+      "atM": 4100,
+      "span": 500,
+      "title": "The unicorn count",
+      "text": "The glass blocks of Chegongmiao are where the city's mid-size money works. Shenzhen had 44 unicorn startups in mid 2026, third in China, and ten years earlier it had 10. Every one of those founders started in an office that looked like these."
+    },
+    {
+      "atM": 5300,
+      "span": 600,
+      "title": "Who is buying",
+      "text": "In 2025 nearly a third of the Shenzhen homes that sold for more than 10 million yuan went to buyers born in the 1990s, most of them tech workers cashing out stock. They are his age or younger, and they are not running a marathon this morning to feel something."
+    },
+    {
+      "atM": 6050,
+      "span": 500,
+      "title": "The newest OCT launch",
+      "text": "Past the Garden Expo park the land on his right is Overseas Chinese Town, OCT. Its newest block, launched in October 2026, was filed at about 210,000 yuan a square metre, the highest new launch in the city that year. The average flat cost about 60 million yuan, the penthouse about 141 million, and nine in ten sold on the first day."
+    },
+    {
+      "atM": 6800,
+      "span": 500,
+      "title": "The 364 million yuan house",
+      "text": "Behind the trees on his right are the OCT lakeside villas. One of them, 639 square metres of house with a garden of over a thousand, went at a court auction on 31 October 2025 for 364 million yuan after 118 bids. That was reported as the national record for one home sold at an online court auction. The last owner paid 180 million for it in 2010."
+    },
+    {
+      "atM": 7800,
+      "span": 500,
+      "title": "Swan Lake",
+      "text": "The towers around the OCT lake are Swan Lake Garden, where asking prices run from about 145,000 to about 249,000 yuan a square metre depending on the phase. Portofino, the mock Italian village beside it, is the cheaper end: one 246 square metre flat was listed at about 24 million."
+    },
+    {
+      "atM": 8700,
+      "span": 500,
+      "title": "The fake Eiffel",
+      "text": "Window of the World on his left, with its Eiffel Tower at a third scale, 108 metres. At 570,000 yuan a square metre, the record villa up the road works out at 57 yuan for every square centimetre of floor. The mall on his right is Holiday Plaza."
+    },
+    {
+      "atM": 9700,
+      "span": 500,
+      "title": "The Baishizhou payout",
+      "text": "Baishizhou, both sides, was the city's biggest urban village and is now a demolition site turning into towers. A rumour said the clearance made 1,878 billionaires; the village company said 1,878 is simply the number of villager households. A press example was still large: a family with 1,200 square metres of handshake tenement stood to receive flats worth 84 to 120 million yuan. The new towers were filed at about 113,000 yuan a square metre."
+    },
+    {
+      "atM": 10450,
+      "span": 500,
+      "title": "The rich list",
+      "text": "Ten and a half kilometres of Shennan done; a loop ramp takes him south. The 2026 Hurun rich list counts 177 people from Shenzhen, more than any other Chinese city and 30 more than a year earlier. The tower over the interchange is MixC World, a China Resources mall built on a village that was bought out whole."
+    },
+    {
+      "atM": 11900,
+      "span": 600,
+      "title": "The most expensive dirt in the city",
+      "text": "This is Yuehai, where Tencent, ZTE and DJI grew up. On 5 June 2026 the developer Poly paid 5.77 billion yuan for a housing plot here, about 108,700 yuan for every square metre it is allowed to build. It was the first residential land in Shenzhen to pass 100,000, and that is the price before a single brick."
+    },
+    {
+      "atM": 13300,
+      "span": 500,
+      "title": "The flats above the Andaz",
+      "text": "On his right the white lattice is the Spring Cocoon stadium, and the 392 metre tower shaped like a bamboo shoot is China Resources' headquarters. Between them stands the Andaz hotel, and the flats above the hotel are called Ruifu: 146 of them, from 228 to 583 square metres. They launched in February 2019 at 24 million to 112 million yuan each and 69 sold on the first day. The management fee alone is over 6,000 yuan a month for a big one."
+    },
+    {
+      "atM": 14000,
+      "span": 500,
+      "title": "Thirteen billion in a day",
+      "text": "The cluster ahead on his right is the richest square kilometre in the city. In November 2025 a new block here called Yunxi sold all 348 of its flats in one day for more than 13 billion yuan; the smallest was 209 square metres and one buyer took two on the same floor for over 300 million. Next door, a 225 square metre flat in Park Lane Manor went at auction for about 31 million."
+    },
+    {
+      "atM": 14800,
+      "span": 500,
+      "title": "Friday's park, and One Shenzhen Bay",
+      "text": "Talent Park, where he ran five kilometres on Friday morning at 5:37 a kilometre. The eight towers past it are One Shenzhen Bay; the tallest is 341 metres and has the Raffles hotel in it. Flats there are listed at about 214,000 to 299,000 yuan a square metre, and a 507 square metre one was asking 150 million. A batch of sea view duplexes sold out in September 2026 above 300,000 a metre."
+    },
+    {
+      "atM": 15700,
+      "span": 600,
+      "title": "Bigger than Hong Kong",
+      "text": "Those hills across the water on his left are Hong Kong. Shenzhen's economy was 3.87 trillion yuan in 2025 and Hong Kong's about 3.05 trillion. The bigger economy is now the one he is running through."
+    },
+    {
+      "atM": 16800,
+      "span": 500,
+      "title": "The yacht club",
+      "text": "The long span ahead is the Shenzhen Bay Bridge to Hong Kong, and he turns just past its landing. The Shenzhen Bay Marina Club is on this road, home of the first bonded yacht warehouse in China, so the boats can sit here untaxed. On the headland beyond, sea view flats in the Peninsula estate have gone at court auction for about 230,000 yuan a square metre, one of them for 45 million."
+    },
+    {
+      "atM": 17900,
+      "span": 500,
+      "title": "School fees",
+      "text": "Turned. The headland behind him is Shekou, where the foreign executives live. A year at Shekou International School costs about 180,000 to 316,000 yuan, and Harrow's Shenzhen branch about 290,000 to 360,000. That is one child, one year, before the uniform."
+    },
+    {
+      "atM": 19300,
+      "span": 500,
+      "title": "A quarter off",
+      "text": "The bay is on his right now. Outside the luxury blocks the market has had a hard five years: the average resale flat in Shenzhen fetched about 80,000 yuan a square metre in 2021 and about 61,500 in June 2026. The average deal fell from 6.7 million yuan to 5.9 million. The people who bought at the top are still paying for it."
+    },
+    {
+      "atM": 21100,
+      "span": 500,
+      "title": "Halfway, and the cheap one",
+      "text": "Half a marathon, 21.1 kilometres, with the Andaz tower coming up again on his left. Some of the flats above it that sold in 2019 came back through the courts in 2026. A 228 square metre one bought for 25.7 million sold for 20.7 million, a 397 square metre one bought for 76 million went for 58 million, and others drew no bids at all. Twenty one million yuan is the way in."
+    },
+    {
+      "atM": 22300,
+      "span": 500,
+      "title": "The Evergrande hole",
+      "text": "Across the river on his right is the Shenzhen Bay Super Headquarters Base. Evergrande bought a plot there in December 2017 for 5.55 billion yuan to build its head office. Work stopped in September 2021, the plot was resold in 2022 for about 7.5 billion, and in August 2026 a Shenzhen court gave the founder, Xu Jiayin, a life sentence at first instance and ordered everything he owned confiscated."
+    },
+    {
+      "atM": 23300,
+      "span": 500,
+      "title": "Tencent's two towers",
+      "text": "On his left the Science and Technology Eco Park, and beyond it the Tencent Binhai Towers: 248 and 194 metres, joined by three skybridges, 350,000 square metres of office finished in 2017. Pony Ma, who founded the company, was put at 346 billion yuan on the 2026 Hurun list, fourth in China, and that was after losing 119 billion in a year. His co-founder Zhang Zhidong was put at 140 billion."
+    },
+    {
+      "atM": 24300,
+      "span": 500,
+      "title": "Four hundred millionaires",
+      "text": "Straight across Shennan Avenue for a one kilometre stub, there to make the distance add up. The towers at the turn are China Resources City, built on the village of Dachong. China Resources took the project on in 2007 for about 6 billion yuan and bought out 931 households; the press at the time said the deal made 400 of them worth ten million yuan or more."
+    },
+    {
+      "atM": 27100,
+      "span": 500,
+      "title": "The tower with its spine outside",
+      "text": "Back on Shennan, Hi-Tech Park both sides. The tall slim tower is the Hanking Center, 359 metres and 65 floors, finished in 2018. Its lifts and stairs sit outside the main body, which makes it the tallest building in the world with a detached core."
+    },
+    {
+      "atM": 27850,
+      "span": 500,
+      "title": "The drone money",
+      "text": "Shenzhen University on his left; Pony Ma studied computer science here. A few kilometres north is DJI, whose founder Frank Wang was put at 110 billion yuan on the 2026 Hurun list. He started the company in his university dorm room."
+    },
+    {
+      "atM": 28600,
+      "span": 500,
+      "title": "The first Tencent tower",
+      "text": "On his right, the Tencent Building, 193 metres and 39 floors. Tencent moved in on 24 August 2009, when it was a chat company with a penguin for a logo. It has since needed two bigger towers on the bay and an island."
+    },
+    {
+      "atM": 29650,
+      "span": 500,
+      "title": "Vanke's bad year",
+      "text": "Behind the buildings on his right is Nantou Ancient City, the old town turned into boutiques and coffee. Vanke, the developer that grew up in this city, lost 88.6 billion yuan in 2025. Its founder Wang Shi, 75, came back in September 2026 as chairman of a new urban renewal firm."
+    },
+    {
+      "atM": 30400,
+      "span": 500,
+      "title": "The way down",
+      "text": "Zhongshan Park on his right. Not every Shenzhen fortune holds. Baoneng, whose boss Yao Zhenhua once tried to buy control of Vanke, had court enforcement orders of more than 47 billion yuan against the group in 2026."
+    },
+    {
+      "atM": 31100,
+      "span": 600,
+      "title": "The car money",
+      "text": "Shennan Avenue ends here and he is in Bao'an. BYD, the car maker that outsells Tesla, is a Shenzhen company; its founder Wang Chuanfu was put at 150 billion yuan in 2026. He began with a battery workshop and borrowed money."
+    },
+    {
+      "atM": 32250,
+      "span": 400,
+      "title": "The Bao'an land record",
+      "text": "This is Xin'an, the centre of Bao'an, and it stopped being the cheap side of town. On 25 June 2026 Poly paid 10.5 billion yuan for a plot in Bao'an centre after 355 rounds of bidding. That is about 87,900 yuan for every square metre it may build."
+    },
+    {
+      "atM": 32900,
+      "span": 500,
+      "title": "Qianhai by the metre",
+      "text": "Over the bridge into Qianhai, every block of it built on filled sea. A housing plot here went to China Merchants in July 2025 at about 84,000 yuan a buildable square metre, and new flats were filed in April 2026 at about 142,000."
+    },
+    {
+      "atM": 33800,
+      "span": 500,
+      "title": "Penguin Island",
+      "text": "The low campus on this road is the Dream Factory, cheap desks for young founders. The real thing is out in the bay to his right: Tencent's own island at Dachan Bay, reported at over 30 billion yuan. About 14,000 staff had moved in by May 2026 and it is built for more than 80,000."
+    },
+    {
+      "atM": 35750,
+      "span": 350,
+      "title": "The cheap seats",
+      "text": "The way into Qianhai for normal people: a three bedroom flat of 89 square metres advertised at 7.5 million yuan, about 98,000 a square metre. That is the entry ticket."
+    },
+    {
+      "atM": 36300,
+      "span": 500,
+      "title": "The stone",
+      "text": "The turnaround is a boulder with the zone's name carved into it, the Qianhai Stone, set on ground that was open water within his lifetime. People queue to photograph it. He goes round it, and after that every step is towards the finish."
+    },
+    {
+      "atM": 38600,
+      "span": 600,
+      "title": "The morning's price list",
+      "text": "Menghai Avenue again, the same towers in reverse. Since the start he has run past a house that sold for 364 million yuan, a villa at 105 million, a block that took 13 billion in a day and a flat above a hotel for 21 million. Four kilometres left."
+    },
+    {
+      "atM": 39200,
+      "span": 500,
+      "title": "Three times as many",
+      "text": "Everything in sight stands on fill, and it sells. In the first ten months of 2026 Shenzhen sold 1,273 new homes priced above 20 million yuan, more than three times the number a year earlier, while the ordinary market kept falling."
+    },
+    {
+      "atM": 40450,
+      "span": 500,
+      "title": "Back into Bao'an",
+      "text": "Over the river and into Bao'an for the last time. The new blocks on this waterfront are what the 10.5 billion yuan land record was paid for."
+    },
+    {
+      "atM": 41500,
+      "span": 400,
+      "title": "The wheel",
+      "text": "The ferris wheel off to his left is Bay Glory, 128 metres, built by OCT and opened in April 2023. It has 28 gondolas that hold 25 people each, and a ride costs about 80 to 150 yuan. The finish arch is at Binhai Square, a few hundred metres north of it."
+    }
+  ]
 }

@@ -165,9 +165,18 @@ export async function ttsHandler(request: Request, env: Env, ctx?: ExecutionCont
     });
 }
 
-/// Jessica's voice renders about 11 dB under Ricky's; lift it at serve time
-/// (5 steps = +7.5 dB) so the cache keeps the untouched render.
-const VOICE_GAIN_STEPS: Record<string, number> = { qXT8GHnNNyIOcyf6WrH9: 5 };
+/// Loudness lift at serve time, in 1.5 dB steps, so the cache keeps the
+/// untouched render. ElevenLabs peak-normalises every take, so a take that
+/// sounds quiet has no headroom left and louder means some clipping. Measured
+/// on the 5 Dec 2026 race pack (171 takes): Ricky -19.4 LUFS, Home Base -17.9,
+/// Jessica -26.4 raw. These land all three near -15 with under 0.4% of
+/// samples clipped on the worst take (founder: "every line needs to be loud
+/// and clear"). Keep scripts/broll-capture.py SERVE_GAIN_DB in step.
+const VOICE_GAIN_STEPS: Record<string, number> = {
+    lKMAeQD7Brvj7QCWByqK: 3,   // Ricky, and the bare km calls
+    Awx8TeMHHpDzbm42nIB6: 2,   // Home Base
+    qXT8GHnNNyIOcyf6WrH9: 7,   // Jessica
+};
 function louder(voiceId: string, audio: ArrayBuffer): ArrayBuffer {
     const steps = VOICE_GAIN_STEPS[voiceId];
     if (!steps) return audio;
