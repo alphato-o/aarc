@@ -24,7 +24,7 @@ export interface BriefingItem {
 }
 
 const MEMO_TTL_MS = 30_000; // ~1 D1 read/min during a run; new items land fast
-const MAX_ITEMS = 12;
+const MAX_ITEMS = 30;
 
 /// How many items a single line actually SEES. Handing the model the whole
 /// board makes it fixate on whichever item it finds most salient — a live test
@@ -111,6 +111,26 @@ export function ordersBlock(items: BriefingItem[]): string[] {
     ];
 }
 
+/// Lore: his own history with the place he is racing in (private, from his
+/// records, so it lives on the board and never in the repo). A batch call
+/// that writes a whole pack sees all of it; a single live line sees one item,
+/// some of the time, so no story is told twice in a kilometre.
+export const LORE_KIND = "lore";
+
+export function loreBlock(items: BriefingItem[], all: boolean): string[] {
+    const lore = items.filter((i) => i.kind === LORE_KIND);
+    if (lore.length === 0) return [];
+    const shown = all ? [...lore].reverse() : Math.random() < 0.4 ? [lore[Math.floor(Math.random() * lore.length)]!] : [];
+    if (shown.length === 0) return [];
+    return [
+        "",
+        "HIS OWN HISTORY WITH THIS PLACE (true, from his own records; private material for this race). Use an item only at its place or moment, at most one per line, in your own words, never recited, never twice:",
+        ...shown.map((o) => `- ${o.text}`),
+    ];
+}
+
+const isMaterial = (i: BriefingItem) => i.kind !== ORDERS_KIND && i.kind !== LORE_KIND;
+
 /// Fetch + format + push onto a prompt line array.
 ///
 /// `chance` gates whether the material block is included AT ALL on this call.
@@ -131,8 +151,9 @@ export async function pushBriefingBlock(
     const items = await fetchBriefing(env);
     lines.push(...ordersBlock(items));
     const chance = opts.chance ?? 0.35;
+    lines.push(...loreBlock(items, chance >= 1));
     if (chance < 1 && Math.random() >= chance) return;
-    const block = formatBriefing(items.filter((i) => i.kind !== ORDERS_KIND), voice);
+    const block = formatBriefing(items.filter(isMaterial), voice);
     if (block) {
         lines.push("");
         lines.push(block);

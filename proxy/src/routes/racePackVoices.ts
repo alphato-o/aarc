@@ -3,11 +3,11 @@ import { softStrings } from "../schemas";
 import { systemPromptFor } from "../lib/personalities";
 import { finalizeSpoken } from "../lib/englishOnly";
 import { HOME_BASE_SYSTEM } from "../lib/homeBase";
-import { courseById, courseScriptBlock, Course, RACE } from "../lib/course";
-import { MARATHON_FUEL, fuelPlanBlock, withFuelCue } from "../lib/fuelPlan";
+import { courseById, courseScriptBlock, Course, RACE, raceLastKm, isHalf } from "../lib/course";
+import { RACE_FUEL, fuelPlanBlock, withFuelCue } from "../lib/fuelPlan";
 import { callLLMJSON, LLMOutputError, describeUpstreamError, LLMEnv } from "../lib/llm";
 import { captureMessage, SentryEnv } from "../lib/sentry";
-import { fetchBriefing, ordersBlock, BriefingEnv } from "../lib/briefing";
+import { fetchBriefing, ordersBlock, loreBlock, BriefingEnv } from "../lib/briefing";
 
 export type Env = LLMEnv & SentryEnv & BriefingEnv;
 
@@ -52,7 +52,8 @@ export async function racePackVoicesHandler(request: Request, env: Env): Promise
     }
 
     // Today's standing orders (heat, injury, finish-only) bind the pack too.
-    const orders = ordersBlock(await fetchBriefing(env).catch(() => [])).join("\n");
+    const board = await fetchBriefing(env).catch(() => []);
+    const orders = [...ordersBlock(board), ...loreBlock(board, true)].join("\n");
     if (orders) prompts = { jessica: `${prompts.jessica}\n${orders}`, home: `${prompts.home}\n${orders}` };
 
     try {
@@ -100,11 +101,15 @@ function jessicaPrompt(course: Course, notes: string[]): string {
     }
     lines.push("");
     lines.push("RULES:");
-    lines.push("1. 36 lines. Sparse early, dense late: about 8 across km 1-14, 12 across km 15-28, 16 across km 29-42. Never two on the same km.");
-    lines.push("2. Most lines hang on the place at their km (a street, a landmark, the river, a station); the rest on the state of him at that point of a marathon. Never state his pace, heart rate or time: you cannot see them.");
+    lines.push(isHalf
+        ? "1. 19 lines. Sparse early, dense late: about 4 across km 1-7, 6 across km 8-14, 9 across km 15-21. Never two on the same km."
+        : "1. 36 lines. Sparse early, dense late: about 8 across km 1-14, 12 across km 15-28, 16 across km 29-42. Never two on the same km.");
+    lines.push("2. Most lines hang on the place at their km (a street, a landmark, the river, a station); the rest on the state of him at that point of the race. Never state his pace, heart rate or time: you cannot see them.");
     lines.push("3. One to three sentences, at most ~260 characters. Every line a different angle, image and opening.");
     lines.push("4. Most lines carry one ElevenLabs v4 tag before the phrase it colours: a sound ([laughs] [scoffs]), an emotion ([teasing] [amused] [delighted]) or a short delivery direction ([crisp, mocking] [pause, savouring it]). Vary them. He hears you over a race: never a whisper, a sigh, or anything low, soft or slow.");
-    lines.push("5. Follow your run arc by km: pure contempt early; from about km 25 still cruel but grudging; past km 32 warmer under the ice, the reward feeling closer.");
+    lines.push(isHalf
+        ? "5. Follow your run arc by km: pure contempt early; from about km 12 still cruel but grudging; past km 16 warmer under the ice, the reward feeling closer."
+        : "5. Follow your run arc by km: pure contempt early; from about km 25 still cruel but grudging; past km 32 warmer under the ice, the reward feeling closer.");
     lines.push("6. No em-dashes.");
     lines.push("");
     lines.push('Return ONLY JSON: {"lines": [{"km": 3, "text": "..."}, ...]}');
@@ -113,17 +118,17 @@ function jessicaPrompt(course: Course, notes: string[]): string {
 
 function homePrompt(course: Course): string {
     const lines: string[] = [];
-    lines.push("This is the night before the race. Write your kilometre readouts now, one for every kilometre from 1 to 42. They are cached on his phone for the stretches with no signal, where you cannot see his numbers: so no pace, no heart rate, no time, no comparisons. Ricky announces the kilometre itself; you brief the ground.");
+    lines.push(`This is the night before the race. Write your kilometre readouts now, one for every kilometre from 1 to ${raceLastKm}. They are cached on his phone for the stretches with no signal, where you cannot see his numbers: so no pace, no heart rate, no time, no comparisons. Ricky announces the kilometre itself; you brief the ground.`);
     for (const l of courseScriptBlock(course)) lines.push(l);
     lines.push("");
     for (const l of fuelPlanBlock()) lines.push(l);
     lines.push("");
     lines.push("RULES:");
-    lines.push(`0. The lines for km ${MARATHON_FUEL.map((s) => s.km).join(", ")} each carry their fuel cue from the plan as one plain sentence: which gel or tablet, at which station. Say it clearly; it is the one thing in the line he must not miss.`);
-    lines.push("1. One line per km, km 1 to 42, 42 lines. Each says where he is and what is next on the course: the water or the medical point coming, the turn, the bridge, the story at that point. He carries no bottle: when a station is inside the next kilometre, name it and what it has (water, sponges, mist, sports drink).");
+    lines.push(`0. The lines for km ${RACE_FUEL.map((s) => s.km).join(", ")} each carry their fuel cue from the plan as one plain sentence: which gel or tablet, at which station. Say it clearly; it is the one thing in the line he must not miss.`);
+    lines.push(`1. One line per km, km 1 to ${raceLastKm}, ${raceLastKm} lines. Each says where he is and what is next on the course: the water or the medical point coming, the turn, the bridge, the story at that point. He carries no bottle: when a station is inside the next kilometre, name it and what it has (water, sponges, mist, sports drink).`);
     lines.push("2. One or two short sentences, at most ~200 characters. The kilometre number may appear; no other number that is not in the course file.");
     lines.push("3. Change the shape every kilometre; never open two the same way. Close on a fact or the name of what is coming.");
-    lines.push("4. The km 42 line plays 195 m before the arch: he has NOT finished. Never say done, finished or made it; point him at the arch.");
+    lines.push(`4. The km ${raceLastKm} line plays ${RACE.totalM - raceLastKm * 1000} m before the finish line: he has NOT finished. Never say done, finished or made it; point him at the line.`);
     lines.push("5. No em-dashes.");
     lines.push("");
     lines.push('Return ONLY JSON: {"lines": [{"km": 1, "text": "..."}, ...]}');
@@ -133,10 +138,10 @@ function homePrompt(course: Course): string {
 function jessicaTrainingPrompt(km: number, notes: string[]): string {
     const count = Math.max(6, Math.round(km * 0.85));
     const lines: string[] = [];
-    lines.push(`This is the night before his last long run before the marathon: a ${km} km training race, run exactly as race day will be (corral, gate, pack), before ${RACE.what}, on ${RACE.day}. Write your lines for it now: they are cached on his phone and played while the phone has no signal, so nothing live reaches you. Each is tied to a kilometre and fires somewhere in that kilometre, in between Ricky and the music.`);
+    lines.push(`This is the night before his last long run before the race: a ${km} km training race, run exactly as race day will be (corral, gate, pack), before ${RACE.what}, on ${RACE.day}. Write your lines for it now: they are cached on his phone and played while the phone has no signal, so nothing live reaches you. Each is tied to a kilometre and fires somewhere in that kilometre, in between Ricky and the music.`);
     lines.push("");
     lines.push("RACE MODE: you are exactly the same Jessica, same character, same energy, same appetite. Only less explicit: hint, don't spell it out. Nothing a broadcast would have to bleep.");
-    lines.push("There is no course file: you do not know his streets. Hang lines on the rehearsal itself, Sunday's marathon, the state of him at that point of the run. The lines play DURING the run: speak in the present, 'today' and 'now', never 'tomorrow'.");
+    lines.push("There is no course file: you do not know his streets. Hang lines on the rehearsal itself, Sunday's race, the state of him at that point of the run. The lines play DURING the run: speak in the present, 'today' and 'now', never 'tomorrow'.");
     if (notes.length) {
         lines.push("");
         lines.push("PERSONAL FUEL, facts not phrases; a different one (or none) per line:");

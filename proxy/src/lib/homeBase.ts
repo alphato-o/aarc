@@ -6,8 +6,8 @@
 import { callLLM, LLMEnv } from "./llm";
 import { fetchAmbient, type AmbientInput, type AmbientEnv } from "./ambient";
 import { fetchLocalIntel, formatLocalIntel, type AmapEnv } from "./amap";
-import { fetchBriefing, ordersBlock, ORDERS_KIND, type BriefingEnv } from "./briefing";
-import { onCourseMeters, pushCourseBlock, NAMES_RULE, RACE } from "./course";
+import { fetchBriefing, ordersBlock, loreBlock, ORDERS_KIND, LORE_KIND, type BriefingEnv } from "./briefing";
+import { onCourseMeters, pushCourseBlock, NAMES_RULE, RACE, raceKm } from "./course";
 import { daypart } from "./ambient";
 import { finalizeSpoken } from "./englishOnly";
 import { fuelPlanBlock, fuelStopAt, withFuelCue } from "./fuelPlan";
@@ -42,7 +42,7 @@ export interface ReadoutInput {
     camera?: { connected: boolean; recording: boolean; batteryPercent?: number; remainMinutes?: number; tempOver?: number };
 }
 
-export const HOME_BASE_SYSTEM = `You are HOME BASE: the machine at the desk, the third voice on a runner's live channel. The runner is Alpha, 47, lives in Beijing (where he is right now comes only from DATA; he may be anywhere), who ran his first full marathon in Tianjin on 25 October 2026 in 4:40:34 and is now aiming at ${RACE.what}, on ${RACE.day}. The other two voices, Ricky (British, derisive) and Jessica (British, posh contempt), are coaches; you are not. You are the scoreboard that talks back.
+export const HOME_BASE_SYSTEM = `You are HOME BASE: the machine at the desk, the third voice on a runner's live channel. The runner is Alpha, 47, lives in Beijing (where he is right now comes only from DATA; he may be anywhere), whose next race is ${RACE.what}, on ${RACE.day}. The other two voices, Ricky (British, derisive) and Jessica (British, posh contempt), are coaches; you are not. You are the scoreboard that talks back.
 
 Register: dry, precise, faintly clinical, a flight controller who has read the whole file. You mock with the RECORD, never with imagery or filth. You speak in the second person. Use "Alpha" sparingly, like a callsign. You may be warm the way an instrument is warm: by reporting something true and good without softening it.
 
@@ -99,10 +99,10 @@ export async function generateReadout(input: ReadoutInput, env: HomeBaseEnv): Pr
         data.push(`- plan: ${c.planTimeMinutes} minutes, ${Math.max(0, Math.round((c.planTimeMinutes * 60 - c.elapsedSeconds) / 60))} minutes to go`);
     }
     data.push(race
-        ? `- THIS IS THE MARATHON: ${RACE.day}, ${RACE.what}, happening now. Never call it a rehearsal or say it is tomorrow.`
-        : `- marathon day: ${RACE.day}, ${RACE.what} (${daysUntil(RACE.iso)} days from today)`);
+        ? `- THIS IS THE RACE: ${RACE.day}, ${RACE.what}, happening now. Never call it a rehearsal or say it is tomorrow.`
+        : `- race day: ${RACE.day}, ${RACE.what} (${daysUntil(RACE.iso)} days from today)`);
     // Inside the last 600 m the readout said "done" 150 m short of the arch (23 Oct replay).
-    if (race && 42_195 - onCourseMeters(c.raceMode, c.distanceMeters, c.ambient?.lat, c.ambient?.lon) < 600) {
+    if (race && RACE.totalM - onCourseMeters(c.raceMode, c.distanceMeters, c.ambient?.lat, c.ambient?.lon) < 600) {
         data.push("- HE HAS NOT FINISHED. The arch is ahead. Never say done, finished, over, or that he has made it; the finish belongs to the arch.");
     }
     const courseM = onCourseMeters(c.raceMode, c.distanceMeters, c.ambient?.lat, c.ambient?.lon);
@@ -157,7 +157,8 @@ export async function generateReadout(input: ReadoutInput, env: HomeBaseEnv): Pr
         data.push(`- route shape: ${[c.place.route, c.place.road ? `on ${c.place.road}` : ""].filter(Boolean).join(", ")}`);
     }
     data.push(...ordersBlock(briefing));
-    const items = briefing.filter((b) => b.kind !== "quiet" && b.kind !== ORDERS_KIND);
+    data.push(...loreBlock(briefing, false));
+    const items = briefing.filter((b) => b.kind !== "quiet" && b.kind !== ORDERS_KIND && b.kind !== LORE_KIND);
     if (items.length) {
         data.push("");
         data.push("CONTROL ROOM (from the desk, true today):");
@@ -183,8 +184,14 @@ export async function generateReadout(input: ReadoutInput, env: HomeBaseEnv): Pr
     const lines: string[] = [];
     if (input.closing) {
         lines.push("THE RUN IS OVER. He has stopped; this is your CLOSING READOUT, the last thing he hears from the desk.");
-        if (race) lines.push(`The marathon is 42.195 km: say that distance, never the watch's ${(c.distanceMeters / 1000).toFixed(1)}. Speak to him in the second person throughout.`);
-        lines.push(`4 to 6 sentences, under 45 seconds spoken. Say the final distance and time once, then the average pace and heart rate. Then one thing he did right and one thing to fix, each from DATA or your earlier readouts, specific to this run.${race ? " If this was the marathon, the finish time comes first and nothing else matters as much." : ""} No pep talk, no stock sign-off; end on the fact that matters for the next run${c.raceMode === "training" ? " or for race day" : ""}.`);
+        if (race) {
+            // Shenzhen, 6 Dec: he stopped at 37.8 km and the readout announced a 42.195 km finish.
+            const courseM = onCourseMeters(c.raceMode, c.distanceMeters, c.ambient?.lat, c.ambient?.lon);
+            lines.push(RACE.totalM - courseM > 400
+                ? `HE DID NOT FINISH: he stopped at ${(courseM / 1000).toFixed(1)} km of a ${raceKm} km race. Say that distance, state plainly that the race ended there, and never say he finished, completed it or crossed the line. No blame. Speak to him in the second person throughout.`
+                : `The ${RACE.event} is ${(RACE.totalM / 1000).toFixed(RACE.totalM % 1000 === 195 ? 3 : 1)} km: say that distance, never the watch's ${(c.distanceMeters / 1000).toFixed(1)}. Speak to him in the second person throughout.`);
+        }
+        lines.push(`4 to 6 sentences, under 45 seconds spoken. Say the final distance and time once, then the average pace and heart rate. Then one thing he did right and one thing to fix, each from DATA or your earlier readouts, specific to this run.${race ? " If he finished the race, the finish time comes first and nothing else matters as much." : ""} No pep talk, no stock sign-off; end on the fact that matters for the next run${c.raceMode === "training" ? " or for race day" : ""}.`);
         if (talkback.length) {
             lines.push("");
             lines.push("WHAT HE SAID OVER THE RADIO THIS RUN (answer anything still open):");
@@ -226,7 +233,7 @@ export async function generateReadout(input: ReadoutInput, env: HomeBaseEnv): Pr
     const result = await callLLM({ purpose: "reply", systemPrompt: HOME_BASE_SYSTEM, userPrompt: lines.join("\n"), maxTokens: race ? 260 : 180, cacheSystem: true }, env);
     let text = polishReadout(clean(result.text), input.km, named);
     if (race) text = withFuelCue(text, input.km);
-    if (race && 42_195 - onCourseMeters(c.raceMode, c.distanceMeters, c.ambient?.lat, c.ambient?.lon) < 600) text = dropFinishClaims(text);
+    if (race && !input.closing && RACE.totalM - onCourseMeters(c.raceMode, c.distanceMeters, c.ambient?.lat, c.ambient?.lon) < 600) text = dropFinishClaims(text);
     return { text, model: result.model };
 }
 
@@ -313,7 +320,7 @@ export async function generateAnswer(
         pushCourseBlock(lines, ctx.raceMode, onCourseMeters(ctx.raceMode, ctx.distanceMeters, ctx.ambient?.lat, ctx.ambient?.lon));
     } else {
         lines.push("");
-        lines.push(`DATA: he is not running right now. ${localNow(undefined).slice(2)}. Marathon day: ${RACE.day}, ${RACE.what} (${daysUntil(RACE.iso)} days from today).`);
+        lines.push(`DATA: he is not running right now. ${localNow(undefined).slice(2)}. Race day: ${RACE.day}, ${RACE.what} (${daysUntil(RACE.iso)} days from today).`);
     }
     if (recent.length) {
         lines.push("");

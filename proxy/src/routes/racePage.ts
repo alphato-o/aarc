@@ -62,7 +62,7 @@ aside{display:flex;flex-direction:column;gap:10px;overflow:hidden}
 #err{position:absolute;left:12px;bottom:12px;color:var(--amber);font-size:13px;background:rgba(11,15,20,.85);padding:6px 10px;border-radius:8px;display:none}
 </style></head><body>
 <div id="grid">
-<header><h1>AARC CONTROL ROOM</h1><span class="sub" id="race">Shenzhen Marathon · 6 Dec 2026</span>
+<header><h1>AARC CONTROL ROOM</h1><span class="sub" id="race">Nanning Half Marathon · 20 Dec 2026</span>
 <div id="status"><span id="badge" class="badge off">NO FEED</span><span id="age" class="sub"></span><span id="clock">--:--:--</span></div></header>
 <div id="maps"><canvas id="follow"></canvas><canvas id="overview" width="600" height="560"></canvas><div id="where">waiting for the first fix…</div><div id="err"></div></div>
 <aside>
@@ -91,7 +91,7 @@ aside{display:flex;flex-direction:column;gap:10px;overflow:hidden}
 </div>
 <script>
 (() => {
-const COURSE_ID = 'shenzhen2026';
+const COURSE_ID = 'nanning2026';
 // Broadcast mode (default): label-free muted map, no Chinese on screen except
 // the spoken lines. ?labels=1 shows the full Control Room detail instead.
 const BROADCAST = new URLSearchParams(location.search).get('labels') !== '1';
@@ -161,7 +161,7 @@ async function loadCourse(){
   let zoom = 13; for (let z = 15; z >= 10; z--) { const a = proj(minLon, maxLat, z), b = proj(maxLon, minLat, z); if ((b[0]-a[0])*256 < 560 && (b[1]-a[1])*256 < 520) { zoom = z; break; } }
   const kmPoints = []; for (let k = 0; k <= 42; k++) { let best = pl[0]; for (const p of pl) if (Math.abs(p[2]-k*1000) < Math.abs(best[2]-k*1000)) best = p; kmPoints[k] = { km: k, lon: best[0], lat: best[1] }; }
   state.course = { polyline: pl, km: c.km, kmPoints, center, zoom, totalM: c.totalM || 42195, name: c.name };
-  $('race').textContent = (BROADCAST ? 'Shenzhen Marathon' : c.name) + ' · ' + c.date;
+  $('race').textContent = (BROADCAST ? 'Nanning Half Marathon' : c.name) + ' · ' + c.date;
 }
 function courseMetres(g){ const pl = state.course.polyline; let best = null, bd = 1e12; for (const p of pl) { const dx = (p[0]-g[0])*Math.cos(g[1]*PI/180)*111320, dy = (p[1]-g[1])*110540; const d = dx*dx+dy*dy; if (d < bd) { bd = d; best = p; } } return { m: best[2], off: Math.sqrt(bd) }; }
 
@@ -219,8 +219,8 @@ function render(){
     if (state.course) { const next = state.course.km.find(k => k.km*1000 > m.d && k.stations && k.stations.length); $('station').textContent = next ? ('km ' + next.km + ' · ' + ((next.km*1000 - m.d)/1000).toFixed(1) + ' km') : '--'; }
   }
   const f = state.fixes[state.fixes.length-1];
-  if (f && state.course) { const cm = courseMetres(f.g); const k = state.course.km[Math.min(42, Math.floor(cm.m/1000))]; $('ckm').textContent = 'km ' + (cm.m/1000).toFixed(1) + (cm.off > 80 ? ' (off course ' + Math.round(cm.off) + ' m)' : ''); const tail = '<span style="color:#8b98a8">' + (f.kmh ? f.kmh.toFixed(1) + ' km/h' : '') + (f.hr ? ' · ' + f.hr + ' bpm' : '') + ' · fix at ' + fmtT(f.t) + '</span>';
-    $('where').innerHTML = BROADCAST ? ('<b>km ' + (cm.m/1000).toFixed(1) + '</b> of 42.2 on the course<br>' + tail)
+  if (f && state.course) { const cm = courseMetres(f.g); const k = state.course.km[Math.min(state.course.km.length - 1, Math.floor(cm.m/1000))]; $('ckm').textContent = 'km ' + (cm.m/1000).toFixed(1) + (cm.off > 80 ? ' (off course ' + Math.round(cm.off) + ' m)' : ''); const tail = '<span style="color:#8b98a8">' + (f.kmh ? f.kmh.toFixed(1) + ' km/h' : '') + (f.hr ? ' · ' + f.hr + ' bpm' : '') + ' · fix at ' + fmtT(f.t) + '</span>';
+    $('where').innerHTML = BROADCAST ? ('<b>km ' + (cm.m/1000).toFixed(1) + '</b> of ' + (state.course.totalM/1000).toFixed(1) + ' on the course<br>' + tail)
       : ('<b>' + (k.street || '') + '</b> ' + (k.district || '') + (k.landmarks && k.landmarks.length ? ' · ' + k.landmarks.slice(0,2).join(', ') : '') + '<br>' + tail); }
   const b = state.last.battery || {}; const cls = (v) => v === '' || v === undefined ? '' : (parseInt(v) <= 15 ? 'bad' : parseInt(v) <= 30 ? 'warn' : 'ok');
   $('bwatch').textContent = b.watch ? b.watch + '%' : '--'; $('bwatch').className = 'bat ' + cls(b.watch);

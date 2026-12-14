@@ -277,7 +277,7 @@ export async function liveHandler(request: Request, url: URL, env: LiveEnv): Pro
     if (request.method === "GET" && p === "/live/briefing") {
         if (!isAdmin(request, env)) return json({ ok: false, error: "unauthorized" }, 401);
         const res = await env.DB
-            .prepare("SELECT id, kind, text, created_at, expires_at FROM home_briefing ORDER BY id DESC LIMIT 20")
+            .prepare("SELECT id, kind, text, created_at, expires_at FROM home_briefing ORDER BY id DESC LIMIT 40")
             .all();
         const rows = (res.results ?? []) as { expires_at: string | null }[];
         const live = rows.filter((r) => !r.expires_at || r.expires_at > now).length;

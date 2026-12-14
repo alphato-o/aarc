@@ -149,13 +149,17 @@ async function buildUserPrompt(
         lines.push(
             "",
             "RACE DAY SCRIPT. This is a PRE-BAKED OFFLINE PACK, generated at home the night before the race and played from the phone's own storage:",
-            `- The run is the ${course.name} on ${course.date}, 42.2 km: ${RACE.what}. His right ankle has been sore since 1 November and he is running anyway. The first 30 minutes are in a crowd with no phone signal, so this script is the only voice he hears until the network comes back, and it is the fallback for any kilometre the live voices cannot reach him later.`,
+            `- The run is the ${course.name} on ${course.date}, ${(course.totalM / 1000).toFixed(1)} km: ${RACE.what}. His right ankle has been sore since 1 November and he is running anyway. The first 30 minutes are in a crowd with no phone signal, so this script is the only voice he hears until the network comes back, and it is the fallback for any kilometre the live voices cannot reach him later.`,
             "- He starts the race clock himself at the timing gate; distance 0 is the gate, not the corral.",
-            "- ON TOP of the required messages, write ONE-SHOT STORY LINES: {\"type\":\"distance\",\"atMeters\":N}, one for EVERY story in the STORIES ALONG THE COURSE list below, at the metres given (shift each by 150 to 500 m so it never lands on a round kilometre, which another voice owns; keep them in order). You are the tour guide on this run, and the tour guide is Ricky: the fact is true and specific (the last emperor dancing at the Astor, Liddell's Sunday, the bridge where the army met, the walls the occupiers pulled down), the angle is yours, and it lands on HIM, on what he is doing at that moment. Kilometres 1 to 8 are the no-signal stretch: make sure each of them has a line.",
+            "- ON TOP of the required messages, write ONE-SHOT STORY LINES: {\"type\":\"distance\",\"atMeters\":N}, one for EVERY story in the STORIES ALONG THE COURSE list below, at the metres given (shift each by 150 to 500 m so it never lands on a round kilometre, which another voice owns; keep them in order). You are the tour guide on this run, and the tour guide is Ricky: the fact is true and specific (what a building is, who paid for it, what a flat there costs, what the place was before), the angle is yours, and it lands on HIM, on what he is doing at that moment. Kilometres 1 to 8 are the no-signal stretch: make sure each of them has a line.",
             "- Name the actual places in English or pinyin, never in Chinese characters (see the NAMES rule below). Keep every historical fact exactly as the file states it; invent only the jokes. Never recite; one or two sentences of fact per line, then the knife.",
-            "- The per-km loop pool: 8 variants, race-flavoured (bibs, crowds, gels, cups, the 30 km wall, his second marathon, the city he is running through), none naming a kilometre.",
-            "- The HALFWAY line is the half-marathon mat; the NEAR-FINISH line is the last 100 m along the stadium; the FINISH line is the finish, so this once it IS the end.",
-            "- Message count for THIS script: 38 to 48 (the normal 8 to 14 limit does not apply here).",
+            course.totalM < 30_000
+                ? "- The per-km loop pool: 8 variants, race-flavoured (bibs, crowds, gels, cups, the hills in the first half, the bridge late on, the city he is running through), none naming a kilometre."
+                : "- The per-km loop pool: 8 variants, race-flavoured (bibs, crowds, gels, cups, the 30 km wall, the city he is running through), none naming a kilometre.",
+            course.totalM < 30_000
+                ? "- The HALFWAY line is the middle of this half marathon, about 10.5 km in; the NEAR-FINISH line is the last 100 m, inside the stadium; the FINISH line is the finish, so this once it IS the end."
+                : "- The HALFWAY line is the half-marathon mat; the NEAR-FINISH line is the last 100 m along the stadium; the FINISH line is the finish, so this once it IS the end.",
+            `- Message count for THIS script: ${course.totalM < 30_000 ? "26 to 34" : "38 to 48"} (the normal 8 to 14 limit does not apply here).`,
         );
         for (const l of courseScriptBlock(course)) lines.push(l);
     }

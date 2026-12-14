@@ -11,6 +11,8 @@ import tianjin from "../data/courses/tianjin-2026.json";
 import tianjinStories from "../data/courses/tianjin-2026-stories.json";
 import shenzhen from "../data/courses/shenzhen-2026.json";
 import shenzhenStories from "../data/courses/shenzhen-2026-stories.json";
+import nanning from "../data/courses/nanning-2026.json";
+import nanningStories from "../data/courses/nanning-2026-stories.json";
 
 export interface CourseKm {
     km: number;
@@ -45,26 +47,34 @@ export interface Course {
     finish?: string;
     terrain?: string;
     turnarounds?: { m: number; name: string }[];
+    /// The organiser's rules a voice may be asked about (cut-offs, guns, mats).
+    rules?: string[];
 }
 
 const COURSES: Record<string, Course> = {
     tianjin2026: { ...(tianjin as unknown as Course), stories: tianjinStories.stories as CourseStory[], city: tianjinStories.city as string[] },
     shenzhen2026: { ...(shenzhen as unknown as Course), stories: shenzhenStories.stories as CourseStory[], city: shenzhenStories.city as string[] },
+    nanning2026: { ...(nanning as unknown as Course), stories: nanningStories.stories as CourseStory[], city: nanningStories.city as string[] },
 };
 
-/// The goal race, in one place. Build 238 on his phone still asks for
-/// "tianjin2026" in Actual race mode; that id now means "the race".
+/// The next race, in one place: every prompt reads its name, date and
+/// distance from here and from the course file, never from a literal.
 export const RACE = {
-    courseId: "shenzhen2026",
-    city: "Shenzhen",
-    iso: "2026-12-06",
-    day: "Sunday 6 December 2026",
-    what: "the Shenzhen Marathon, his second full marathon (his first was Tianjin on 25 October 2026, 4:40:34)",
+    courseId: "nanning2026",
+    city: "Nanning",
+    iso: "2026-12-20",
+    day: "Sunday 20 December 2026",
+    what: "the Nanning Half Marathon, 21.1 km (his full marathon was Tianjin on 25 October 2026, 4:40:34)",
+    /// "marathon" or "half marathon": how the voices name the event.
+    event: "half marathon",
+    totalM: 21_097,
 } as const;
-const PHONE_RACE_ALIAS = "tianjin2026";
+
+export const raceKm = (RACE.totalM / 1000).toFixed(1);
+export const raceLastKm = Math.floor(RACE.totalM / 1000);
+export const isHalf = RACE.totalM < 30_000;
 
 export function courseById(id: string): Course | null {
-    if (id === PHONE_RACE_ALIAS) return COURSES[RACE.courseId] ?? null;
     return COURSES[id] ?? null;
 }
 
@@ -113,7 +123,7 @@ export function onCourseMeters(raceMode: string | undefined, watchMeters: number
 /// English after; reversed 22 Oct (run CF3B6CD8): Chinese characters went into
 /// English lines and the TTS read them out mid-sentence. Lines are English only;
 /// lib/englishOnly.ts strips whatever slips through.
-export const NAMES_RULE = "NAMES, a hard rule: every line is ENGLISH ONLY and never contains a Chinese character. Say a Chinese place by its English name (\"Shennan Avenue\", \"Window of the World\", \"the Bay Glory ferris wheel\", \"Shenzhen Bay\"), else in pinyin (\"Shahe West Road\", \"Menghai Avenue\"), else describe it (\"the river road\", \"the station square\"). If you cannot render a name in English or pinyin, leave it out. Numbers are English words or digits, never Chinese numerals.";
+export const NAMES_RULE = "NAMES, a hard rule: every line is ENGLISH ONLY and never contains a Chinese character. Say a Chinese place by its English name (\"Minzu Avenue\", \"Qingxiu Mountain\", \"the Liangqing Bridge\", \"the Yong River\"), else in pinyin (\"Fengling South Road\", \"Tonggu Ling Road\"), else describe it (\"the river road\", \"the station square\"). If you cannot render a name in English or pinyin, leave it out. Numbers are English words or digits, never Chinese numerals.";
 
 /// The story for this point (covering it, or the next one within `aheadM`).
 export function storyAt(course: Course, distanceMeters: number, aheadM = 700): { here: CourseStory | null; next: CourseStory | null } {
@@ -135,7 +145,7 @@ export function courseBlock(course: Course, distanceMeters: number): string[] {
     const out: string[] = [];
     if (!here) return out;
     out.push("");
-    out.push(`RACE COURSE (${course.name}, ${course.date}; organiser's map, true; he is at km ${fmtKm(d)} of 42.2):`);
+    out.push(`RACE COURSE (${course.name}, ${course.date}; organiser's map, true; he is at km ${fmtKm(d)} of ${fmtKm(course.totalM)}):`);
     const where = [here.street, here.district].filter(Boolean).join(", ");
     out.push(`- now: km ${here.km}${where ? `, on ${where}` : ""}${here.landmarks.length ? `; around him: ${here.landmarks.slice(0, 4).join(", ")}` : ""}`);
     if (here.note) out.push(`- here: ${here.note}`);
@@ -155,6 +165,11 @@ export function courseBlock(course: Course, distanceMeters: number): string[] {
     out.push(course.totalM - d > 400
         ? `- remaining: about ${fmtKm(course.totalM - d)} km to the finish at ${course.finish ?? "the finish arch"}; his watch may read a little long`
         : `- remaining: the finish arch at ${course.finish ?? "the finish"} is close. Never say the race is over or give a remaining number: his watch reads long, the arch is the finish`);
+    // Shenzhen, 6 Dec: asked about the closing gates, an automatic reply invented "no cut-offs".
+    if (course.rules?.length) {
+        out.push("- RACE RULES (the organiser's, true; if he asks about a rule that is not here, say you do not know, never guess):");
+        for (const r of course.rules) out.push(`  - ${r}`);
+    }
     out.push(`Use these as the REAL surroundings when the live GPS block is thin or absent; name the places in English or pinyin, never in Chinese characters. ${course.terrain ?? "The course is flat."} Do not recite the list; pick the one thing that sharpens the line.`);
     out.push(NAMES_RULE);
     const st = storyAt(course, d);
