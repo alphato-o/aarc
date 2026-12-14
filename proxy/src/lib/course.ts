@@ -206,6 +206,11 @@ export function courseScriptBlock(course: Course): string[] {
         if (k.stations?.length) bits.push(`station: ${k.stations.join(", ")}`);
         out.push(`- km ${k.km}: ${bits.join("; ")}${k.note ? `. ${k.note}` : ""}`);
     }
+    if (course.rules?.length) {
+        out.push("");
+        out.push("RACE RULES AND TIMES (the organiser's, true). It is a morning race in daylight: never say tonight, this evening or under the lights:");
+        for (const r of course.rules) out.push(`- ${r}`);
+    }
     if (course.city?.length) {
         out.push("");
         out.push("THE CITY (true; material for the whole script):");
