@@ -231,6 +231,7 @@ final class RunSimulator {
                 self.simRoute = route
                 self.routeStatus = route.map { "course \(courseId): \(Int($0.total)) m, watch reads 1% long" }
                     ?? "course load failed: metrics only"
+                NSLog("AARC_RACE_SIM route: \(self.routeStatus)")
             }
         } else if runType == .outdoor {
             routeStatus = "plotting route\u{2026}"

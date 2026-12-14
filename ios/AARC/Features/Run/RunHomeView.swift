@@ -178,7 +178,7 @@ struct RunHomeView: View {
                 }
                 .pickerStyle(.segmented)
                 Text(orchestrator.raceMode == .actual
-                     ? "Race day: the Shenzhen course, 42.2 km. Kilometre calls follow the organiser's map, not the watch. The watch starts in the corral and holds the race clock until you tap CROSSED THE GATE on the wrist. Camera rolls from the corral."
+                     ? "Race day: the Nanning half marathon course, 21.1 km. Kilometre calls follow the organiser's map, not the watch. The watch starts in the corral and holds the race clock until you tap CROSSED THE GATE on the wrist. Camera rolls from the corral."
                      : "The full race-day flow on your own plan: corral, then CROSSED THE GATE on the wrist starts the clock. Race pack, live feed, camera and Home Base's km calls, exactly as on race day; only the course is missing.")
                     .font(.caption2).foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)

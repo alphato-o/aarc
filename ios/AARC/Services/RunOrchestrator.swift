@@ -11,9 +11,9 @@ enum RaceMode: String, CaseIterable, Sendable {
     var isRace: Bool { self != .off }
     /// The course the mode races on. A training race has none.
     var courseId: String? { self == .actual ? Self.marathonCourseId : nil }
-    static let marathonCourseId = "shenzhen2026"
-    static let marathonName = "Shenzhen Marathon"
-    static let marathonDateLine = "6 December · 42.2 km · outdoor"
+    static let marathonCourseId = "nanning2026"
+    static let marathonName = "Nanning Half Marathon"
+    static let marathonDateLine = "20 December · 21.1 km · outdoor"
 }
 
 /// How a run is being conducted for testing. See `RunOrchestrator.testMode`.
@@ -75,7 +75,7 @@ final class RunOrchestrator {
     var isTestRun: Bool { testMode != .off }
 
     /// Race mode (founder, 2026-10-15). Training and actual share one path;
-    /// actual adds the Tianjin course and locks the marathon plan.
+    /// actual adds the race course and locks the race plan.
     nonisolated private static let kRaceMode = "aarc.run.raceMode"
     var raceMode: RaceMode =
         RaceMode(rawValue: UserDefaults.standard.string(forKey: kRaceMode) ?? "") ?? .off {
@@ -87,13 +87,15 @@ final class RunOrchestrator {
     }
 
     /// Actual race is one race (founder, 2026-10-18: "you know what race I am
-    /// actually running"): the Tianjin full marathon, outdoor, no plan choice.
-    static let marathonKm = 42.2
+    /// actually running"): the next one on his calendar, outdoor, no plan choice.
+    static let marathonKm = 21.1
+    /// Distances earlier races locked the plan to: never his own plan.
+    private static let pastRaceKm: Set<Double> = [42.2]
     static func lockMarathonPlan() {
         let store = ScriptPreviewStore.shared
         // Keep his own plan aside: leaving the actual race gives it back
         // (founder, 25 Oct: the training race came back as 42.2 km).
-        if !(store.planKind == .distance && store.distanceKm == marathonKm) {
+        if !(store.planKind == .distance && (store.distanceKm == marathonKm || pastRaceKm.contains(store.distanceKm))) {
             UserDefaults.standard.set(store.planKind.rawValue, forKey: kOwnPlanKind)
             UserDefaults.standard.set(store.distanceKm, forKey: kOwnPlanKm)
         }
@@ -108,7 +110,7 @@ final class RunOrchestrator {
         let d = UserDefaults.standard
         if let raw = d.string(forKey: kOwnPlanKind), let kind = RunPlan.Kind(rawValue: raw) { store.planKind = kind }
         if let km = d.object(forKey: kOwnPlanKm) as? Double { store.distanceKm = km }
-        else if store.distanceKm == marathonKm { store.distanceKm = 5 }
+        else if store.distanceKm == marathonKm || pastRaceKm.contains(store.distanceKm) { store.distanceKm = 5 }
     }
     /// Read without touching the main actor: request encoders stamp this on
     /// every line call so the proxy knows the run's mode.

@@ -21,7 +21,7 @@ struct RacePackSection: View {
     var body: some View {
         Section {
             Picker("Pack for", selection: $mode) {
-                Text("Marathon").tag(RaceMode.actual)
+                Text("Race").tag(RaceMode.actual)
                 Text("Training race").tag(RaceMode.training)
             }
             .pickerStyle(.segmented)
@@ -77,7 +77,7 @@ struct RacePackSection: View {
         } header: {
             Text("Race pack (offline)")
         } footer: {
-            Text("One pack per race. The marathon pack is always 42.2 km on the Shenzhen course; the training race pack is built for the plan on the home screen, with no course. Used only in that race mode and only for exactly the plan it was built for. Build on Wi‑Fi with the app open: it writes Ricky's script, Jessica's and Home Base's offline lines, and downloads every line. At the start the pack is the script; the live voices join when there is signal, and the pack covers any kilometre they cannot reach.")
+            Text("One pack per race. The race pack is always the Nanning half marathon, 21.1 km on its course; the training race pack is built for the plan on the home screen, with no course. Used only in that race mode and only for exactly the plan it was built for. Build on Wi‑Fi with the app open: it writes Ricky's script, Jessica's and Home Base's offline lines, and downloads every line. At the start the pack is the script; the live voices join when there is signal, and the pack covers any kilometre they cannot reach.")
         }
     }
 
