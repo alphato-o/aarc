@@ -10,7 +10,8 @@ FROM node:24-alpine AS build
 WORKDIR /app
 # Worker source + its runtime dep (zod)
 COPY package.json package-lock.json* ./
-RUN npm install --omit=dev
+# No install scripts: the persona seeding hook needs src/, which is copied next.
+RUN npm install --omit=dev --ignore-scripts
 COPY src ./src
 # Server adapter + bundler
 COPY server/package.json server/package-lock.json* ./server/
