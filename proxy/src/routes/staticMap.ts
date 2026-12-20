@@ -21,6 +21,7 @@ interface Body {
     points?: [number, number, number | null][];
     drawRoute?: boolean;   // bake the route server-side (default: client draws it)
     padBottom?: number;    // reserve this many px at the bottom (route fits above it)
+    tight?: boolean;       // fractional zoom: the route fills the box (X-Map-Zoom is then not an integer)
 }
 
 const TILE = 256;
@@ -168,6 +169,16 @@ export async function staticMapHandler(request: Request): Promise<Response> {
         const [brx, bry] = world(maxLon, minLat, z);
         if (brx - tlx <= W * 0.84 && bry - tly <= fitH * 0.84) { zoom = z; break; }
     }
+    // Builds up to 243 parse X-Map-Zoom as an integer, so the tight fit is opt-in.
+    if (body.tight) {
+        const [tlx, tly] = world(minLon, maxLat, 0);
+        const [brx, bry] = world(maxLon, minLat, 0);
+        const k = Math.min((W * 0.92) / Math.max(brx - tlx, 1e-9), (fitH * 0.92) / Math.max(bry - tly, 1e-9));
+        zoom = Math.max(3, Math.min(18, Math.log2(k)));
+    }
+    // Tiles come at the nearest whole zoom and are resampled by `scale`.
+    const tz = Math.max(3, Math.min(18, Math.round(zoom)));
+    const scale = Math.pow(2, zoom - tz);
     const [cx, cy] = world((minLon + maxLon) / 2, (minLat + maxLat) / 2, zoom);
     const originX = cx - W / 2, originY = cy - fitH / 2;
     const proj = (lon: number, lat: number): [number, number] => {
@@ -184,32 +195,50 @@ export async function staticMapHandler(request: Request): Promise<Response> {
     const midLon = (minLon + maxLon) / 2, midLat = (minLat + maxLat) / 2;
     const [gx, gy] = world(...wgsToGcj(midLon, midLat), zoom);
     const [wx0, wy0] = world(midLon, midLat, zoom);
-    const tileX = originX + (gx - wx0), tileY = originY + (gy - wy0);
-    const minTX = Math.floor(tileX / TILE), maxTX = Math.floor((tileX + W) / TILE);
-    const minTY = Math.floor(tileY / TILE), maxTY = Math.floor((tileY + H) / TILE);
-    const maxIdx = Math.pow(2, zoom) - 1;
+    // Image origin in tile-zoom pixels (GCJ space); the image spans W/scale there.
+    const tileX = (originX + (gx - wx0)) / scale, tileY = (originY + (gy - wy0)) / scale;
+    const minTX = Math.floor(tileX / TILE), maxTX = Math.floor((tileX + W / scale + 1) / TILE);
+    const minTY = Math.floor(tileY / TILE), maxTY = Math.floor((tileY + H / scale + 1) / TILE);
+    const maxIdx = Math.pow(2, tz) - 1;
+    const srcW = (maxTX - minTX + 1) * TILE, srcH = (maxTY - minTY + 1) * TILE;
+    // Night-styled mosaic of the covering tiles (RGB), base fill for any gap.
+    const src = new Uint8Array(srcW * srcH * 3);
+    for (let i = 0; i < srcW * srcH; i++) { src[i * 3] = 8; src[i * 3 + 1] = 17; src[i * 3 + 2] = 11; }
     const jobs: Promise<void>[] = [];
     for (let tx = minTX; tx <= maxTX; tx++) {
         for (let ty = minTY; ty <= maxTY; ty++) {
             if (tx < 0 || ty < 0 || tx > maxIdx || ty > maxIdx) continue;
-            const dx = Math.round(tx * TILE - tileX), dy = Math.round(ty * TILE - tileY);
-            jobs.push(fetchTile(tx, ty, zoom).then((rgba) => {
+            const bx = (tx - minTX) * TILE, by = (ty - minTY) * TILE;
+            jobs.push(fetchTile(tx, ty, tz).then((rgba) => {
                 if (!rgba) return;
                 for (let py = 0; py < TILE; py++) {
-                    const oy = dy + py;
-                    if (oy < 0 || oy >= H) continue;
                     for (let px = 0; px < TILE; px++) {
-                        const ox = dx + px;
-                        if (ox < 0 || ox >= W) continue;
-                        const si = (py * TILE + px) * 4, di = (oy * W + ox) * 4;
+                        const si = (py * TILE + px) * 4, di = ((by + py) * srcW + bx + px) * 3;
                         const [nr, ng, nb] = nightPixel(rgba[si]!, rgba[si + 1]!, rgba[si + 2]!);
-                        out[di] = nr; out[di + 1] = ng; out[di + 2] = nb; out[di + 3] = 255;
+                        src[di] = nr; src[di + 1] = ng; src[di + 2] = nb;
                     }
                 }
             }));
         }
     }
     await Promise.all(jobs);
+    // Bilinear resample of the mosaic into the image.
+    const offX = tileX - minTX * TILE, offY = tileY - minTY * TILE;
+    for (let oy = 0; oy < H; oy++) {
+        const fy = Math.max(0, Math.min(srcH - 1.001, offY + oy / scale));
+        const y0 = Math.floor(fy), wy = fy - y0;
+        for (let ox = 0; ox < W; ox++) {
+            const fx = Math.max(0, Math.min(srcW - 1.001, offX + ox / scale));
+            const x0 = Math.floor(fx), wx = fx - x0;
+            const i00 = (y0 * srcW + x0) * 3, i10 = i00 + 3, i01 = i00 + srcW * 3, i11 = i01 + 3;
+            const di = (oy * W + ox) * 4;
+            for (let c = 0; c < 3; c++) {
+                out[di + c] = Math.round(
+                    (src[i00 + c]! * (1 - wx) + src[i10 + c]! * wx) * (1 - wy) +
+                    (src[i01 + c]! * (1 - wx) + src[i11 + c]! * wx) * wy);
+            }
+        }
+    }
 
     // The route is normally drawn CLIENT-side over this base — so the still
     // image and the video share one map, and the video can animate the route

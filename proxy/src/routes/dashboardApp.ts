@@ -2196,7 +2196,7 @@ function prefetchRouteMap() {
   // bottom band that holds the white KPI overlay (route fit above it).
   var band = 150;
   var boxW = Math.round(d.w - P * 2), boxH = Math.round(d.h * 0.30) + band;
-  var body = { w: boxW, h: boxH, padBottom: band, mode: "pace", datum: "wgs",
+  var body = { w: boxW, h: boxH, padBottom: band, tight: true, mode: "pace", datum: "wgs",
                points: pts.map(function (p) { return [p.lon, p.lat, isFinite(p.v) ? p.v : null]; }) };
   var token = (shareState.mapToken = (shareState.mapToken || 0) + 1);
   fetch("/staticmap", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
