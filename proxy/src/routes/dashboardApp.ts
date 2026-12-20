@@ -2250,6 +2250,19 @@ function shareOpts() {
     var dAt = ev ? distanceAtT(num(ev.t)) : NaN;
     if (isFinite(dAt) && dAt > 120) quoteKm = Math.max(1, Math.round(dAt / 1000 * 10) / 10);
   }
+  // A race card shows the race clock: gate tap to the finish line, not the
+  // corral wait or the walk after the arch.
+  var gateT = NaN, finT = NaN;
+  state.events.forEach(function (ev) {
+    if (ev.type === "race.gate" && !isFinite(gateT)) gateT = num(ev.t);
+    if (ev.type === "script.dispatch" && String((ev.data || {}).trigger) === "at finish") finT = num(ev.t);
+  });
+  if (isFinite(gateT)) {
+    var raceDur = (isFinite(finT) && finT > gateT ? finT : s.duration) - gateT;
+    var raceDist = isFinite(finT) ? distanceAtT(finT) : s.distance;
+    if (!isFinite(raceDist) || raceDist <= 0) raceDist = s.distance;
+    if (raceDur > 0) s = { duration: raceDur, distance: raceDist, avgPace: raceDur / (raceDist / 1000), avgHr: s.avgHr };
+  }
   return {
     date: shareDateLabel(),
     spark: shareSpark(),

@@ -173,7 +173,7 @@ export async function staticMapHandler(request: Request): Promise<Response> {
     if (body.tight) {
         const [tlx, tly] = world(minLon, maxLat, 0);
         const [brx, bry] = world(maxLon, minLat, 0);
-        const k = Math.min((W * 0.92) / Math.max(brx - tlx, 1e-9), (fitH * 0.92) / Math.max(bry - tly, 1e-9));
+        const k = Math.min((W * 0.9) / Math.max(brx - tlx, 1e-9), (fitH * 0.78) / Math.max(bry - tly, 1e-9));
         zoom = Math.max(3, Math.min(18, Math.log2(k)));
     }
     // Tiles come at the nearest whole zoom and are resampled by `scale`.
