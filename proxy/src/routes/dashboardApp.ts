@@ -2259,8 +2259,7 @@ function shareOpts() {
   });
   if (isFinite(gateT)) {
     var raceDur = (isFinite(finT) && finT > gateT ? finT : s.duration) - gateT;
-    var raceDist = isFinite(finT) ? distanceAtT(finT) : s.distance;
-    if (!isFinite(raceDist) || raceDist <= 0) raceDist = s.distance;
+    var raceDist = s.distance; // the watch reads short of the course line by the finish
     if (raceDur > 0) s = { duration: raceDur, distance: raceDist, avgPace: raceDur / (raceDist / 1000), avgHr: s.avgHr };
   }
   return {
